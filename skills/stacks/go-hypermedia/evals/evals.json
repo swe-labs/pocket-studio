@@ -1,0 +1,35 @@
+{
+  "skill_name": "go-hypermedia",
+  "evals": [
+    {
+      "id": 1,
+      "should_trigger": true,
+      "prompt": "Add inline editing for task rows using Templ, HTMX, and Alpine.js in this Go app.",
+      "expected_output": "Renders typed Templ fragments on the Go server via HX-Request detection, keeps Alpine strictly to ephemeral UI state (edit toggle/focus), preserves Templ escaping, and verifies templ generate + go test ./..."
+    },
+    {
+      "id": 2,
+      "should_trigger": true,
+      "prompt": "Stream live build progress logs to the browser using Go and Datastar SSE signals.",
+      "expected_output": "Uses server-driven Datastar MergeFragments/MergeSignals over SSE with r.Context().Done() cleanup rather than pulling in HTMX+Alpine bloat or SPA client polling."
+    },
+    {
+      "id": 3,
+      "should_trigger": true,
+      "prompt": "My HTMX form post returns 422 validation errors from Go, but the error HTML isn't swapping into the form.",
+      "expected_output": "Diagnoses HTMX default non-2xx swap behavior, configures response-targets or swap rules explicitly, and renders server-side Templ field error fragments with preserved user values and CSRF headers."
+    },
+    {
+      "id": 4,
+      "should_trigger": false,
+      "prompt": "Optimize React useEffect waterfalls in our Next.js App Router dashboard.",
+      "expected_output": "Does NOT trigger go-hypermedia; routes to frontend-engineer + Next.js/React upstream pointers."
+    },
+    {
+      "id": 5,
+      "should_trigger": false,
+      "prompt": "Design a pure headless gRPC microservice in Go with protobuf schemas and no web UI.",
+      "expected_output": "Does NOT trigger go-hypermedia; routes to software-architect / backend-engineer."
+    }
+  ]
+}

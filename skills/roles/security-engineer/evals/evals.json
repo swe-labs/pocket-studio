@@ -1,0 +1,35 @@
+{
+  "skill_name": "security-engineer",
+  "evals": [
+    {
+      "id": 1,
+      "should_trigger": true,
+      "prompt": "Perform an adversarial security review of our multi-tenant API, invite token logic, and PostgreSQL RLS setup before launch.",
+      "expected_output": "Maps trust boundaries, checks IDOR/BOLA tenant isolation, token CSPRNG/hashing/expiry, role escalation/mass assignment, and RLS view security_invoker traps, returning prioritized fixes with file references."
+    },
+    {
+      "id": 2,
+      "should_trigger": true,
+      "prompt": "Audit this webhook handler and user avatar URL importer for signature bypass and SSRF.",
+      "expected_output": "Verifies raw-body HMAC verification, replay protection, and private/link-local/DNS-rebinding SSRF protections."
+    },
+    {
+      "id": 3,
+      "should_trigger": true,
+      "prompt": "Check our file upload flow and Templ/HTML markdown rendering for XSS or stored script execution.",
+      "expected_output": "Audits content/magic-byte verification, isolated upload serving headers, SVG script risks, and unescaped template rendering."
+    },
+    {
+      "id": 4,
+      "should_trigger": false,
+      "prompt": "Adjust the spacing tokens and typography scale on our marketing hero section.",
+      "expected_output": "Does NOT trigger security-engineer; routes to product-designer / frontend-engineer."
+    },
+    {
+      "id": 5,
+      "should_trigger": false,
+      "prompt": "Write unit tests for pagination cursor encoding in listOrders().",
+      "expected_output": "Does NOT trigger security-engineer; routes to qa-engineer / backend-engineer."
+    }
+  ]
+}

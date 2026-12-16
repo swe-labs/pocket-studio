@@ -1,0 +1,35 @@
+{
+  "skill_name": "software-architect",
+  "evals": [
+    {
+      "id": 1,
+      "should_trigger": true,
+      "prompt": "Design the data model, module boundaries, and webhook processing architecture for Stripe billing in our monolith.",
+      "expected_output": "Inspects existing layout first, preserves a modular monolith unless scale requires splitting, models tables/constraints/indexes, mandates idempotency keys & failure recovery, and lists rejected alternatives."
+    },
+    {
+      "id": 2,
+      "should_trigger": true,
+      "prompt": "Should we split our notifications worker out into a separate Rust service or keep it in the Go app? Write an ADR.",
+      "expected_output": "Evaluates build/ops trade-offs against current scale, writes a concise ADR using adr-template.md with Context, Decision, Considered Alternatives, and Reversibility."
+    },
+    {
+      "id": 3,
+      "should_trigger": true,
+      "prompt": "Plan how to migrate our single-tenant database schema to multi-tenant org isolation with zero downtime.",
+      "expected_output": "Applies expand-contract migration boundaries, enforces tenant scoping at data-access layer/Postgres RLS, and analyzes failure/rollback modes before coding."
+    },
+    {
+      "id": 4,
+      "should_trigger": false,
+      "prompt": "Style the pricing card grid to stack cleanly on 375px mobile screens.",
+      "expected_output": "Does NOT trigger software-architect; routes to frontend-engineer."
+    },
+    {
+      "id": 5,
+      "should_trigger": false,
+      "prompt": "Write release notes for v1.2.0 based on the last 10 merged PRs.",
+      "expected_output": "Does NOT trigger software-architect; routes to technical-writer."
+    }
+  ]
+}

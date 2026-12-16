@@ -1,0 +1,35 @@
+{
+  "skill_name": "code-review",
+  "evals": [
+    {
+      "id": 1,
+      "should_trigger": true,
+      "prompt": "Review my current git diff before I merge this PR adding org member deletion.",
+      "expected_output": "Inspects full diff and surrounding callers/tests, checks correctness, tenant authorization, migrations, tests, and UI states, and groups verified findings by severity (Blocker/High/Medium/Note) with exact file:line citations."
+    },
+    {
+      "id": 2,
+      "should_trigger": true,
+      "prompt": "Can you audit the changes I just made in handlers/webhook.go and views/billing.templ?",
+      "expected_output": "Recommends or uses an isolated verification subagent if supported, verifies webhook signature/idempotency and Templ XSS safety, and outputs a concrete Merge Readiness verdict."
+    },
+    {
+      "id": 3,
+      "should_trigger": true,
+      "prompt": "Check this pull request branch for subtle race conditions, missing tests, or regressions.",
+      "expected_output": "Focuses on behavioral bugs, concurrency hazards, missing edge-case tests, and data boundaries rather than trivial formatting nitpicks."
+    },
+    {
+      "id": 4,
+      "should_trigger": false,
+      "prompt": "Help me brainstorm pricing tiers and an MVP roadmap for a new habit tracker app.",
+      "expected_output": "Does NOT trigger code-review; routes to product-manager."
+    },
+    {
+      "id": 5,
+      "should_trigger": false,
+      "prompt": "Write a multi-stage Dockerfile for our Go service with health checks.",
+      "expected_output": "Does NOT trigger code-review; routes to devops-engineer."
+    }
+  ]
+}

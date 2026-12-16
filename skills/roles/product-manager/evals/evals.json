@@ -1,0 +1,35 @@
+{
+  "skill_name": "product-manager",
+  "evals": [
+    {
+      "id": 1,
+      "should_trigger": true,
+      "prompt": "I want to add an AI meeting notes feature to my solo SaaS. Help me scope an MVP and define acceptance criteria.",
+      "expected_output": "Frames target user and JTBD, cuts scope into MVP Must-Haves vs explicit Non-Goals, writes testable Given/When/Then criteria including error/edge cases, and surfaces open risks."
+    },
+    {
+      "id": 2,
+      "should_trigger": true,
+      "prompt": "Write a concise PRD for adding workspace roles and permissions without bloating v1.",
+      "expected_output": "Produces a structured brief matching prd-template.md with clear user outcomes, explicit non-goals, success signal, and open questions for designer/architect."
+    },
+    {
+      "id": 3,
+      "should_trigger": true,
+      "prompt": "We have 12 requested dashboard features and only 2 weeks before launch—help prioritize what makes the cut.",
+      "expected_output": "Applies MoSCoW/RICE and User Impact vs. Build Cost trade-offs to recommend a strict cut list with rationale."
+    },
+    {
+      "id": 4,
+      "should_trigger": false,
+      "prompt": "Why is this PostgreSQL query doing a sequential scan on the orders table?",
+      "expected_output": "Does NOT trigger product-manager; routes to backend-engineer (+ Postgres pointer)."
+    },
+    {
+      "id": 5,
+      "should_trigger": false,
+      "prompt": "Fix keyboard focus trapping in our dialog modal component.",
+      "expected_output": "Does NOT trigger product-manager; routes to frontend-engineer."
+    }
+  ]
+}

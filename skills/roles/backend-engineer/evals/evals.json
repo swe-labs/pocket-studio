@@ -1,0 +1,35 @@
+{
+  "skill_name": "backend-engineer",
+  "evals": [
+    {
+      "id": 1,
+      "should_trigger": true,
+      "prompt": "Implement the POST /invites endpoint with payload validation, workspace permission check, hashed single-use token, and transaction.",
+      "expected_output": "Validates payload at boundary, enforces caller org/admin authorization, stores hashed CSPRNG token atomically, handles errors cleanly, and includes integration/unit tests."
+    },
+    {
+      "id": 2,
+      "should_trigger": true,
+      "prompt": "Write a safe PostgreSQL migration to rename users.full_name to display_name without breaking live traffic during deploy.",
+      "expected_output": "Applies expand-contract additive migration steps (add nullable column, dual-write/backfill in batches, drop later) and checks PostgreSQL lock/index impact."
+    },
+    {
+      "id": 3,
+      "should_trigger": true,
+      "prompt": "Fix the race condition where two concurrent Stripe webhook deliveries credit the user twice.",
+      "expected_output": "Adds idempotency key unique constraint / atomic conditional update inside DB transaction with bounded external HTTP timeouts and regression test."
+    },
+    {
+      "id": 4,
+      "should_trigger": false,
+      "prompt": "Design the visual color tokens and empty-state illustration copy for the billing screen.",
+      "expected_output": "Does NOT trigger backend-engineer; routes to product-designer."
+    },
+    {
+      "id": 5,
+      "should_trigger": false,
+      "prompt": "Set up a multi-stage Dockerfile with non-root user and readiness probe.",
+      "expected_output": "Does NOT trigger backend-engineer; routes to devops-engineer."
+    }
+  ]
+}

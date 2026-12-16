@@ -1,0 +1,35 @@
+{
+  "skill_name": "frontend-engineer",
+  "evals": [
+    {
+      "id": 1,
+      "should_trigger": true,
+      "prompt": "Build an accessible modal dialog and invite form with loading, empty, and inline validation states.",
+      "expected_output": "Uses native semantic controls and labels, implements focus trapping, Escape close, focus restoration, aria-describedby/live errors, disabled double-submit guard, and resolves stack docs dynamically."
+    },
+    {
+      "id": 2,
+      "should_trigger": true,
+      "prompt": "Our landing page LCP is 4.2s and layout shifts when the notification banner mounts—optimize it.",
+      "expected_output": "Identifies LCP preload/SSR bottleneck and CLS missing reserved space, fixes rendering/layout without breaking responsive widths."
+    },
+    {
+      "id": 3,
+      "should_trigger": true,
+      "prompt": "Convert this nested clickable div table row into semantic accessible markup that works via keyboard.",
+      "expected_output": "Replaces clickable div anti-patterns with native <button>/<a> controls, logical heading/table landmarks, and visible :focus-visible styling."
+    },
+    {
+      "id": 4,
+      "should_trigger": false,
+      "prompt": "Add a PostgreSQL migration adding a partial unique index on invites(email) WHERE revoked_at IS NULL.",
+      "expected_output": "Does NOT trigger frontend-engineer; routes to backend-engineer."
+    },
+    {
+      "id": 5,
+      "should_trigger": false,
+      "prompt": "Threat-model our OAuth callback handler and file upload pipeline.",
+      "expected_output": "Does NOT trigger frontend-engineer; routes to security-engineer."
+    }
+  ]
+}

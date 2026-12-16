@@ -1,0 +1,35 @@
+{
+  "skill_name": "product-designer",
+  "evals": [
+    {
+      "id": 1,
+      "should_trigger": true,
+      "prompt": "Design the user flow, screen states, and UI spec for a new project onboarding wizard where users keep dropping off at step 2.",
+      "expected_output": "Maps Target Actor/Action/Outcome, applies behavioral UX friction-reduction (Smart Defaults, Incidental Actions, BJ Fogg B=MAP from topic-map), specifies all states (default/loading/empty/error), and enforces WCAG AA specs."
+    },
+    {
+      "id": 2,
+      "should_trigger": true,
+      "prompt": "Create a minimal semantic design token system (colors, typography, spacing, states) before we build components.",
+      "expected_output": "Follows primitive -> semantic -> component token hierarchy, defines contrast-safe light/dark semantic roles, and specifies component state & a11y contracts."
+    },
+    {
+      "id": 3,
+      "should_trigger": true,
+      "prompt": "Critique the UX and accessibility of this settings page layout and suggest improvements.",
+      "expected_output": "Evaluates against IA, Nielsen heuristics, form error recovery, hit targets (24-44px), focus order, and contrast without writing low-level backend/build code."
+    },
+    {
+      "id": 4,
+      "should_trigger": false,
+      "prompt": "Implement the Svelte 5 rune store and fetch handler for saving user profile preferences.",
+      "expected_output": "Does NOT trigger product-designer; routes to frontend-engineer + Svelte upstream pointer."
+    },
+    {
+      "id": 5,
+      "should_trigger": false,
+      "prompt": "Configure GitHub Actions to run tests and push Docker images to GHCR.",
+      "expected_output": "Does NOT trigger product-designer; routes to devops-engineer."
+    }
+  ]
+}

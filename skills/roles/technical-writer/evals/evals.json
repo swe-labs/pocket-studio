@@ -1,0 +1,35 @@
+{
+  "skill_name": "technical-writer",
+  "evals": [
+    {
+      "id": 1,
+      "should_trigger": true,
+      "prompt": "Rewrite our repo README.md so a developer can understand the project and run it locally in under 60 seconds.",
+      "expected_output": "Verifies actual repo commands/env vars/files first, leads with value prop + minimal runnable quickstart, organizes flags/config cleanly, and avoids invented symbols."
+    },
+    {
+      "id": 2,
+      "should_trigger": true,
+      "prompt": "Document our REST authentication endpoints and error responses cleanly for external API users.",
+      "expected_output": "Uses Reference mode (Diataxis), inspects actual handler code for exact paths/status codes/schemas, and includes realistic request/response examples."
+    },
+    {
+      "id": 3,
+      "should_trigger": true,
+      "prompt": "Turn these recent breaking config changes into a clear v2.0.0 changelog and migration guide.",
+      "expected_output": "Groups by Breaking Changes/Added/Changed/Fixed, explains user impact and exact migration steps grounded in verified code."
+    },
+    {
+      "id": 4,
+      "should_trigger": false,
+      "prompt": "Refactor the user repository layer to fix an N+1 query in GetWorkspaceMembers.",
+      "expected_output": "Does NOT trigger technical-writer; routes to backend-engineer."
+    },
+    {
+      "id": 5,
+      "should_trigger": false,
+      "prompt": "Audit our upload endpoint for path traversal and SSRF vulnerabilities.",
+      "expected_output": "Does NOT trigger technical-writer; routes to security-engineer."
+    }
+  ]
+}

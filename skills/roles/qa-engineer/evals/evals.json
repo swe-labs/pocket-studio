@@ -1,0 +1,35 @@
+{
+  "skill_name": "qa-engineer",
+  "evals": [
+    {
+      "id": 1,
+      "should_trigger": true,
+      "prompt": "Write a test plan and add regression tests for the password reset flow, including expired tokens and concurrent reuse.",
+      "expected_output": "Runs discover_test_cmd.py (or checks repo manifests), covers boundary/failure/concurrency edge cases, and avoids relaxing assertions."
+    },
+    {
+      "id": 2,
+      "should_trigger": true,
+      "prompt": "Verify the new signup modal end-to-end in the browser including keyboard-only navigation and mobile width.",
+      "expected_output": "Uses isolated verification subagent if supported, checks Chrome DevTools/Playwright MCP or falls back cleanly with explicit disclosure of any unverified live-browser checks, and audits keyboard/focus/a11y."
+    },
+    {
+      "id": 3,
+      "should_trigger": true,
+      "prompt": "Users report CSV export randomly drops rows with commas—reproduce it with a failing test before fixing.",
+      "expected_output": "Writes deterministic reproducing test first, observes failure, verifies edge cases (quotes, newlines, Unicode, empty file), and confirms regression suite passes."
+    },
+    {
+      "id": 4,
+      "should_trigger": false,
+      "prompt": "Decide whether we should build billing in-house or use Stripe Checkout and write an ADR.",
+      "expected_output": "Does NOT trigger qa-engineer; routes to software-architect."
+    },
+    {
+      "id": 5,
+      "should_trigger": false,
+      "prompt": "Draft the onboarding guide for new open-source contributors in CONTRIBUTING.md.",
+      "expected_output": "Does NOT trigger qa-engineer; routes to technical-writer."
+    }
+  ]
+}

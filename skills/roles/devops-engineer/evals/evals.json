@@ -1,0 +1,35 @@
+{
+  "skill_name": "devops-engineer",
+  "evals": [
+    {
+      "id": 1,
+      "should_trigger": true,
+      "prompt": "Create a production Dockerfile and GitHub Actions CI/CD workflow for our Go + PostgreSQL app.",
+      "expected_output": "Produces multi-stage non-root Dockerfile with .dockerignore and pinned versions, fast-to-slow CI gates including secret/vuln checks, and keeps secrets out of image layers."
+    },
+    {
+      "id": 2,
+      "should_trigger": true,
+      "prompt": "Our container keeps getting OOMKilled or failing readiness probes after deploy—help diagnose and build a rollback runbook.",
+      "expected_output": "Checks logs, memory/disk/socket signals (`ss`, `free`, `df`), `/healthz` vs `/readyz` separation, and outputs pre-release + immediate rollback steps."
+    },
+    {
+      "id": 3,
+      "should_trigger": true,
+      "prompt": "Set up environment variable validation and graceful SIGTERM shutdown before our first production release.",
+      "expected_output": "Validates required env vars on startup (fail-fast), drains active HTTP/DB connections on SIGTERM, and documents safe migration ordering."
+    },
+    {
+      "id": 4,
+      "should_trigger": false,
+      "prompt": "Implement a dark-mode toggle button in Tailwind and Alpine.js.",
+      "expected_output": "Does NOT trigger devops-engineer; routes to frontend-engineer."
+    },
+    {
+      "id": 5,
+      "should_trigger": false,
+      "prompt": "Define the MVP user stories and non-goals for our invoice reminder feature.",
+      "expected_output": "Does NOT trigger devops-engineer; routes to product-manager."
+    }
+  ]
+}
