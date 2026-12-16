@@ -55,24 +55,24 @@ Pocket Studio uses a **lean 11-skill baseline** (`8 Core + 1 Specialist + 2 Work
 | Skill | Main Responsibilities | Sub-Playbooks (`references/`) | When Triggered |
 | :--- | :--- | :--- | :--- |
 | **`company-workflow`** | Complexity gating (`Tier 0/1/2`), scoped multi-role routing, conflict precedence, two-tier artifact rules, dynamic stack/skill resolution | `complexity-tiers.md`, `lifecycle-stages.md`, `conflict-resolution.md`, `stack-catalog.md` | Multi-discipline features (`Tier 1`) or greenfield/major architectural work (`Tier 2`); **skipped** on single-role fixes |
-| **`code-review`** | Cross-role PR & diff audit pulling Architecture, Security, QA, and Accessibility lenses | `review-checklist.md`, `severity-rubric.md` | Pre-merge reviews, PR audits, "review my changes" requests |
+| **`code-review`** | Cross-role PR & diff audit pulling Architecture, Security, QA, and Accessibility lenses | `review-checklist.md` *(includes severity rubric)* | Pre-merge reviews, PR audits, "review my changes" requests |
 
 ### B. Core Roles (8 Independent Skills)
 
 | Role Skill | Main Responsibilities & Tasks | Conditional Playbooks (`references/`) | When Invoked |
 | :--- | :--- | :--- | :--- |
-| **`product-manager`** | Problem framing, scope cutting, non-goals, PRDs, user stories, acceptance criteria, release summaries | `topic-map.md`, `discovery.md`, `prd.md`, `acceptance-criteria.md` | Ambiguous product ideas, new features, scope trade-offs |
-| **`product-designer`** | User flows, IA, wireframes, visual hierarchy, design tokens, empty/error/loading states, **WCAG design specs** | `topic-map.md`, `ux-research.md`, `wireframing.md`, `design-system.md`, `accessibility-spec.md` | New screens/flows, UX critique, design-system setup, UI specs |
-| **`software-architect`** | System boundaries, ADRs, **data/schema modeling**, API contracts, build-vs-buy trade-offs, failure modes | `topic-map.md`, `adr.md`, `api-contracts.md`, `data-modeling.md`, `migration-strategy.md` | New services, schema/API design, major refactors, tech decisions |
-| **`frontend-engineer`** | Semantic UI, state/data fetching, form UX, Core Web Vitals, **keyboard/ARIA/focus implementation** | `topic-map.md`, `component-architecture.md`, `performance.md`, `accessibility-impl.md` | UI implementation, client logic, styling, frontend refactoring |
-| **`backend-engineer`** | Business logic, REST/RPC handlers, auth/sessions, queues, **SQL/migrations/query tuning**, error handling | `topic-map.md`, `api-implementation.md`, `auth-patterns.md`, `sql-migrations.md`, `concurrency.md` | Server endpoints, domain logic, DB queries/migrations, integrations |
-| **`qa-engineer`** | Test strategy, unit/integration/E2E tests, edge-case hunting, bug reproduction, **runtime a11y checks** | `topic-map.md`, `test-strategy.md`, `edge-cases.md`, `e2e-browser.md`, `a11y-audit.md` | Feature verification, bug triage, release QA, browser checks |
-| **`devops-engineer`** | Dockerfiles, CI/CD pipelines, env/secret handling, Linux troubleshooting, logging/metrics, **release & rollback runbooks** | `topic-map.md`, `ci-cd.md`, `docker-hardening.md`, `linux-ops.md`, `release-runbook.md` | Repo bootstrap, CI/CD, deployment, container/server debugging |
-| **`technical-writer`** | READMEs, architecture overviews, API reference docs, onboarding guides, changelogs | `topic-map.md`, `diataxis.md`, `readme-spec.md`, `changelog.md` | Writing/cleaning repo docs, API docs, release notes |
+| **`product-manager`** | Problem framing, scope cutting, non-goals, PRDs, user stories, acceptance criteria, release summaries | `topic-map.md`, `prd.md` *(+ `assets/prd-template.md`)* | Ambiguous product ideas, new features, scope trade-offs |
+| **`product-designer`** | User flows, IA, wireframes, visual hierarchy, design tokens, empty/error/loading states, **WCAG design specs** | `topic-map.md`, `design-system.md`, `accessibility-spec.md` | New screens/flows, UX critique, design-system setup, UI specs |
+| **`software-architect`** | System boundaries, ADRs, **data/schema modeling**, API contracts, build-vs-buy trade-offs, failure modes | `topic-map.md`, `adr.md` *(+ `assets/adr-template.md`)* | New services, schema/API design, major refactors, tech decisions |
+| **`frontend-engineer`** | Semantic UI, state/data fetching, form UX, Core Web Vitals, **keyboard/ARIA/focus implementation** | `topic-map.md`, `accessibility-impl.md` | UI implementation, client logic, styling, frontend refactoring |
+| **`backend-engineer`** | Business logic, REST/RPC handlers, auth/sessions, queues, **SQL/migrations/query tuning**, error handling | `topic-map.md`, `sql-migrations.md` | Server endpoints, domain logic, DB queries/migrations, integrations |
+| **`qa-engineer`** | Test strategy, unit/integration/E2E tests, edge-case hunting, bug reproduction, **runtime a11y checks** | `topic-map.md`, `a11y-audit.md` *(+ `scripts/discover_test_cmd.py`)* | Feature verification, bug triage, release QA, browser checks |
+| **`devops-engineer`** | Dockerfiles, CI/CD pipelines, env/secret handling, Linux troubleshooting, logging/metrics, **release & rollback runbooks** | `topic-map.md`, `release-runbook.md` | Repo bootstrap, CI/CD, deployment, container/server debugging |
+| **`technical-writer`** | READMEs, architecture overviews, API reference docs, onboarding guides, changelogs | `topic-map.md`, `diataxis.md` | Writing/cleaning repo docs, API docs, release notes |
 
 ### C. Specialist Role (1 Independent Skill in v1)
 
-- **`security-engineer`**: Adversarial threat modeling, OWASP Top 10 / API Security checks, auth/RBAC boundary audits, secret & dependency hygiene, DevSecOps CI checks. Invoked for auth, payments, file uploads, multi-tenancy, public APIs, and pre-launch security gates.
+- **`security-engineer`**: Adversarial threat modeling, OWASP Top 10 / API Security checks, auth/RBAC boundary audits, secret & dependency hygiene, DevSecOps CI checks (`references/topic-map.md`, `references/threat-audit.md`). Invoked for auth, payments, file uploads, multi-tenancy, public APIs, and pre-launch security gates.
 
 ### D. Intentionally Consolidated or Deferred (Zero Startup Bloat)
 
@@ -240,6 +240,11 @@ To prevent installing dozens of permanent skills that bloat startup context and 
 pocket-studio/
 ├── README.md
 ├── ARCHITECTURE.md
+├── CHANGELOG.md
+├── LICENSE
+├── .github/workflows/ci.yml
+├── scripts/
+│   └── validate.py
 └── skills/
     ├── workflows/
     │   ├── company-workflow/
@@ -250,23 +255,24 @@ pocket-studio/
     │   │   │   ├── conflict-resolution.md
     │   │   │   └── stack-catalog.md       # Pointer registry for llms.txt, MCPs, Context7 & external skills
     │   │   ├── scripts/
-    │   │   │   └── detect_stack.py        # Inspects go.mod, package.json, Cargo.toml, Dockerfile
+    │   │   │   └── detect_stack.py        # Monorepo-aware stack & upstream pointer detector
     │   │   └── evals/
     │   │       └── evals.json
     │   └── code-review/
     │       ├── SKILL.md
     │       ├── references/
+    │       │   └── review-checklist.md
     │       └── evals/evals.json
     ├── roles/
-    │   ├── product-manager/               # SKILL.md (<350 lines), references/ (incl. topic-map.md), assets/, evals/
-    │   ├── product-designer/              # SKILL.md, references/ (topic-map.md, accessibility-spec.md, ...), assets/, evals/
-    │   ├── software-architect/            # SKILL.md, references/ (topic-map.md, data-modeling.md, ...), scripts/, evals/
-    │   ├── frontend-engineer/             # SKILL.md, references/ (topic-map.md, accessibility-impl.md, ...), evals/
-    │   ├── backend-engineer/              # SKILL.md, references/ (topic-map.md, sql-migrations.md, ...), evals/
-    │   ├── qa-engineer/                   # SKILL.md, references/ (topic-map.md, a11y-audit.md, ...), scripts/, evals/
-    │   ├── devops-engineer/               # SKILL.md, references/ (topic-map.md, linux-ops, release-runbook), evals/
-    │   ├── technical-writer/              # SKILL.md, references/ (topic-map.md, diataxis, readme-spec, changelog), evals/
-    │   └── security-engineer/             # SKILL.md, references/ (topic-map.md, threat-modeling, owasp, devsecops), evals/
+    │   ├── product-manager/               # SKILL.md (<350 lines), references/ (topic-map, prd), assets/, evals/
+    │   ├── product-designer/              # SKILL.md, references/ (topic-map, design-system, accessibility-spec), evals/
+    │   ├── software-architect/            # SKILL.md, references/ (topic-map, adr), assets/, evals/
+    │   ├── frontend-engineer/             # SKILL.md, references/ (topic-map, accessibility-impl), evals/
+    │   ├── backend-engineer/              # SKILL.md, references/ (topic-map, sql-migrations), evals/
+    │   ├── qa-engineer/                   # SKILL.md, references/ (topic-map, a11y-audit), scripts/, evals/
+    │   ├── devops-engineer/               # SKILL.md, references/ (topic-map, release-runbook), evals/
+    │   ├── technical-writer/              # SKILL.md, references/ (topic-map, diataxis), evals/
+    │   └── security-engineer/             # SKILL.md, references/ (topic-map, threat-audit), evals/
     └── stacks/
         └── go-hypermedia/                 # Sole local stack adapter: Go + Templ + HTMX + Alpine + Datastar
 ```

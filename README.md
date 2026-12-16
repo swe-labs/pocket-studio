@@ -113,16 +113,16 @@ pocket-studio/
 
 ## Installation & Usage
 
-Install via [`vercel-labs/skills`](https://github.com/vercel-labs/skills) from GitHub (replace `<owner>` after publishing) or from a local clone across Antigravity, Claude Code, Codex, Cursor, OpenCode, and 75+ harnesses:
+Install via [`vercel-labs/skills`](https://github.com/vercel-labs/skills) from [`swe-labs/pocket-studio`](https://github.com/swe-labs/pocket-studio) or from a local clone across Antigravity, Claude Code, Codex, Cursor, OpenCode, and 75+ harnesses:
 
 ```bash
 # Install the full 12-skill suite from GitHub or a local checkout
-npx skills add <owner>/pocket-studio -a claude-code cursor
+npx skills add swe-labs/pocket-studio -a claude-code cursor
 npx skills add ./pocket-studio -p -a claude-code cursor -y
 
 # Or install individual roles / cohesive stack adapters
-npx skills add <owner>/pocket-studio --skill product-designer
-npx skills add <owner>/pocket-studio --skill go-hypermedia
+npx skills add swe-labs/pocket-studio --skill product-designer
+npx skills add swe-labs/pocket-studio --skill go-hypermedia
 
 # Restore team-pinned skills from skills-lock.json
 npx skills install --frozen-lockfile
