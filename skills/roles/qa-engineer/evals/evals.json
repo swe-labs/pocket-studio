@@ -4,20 +4,20 @@
     {
       "id": 1,
       "should_trigger": true,
-      "prompt": "Write a test plan and add regression tests for the password reset flow, including expired tokens and concurrent reuse.",
-      "expected_output": "Runs discover_test_cmd.py (or checks repo manifests), covers boundary/failure/concurrency edge cases, and avoids relaxing assertions."
+      "prompt": "Review this password-reset spec for missing edge cases (shift-left) and write regression tests covering expired tokens, boundary lengths, and concurrent reuse.",
+      "expected_output": "Flags unclear/untestable acceptance criteria early, applies Boundary Value + State Transition testing, runs discover_test_cmd.py, and outputs a Verification Ledger with exact commands and counts."
     },
     {
       "id": 2,
       "should_trigger": true,
-      "prompt": "Verify the new signup modal end-to-end in the browser including keyboard-only navigation and mobile width.",
-      "expected_output": "Uses isolated verification subagent if supported, checks Chrome DevTools/Playwright MCP or falls back cleanly with explicit disclosure of any unverified live-browser checks, and audits keyboard/focus/a11y."
+      "prompt": "Verify the new signup modal in Brave debug mode and Firefox including console errors, network persistence, keyboard-only navigation, and mobile width.",
+      "expected_output": "Recommends isolated test profiles (--user-data-dir / --isolated) and untrusted-DOM safety, prioritizes agent-browser (Brave CDP) and playwright-cli (Firefox), asserts console/network/reload persistence + a11y/375px layout, or discloses unverified runtime checks honestly."
     },
     {
       "id": 3,
       "should_trigger": true,
-      "prompt": "Users report CSV export randomly drops rows with commas—reproduce it with a failing test before fixing.",
-      "expected_output": "Writes deterministic reproducing test first, observes failure, verifies edge cases (quotes, newlines, Unicode, empty file), and confirms regression suite passes."
+      "prompt": "Our CI integration tests randomly flake on duplicate order creation and CSV export drops quoted commas—triage the flake and reproduce the CSV bug cleanly.",
+      "expected_output": "Diagnoses shared state/race conditions in the flaky test without adding sleep() or blind retries, and writes a deterministic failing regression test for the CSV bug before fixing."
     },
     {
       "id": 4,

@@ -2,6 +2,15 @@
 
 All notable changes to Pocket Studio are documented in this file.
 
+## [1.1.0] - 2026-12-17
+
+### Added
+- **`qa-engineer`**: Added conditional playbooks [test-engineering.md](./skills/roles/qa-engineer/references/test-engineering.md) (shift-left testability reviews, equivalence partitioning/BVA/state-transition test design, API contracts, real-DB migration checks, flaky test root-cause triage, exploratory charters, verification ledger) and [browser-testing.md](./skills/roles/qa-engineer/references/browser-testing.md) (Brave/Chrome/Firefox debug-mode commands, console/network/persistence assertions, profile isolation, and untrusted browser content boundaries).
+
+### Changed
+- **`security-engineer`**: Removed output severity truncation so all confirmed findings (`Critical`–`Low`) get full source-backed `Location / Scenario / Fix` detail; added scope modes (`Diff` / `STRIDE Threat Model` / `Full Pre-Launch Audit`), no-speculation evidence contract, stored state-lifecycle & revocation checks, OAuth/JWT pinning, CI/CD & supply-chain (A03/A08), untrusted parsers/ReDoS/`ZipSlip`, A10 fail-open error handling, audit logging, and AI/LLM boundary checks across [SKILL.md](./skills/roles/security-engineer/SKILL.md), [topic-map.md](./skills/roles/security-engineer/references/topic-map.md), and [threat-audit.md](./skills/roles/security-engineer/references/threat-audit.md).
+- **`qa-engineer` & `ARCHITECTURE.md`**: Updated [SKILL.md](./skills/roles/qa-engineer/SKILL.md), [topic-map.md](./skills/roles/qa-engineer/references/topic-map.md), [evals.json](./skills/roles/qa-engineer/evals/evals.json), and [ARCHITECTURE.md](./ARCHITECTURE.md) to reflect full SDET + security engineering coverage.
+
 ## [1.0.1] - 2026-12-17
 
 ### Changed

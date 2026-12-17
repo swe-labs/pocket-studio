@@ -4,20 +4,20 @@
     {
       "id": 1,
       "should_trigger": true,
-      "prompt": "Perform an adversarial security review of our multi-tenant API, invite token logic, and PostgreSQL RLS setup before launch.",
-      "expected_output": "Maps trust boundaries, checks IDOR/BOLA tenant isolation, token CSPRNG/hashing/expiry, role escalation/mass assignment, and RLS view security_invoker traps, returning prioritized fixes with file references."
+      "prompt": "Perform an adversarial security review of our multi-tenant API, invite token lifecycle, and PostgreSQL RLS setup before launch.",
+      "expected_output": "Audits trust boundaries, IDOR/BOLA tenant isolation, token CSPRNG/hashing/revocation/expiry, role escalation/mass assignment, RLS security_invoker, and asymmetric DoS; outputs full file:line findings with abuse scenarios and minimal fixes without truncating details."
     },
     {
       "id": 2,
       "should_trigger": true,
-      "prompt": "Audit this webhook handler and user avatar URL importer for signature bypass and SSRF.",
-      "expected_output": "Verifies raw-body HMAC verification, replay protection, and private/link-local/DNS-rebinding SSRF protections."
+      "prompt": "Audit this webhook handler, OAuth callback, and user avatar URL importer for signature bypass, state/PKCE flaws, and SSRF.",
+      "expected_output": "Verifies raw-body HMAC + replay window, OAuth state/PKCE binding, and private/link-local/DNS-rebinding SSRF protections."
     },
     {
       "id": 3,
       "should_trigger": true,
-      "prompt": "Check our file upload flow and Templ/HTML markdown rendering for XSS or stored script execution.",
-      "expected_output": "Audits content/magic-byte verification, isolated upload serving headers, SVG script risks, and unescaped template rendering."
+      "prompt": "Check our file upload flow, GitHub Actions CI workflow, and Templ/HTML markdown rendering for XSS, ZipSlip, or supply-chain risks.",
+      "expected_output": "Audits MaxBytesReader limits, magic-byte validation, isolated upload serving headers, SVG script risks, unescaped template rendering, and CI/Action pinning."
     },
     {
       "id": 4,

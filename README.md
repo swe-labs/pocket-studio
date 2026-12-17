@@ -150,8 +150,8 @@ To keep target repositories clean while preserving context across multi-role tas
 
 ## Status & Implementation Roadmap
 
-- **Current stage**: **Phase 4 complete (`v1.0.0` release-ready locally)** — all 12 skills validated via `scripts/validate.py`, CI workflow + `LICENSE` + `CHANGELOG.md` added, and multi-harness `skills` CLI install/lockfile verified in an isolated workspace.
+- **Current stage**: **Published (`v1.1.0`) at [`swe-labs/pocket-studio`](https://github.com/swe-labs/pocket-studio)** and indexed on [`skills.sh/swe-labs/pocket-studio`](https://skills.sh/swe-labs/pocket-studio) — all 12 skills validated via `scripts/validate.py` and GitHub Actions CI.
 - **Phase 1 (Done)**: Vertical slice (`company-workflow`, `product-manager`, `product-designer`, `software-architect`, `frontend-engineer`, `skills/stacks/go-hypermedia`, `stack-catalog.md`, `detect_stack.py`) validated with `skills --list` discovery.
 - **Phase 2 (Done)**: Full delivery loop (`backend-engineer`, `qa-engineer` + `discover_test_cmd.py`, `devops-engineer`, `technical-writer`, `security-engineer`, `code-review`, and `evals/evals.json` suites across all 12 skills).
 - **Phase 3 (Done)**: Live-verified upstream pointers and measured execution token budgets (`svelte.dev/llms.txt` ~418 tok vs. `llms-full.txt` 327k–1.21M tok; `npx skills use` ~567–1,903 tok); hardened `detect_stack.py` for monorepos and bounded traversal.
-- **Phase 4 (Done locally; publish when ready)**: Added Apache-2.0 `LICENSE`, `CHANGELOG.md`, `scripts/validate.py`, and `.github/workflows/ci.yml`; verified isolated multi-harness project install + `skills-lock.json` pinning. Optional `adapters/` remain intentionally omitted until concrete harness gaps appear; push to GitHub to publish on `skills.sh`.
+- **Phase 4 (Done)**: Added Apache-2.0 `LICENSE`, `CHANGELOG.md`, `scripts/validate.py`, and `.github/workflows/ci.yml`; published to `swe-labs/pocket-studio`, verified CI + `skills.sh` indexing, and upgraded `security-engineer` + `qa-engineer` depth in `v1.1.0`. Optional `adapters/` remain deferred until concrete harness gaps appear.

@@ -66,13 +66,13 @@ Pocket Studio uses a **lean 11-skill baseline** (`8 Core + 1 Specialist + 2 Work
 | **`software-architect`** | System boundaries, ADRs, **data/schema modeling**, API contracts, build-vs-buy trade-offs, failure modes | `topic-map.md`, `adr.md` *(+ `assets/adr-template.md`)* | New services, schema/API design, major refactors, tech decisions |
 | **`frontend-engineer`** | Semantic UI, state/data fetching, form UX, Core Web Vitals, **keyboard/ARIA/focus implementation** | `topic-map.md`, `accessibility-impl.md` | UI implementation, client logic, styling, frontend refactoring |
 | **`backend-engineer`** | Business logic, REST/RPC handlers, auth/sessions, queues, **SQL/migrations/query tuning**, error handling | `topic-map.md`, `sql-migrations.md` | Server endpoints, domain logic, DB queries/migrations, integrations |
-| **`qa-engineer`** | Test strategy, unit/integration/E2E tests, edge-case hunting, bug reproduction, **runtime a11y checks** | `topic-map.md`, `a11y-audit.md` *(+ `scripts/discover_test_cmd.py`)* | Feature verification, bug triage, release QA, browser checks |
+| **`qa-engineer`** | Shift-left testability, test strategy, unit/integration/API/DB/E2E tests, flaky triage, **runtime a11y & debug-mode browser checks** | `topic-map.md`, `test-engineering.md`, `browser-testing.md`, `a11y-audit.md` *(+ `scripts/discover_test_cmd.py`)* | Requirement testability review, feature verification, bug triage, release QA, browser checks |
 | **`devops-engineer`** | Dockerfiles, CI/CD pipelines, env/secret handling, Linux troubleshooting, logging/metrics, **release & rollback runbooks** | `topic-map.md`, `release-runbook.md` | Repo bootstrap, CI/CD, deployment, container/server debugging |
 | **`technical-writer`** | READMEs, architecture overviews, API reference docs, onboarding guides, changelogs | `topic-map.md`, `diataxis.md` | Writing/cleaning repo docs, API docs, release notes |
 
 ### C. Specialist Role (1 Independent Skill in v1)
 
-- **`security-engineer`**: Adversarial threat modeling, OWASP Top 10 / API Security checks, auth/RBAC boundary audits, secret & dependency hygiene, DevSecOps CI checks (`references/topic-map.md`, `references/threat-audit.md`). Invoked for auth, payments, file uploads, multi-tenancy, public APIs, and pre-launch security gates.
+- **`security-engineer`**: Scope-adapted AppSec (`Diff` / `STRIDE Threat Model` / `Full Pre-Launch Audit`), OWASP Top 10 (2025/2026) / ASVS checks, auth/session/token lifecycle audits, CI/CD & supply-chain checks, asymmetric DoS, and AI/LLM boundaries (`references/topic-map.md`, `references/threat-audit.md`). Enforces source-backed evidence without truncating findings.
 
 ### D. Intentionally Consolidated or Deferred (Zero Startup Bloat)
 
@@ -269,7 +269,7 @@ pocket-studio/
     │   ├── software-architect/            # SKILL.md, references/ (topic-map, adr), assets/, evals/
     │   ├── frontend-engineer/             # SKILL.md, references/ (topic-map, accessibility-impl), evals/
     │   ├── backend-engineer/              # SKILL.md, references/ (topic-map, sql-migrations), evals/
-    │   ├── qa-engineer/                   # SKILL.md, references/ (topic-map, a11y-audit), scripts/, evals/
+    │   ├── qa-engineer/                   # SKILL.md, references/ (topic-map, test-engineering, browser-testing, a11y-audit), scripts/, evals/
     │   ├── devops-engineer/               # SKILL.md, references/ (topic-map, release-runbook), evals/
     │   ├── technical-writer/              # SKILL.md, references/ (topic-map, diataxis), evals/
     │   └── security-engineer/             # SKILL.md, references/ (topic-map, threat-audit), evals/

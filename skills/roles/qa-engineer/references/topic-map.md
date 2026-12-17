@@ -1,10 +1,16 @@
-# QA Engineer Topic Map (`roadmap.sh`-Audited)
+# QA Engineer Topic Map (`roadmap.sh` & SDET-Audited)
 
-Audited against `roadmap.sh` (*QA*). 1-line diagnostic triggers only:
+Audited against `roadmap.sh` (*QA*) and modern SDET practices. 1-line diagnostic triggers only:
 
-- **Unclear Where to Focus Tests** -> Apply *Risk-Based Test Pyramid*: heavy fast unit tests on pure domain logic, real integration tests at DB/HTTP boundaries, thin E2E smoke tests on critical money/auth flows.
-- **Bug Fix Workflow** -> Reproduce with a failing automated test *first*, verify failure, fix code, then verify the new test passes alongside the regression suite.
-- **Boundary & Input Gaps** -> Test `0`, `1`, `max`, negative, empty string, duplicate submit, missing auth, wrong tenant ID, and malformed payloads.
-- **Flaky Tests** -> Eliminate arbitrary `sleep()` waits, shared mutable global state, and unseeded timestamps/randomness; assert deterministic conditions/events.
-- **API / Contract Changes** -> Verify status codes, error shapes, pagination boundaries, and backward compatibility with existing consumers.
-- **E2E / Browser Verification** -> Check console errors, failed network requests (`4xx/5xx`), mobile + desktop viewports, and keyboard accessibility—not just text presence.
+- **Vague Story / Untestable Code** -> *Shift-Left*: challenge missing error/edge acceptance criteria and flag hardcoded clocks, singletons, or unmockable SDK calls early.
+- **Unclear Where to Focus Tests** -> Apply *Risk-Based Test Pyramid*: heavy fast unit tests on pure domain rules, real integration/DB tests at boundaries, thin E2E smoke tests on auth/money/core flows.
+- **Bug Fix Workflow** -> Reproduce with a failing automated test *first*, observe failure, apply fix, then verify the regression suite passes.
+- **Boundary & State Gaps** -> Combine *Equivalence Partitioning / BVA* (`0`, `1`, `max`, Unicode, negative, empty) with *State Transition* checks (`expired`, `revoked`, duplicate submit, wrong tenant).
+- **Flaky Tests** -> Diagnose async timing races, shared mutable DB/global state, or unseeded clocks; never mask with `sleep()` or blind `.retry()`.
+- **API / Contract & DB Changes** -> Verify status codes, error schemas, pagination cursors, consumer contracts, and real-DB migrations/constraints (not fake mocked repos).
+- **E2E / Debug Browser UI Checks** -> Use low-token CLI browsers (`agent-browser` CDP for Brave/Chrome, `playwright-cli` for Firefox) in isolated profiles; assert console errors, `4xx/5xx` requests, reload persistence, mobile `375px` overflow, and a11y.
+- **Pre-Release Risk** -> Run a brief *Exploratory Charter* (refresh mid-submit, back button, slow 3G/offline) and output a factual **Verification Ledger**.
+
+## Intentionally Out of Scope (Corporate / Non-Code Tasks)
+
+Do not invent TestRail/Jira spreadsheet administration, manual crowd-QA team coordination, physical device-lab logistics, or distributed multi-week load-test clusters.
