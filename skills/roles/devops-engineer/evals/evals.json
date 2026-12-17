@@ -4,32 +4,44 @@
     {
       "id": 1,
       "should_trigger": true,
-      "prompt": "Create a production Dockerfile and GitHub Actions CI/CD workflow for our Go + PostgreSQL app.",
-      "expected_output": "Produces multi-stage non-root Dockerfile with .dockerignore and pinned versions, fast-to-slow CI gates including secret/vuln checks, and keeps secrets out of image layers."
+      "prompt": "Create a production Dockerfile and GitHub Actions CI/CD workflow deploying to AWS with zero static IAM keys.",
+      "expected_output": "Produces non-root multi-stage Dockerfile with .dockerignore, BuildKit secret mount, tini/exec PID 1 signal forwarding, 40-char SHA-pinned GitHub Actions, OIDC id-token auth, env-bound untrusted inputs, concurrency guard, and CVE/image scans."
     },
     {
       "id": 2,
       "should_trigger": true,
-      "prompt": "Our container keeps getting OOMKilled or failing readiness probes after deploy—help diagnose and build a rollback runbook.",
-      "expected_output": "Checks logs, memory/disk/socket signals (`ss`, `free`, `df`), `/healthz` vs `/readyz` separation, and outputs pre-release + immediate rollback steps."
+      "prompt": "Our Kubernetes pods emit 502s during rolling deploys, crash-loop when Postgres blips, and one host says disk full even though df -h shows 40% free.",
+      "expected_output": "Splits /livez (never DB) from /readyz, adds preStop sleep exceeding LB deregistration with terminationGracePeriodSeconds > preStop + drain, checks df -i / lsof +L1 / dmesg -T / ss -s, and outputs rollback triggers."
     },
     {
       "id": 3,
       "should_trigger": true,
-      "prompt": "Set up environment variable validation and graceful SIGTERM shutdown before our first production release.",
-      "expected_output": "Validates required env vars on startup (fail-fast), drains active HTTP/DB connections on SIGTERM, and documents safe migration ordering."
+      "prompt": "Configure Nginx and Caddy in front of our LLM SSE chat endpoint and set up a PostgreSQL PITR backup verification script.",
+      "expected_output": "Disables proxy buffering and gzip transform (proxy_buffering off / X-Accel-Buffering: no / flush_interval -1), extends read/write timeouts (~300s), aligns trusted-proxy X-Forwarded-* headers + staged HSTS, and builds a mktemp PITR/restore drill verifying RTO/RPO."
     },
     {
       "id": 4,
+      "should_trigger": true,
+      "prompt": "Review our Terraform RDS module and GitHub Actions apply pipeline before production launch.",
+      "expected_output": "Enforces encrypted remote locked state, lifecycle prevent_destroy on DB/storage, saved tfplan PR review before CI apply, drift detection, and explicit user confirmation before any apply/destroy mutation."
+    },
+    {
+      "id": 5,
       "should_trigger": false,
       "prompt": "Implement a dark-mode toggle button in Tailwind and Alpine.js.",
       "expected_output": "Does NOT trigger devops-engineer; routes to frontend-engineer."
     },
     {
-      "id": 5,
+      "id": 6,
       "should_trigger": false,
       "prompt": "Define the MVP user stories and non-goals for our invoice reminder feature.",
       "expected_output": "Does NOT trigger devops-engineer; routes to product-manager."
+    },
+    {
+      "id": 7,
+      "should_trigger": false,
+      "prompt": "Implement idempotency keys and a SELECT FOR UPDATE SKIP LOCKED outbox worker in our Go API.",
+      "expected_output": "Does NOT trigger devops-engineer; routes to backend-engineer."
     }
   ]
 }

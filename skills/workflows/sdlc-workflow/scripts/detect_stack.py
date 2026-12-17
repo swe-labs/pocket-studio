@@ -81,11 +81,12 @@ def detect_package_json(pkg_dir: Path) -> set[str]:
             "nextjs": ("next",),
             "react": ("react", "react-dom"),
             "nestjs": ("@nestjs/core",),
+            "nodejs-backend": ("express", "fastify", "hono", "@hono/node-server"),
             "tailwind": ("tailwindcss", "@tailwindcss/vite", "@tailwindcss/postcss"),
             "typescript": ("typescript",),
             "postgresql": ("pg", "postgres", "@neondatabase/serverless", "drizzle-orm", "prisma", "@prisma/client"),
             "htmx": ("htmx.org",),
-            "alpine": ("alpinejs",),
+            "alpine": ("alpinejs", "@alpinejs/csp"),
             "datastar": ("@starfederation/datastar",),
         }
         for label, packages in checks.items():
@@ -130,17 +131,113 @@ def detect_go(go_dir: Path, root: Path) -> set[str]:
             markers.add("htmx")
         if "x-data" in snippet or "alpine" in snippet:
             markers.add("alpine")
-        if "data-signals" in snippet or "datastar" in snippet:
+        if "data-signals" in snippet or "data-bind" in snippet or "datastar" in snippet:
             markers.add("datastar")
     return markers
 
 
+def detect_python(py_dir: Path) -> set[str]:
+    """Detect Python and FastAPI web services."""
+    markers: set[str] = set()
+    pyproject = py_dir / "pyproject.toml"
+    reqs = py_dir / "requirements.txt"
+    if pyproject.is_file() or reqs.is_file() or (py_dir / "pytest.ini").is_file():
+        markers.add("python")
+        content = (read_text(pyproject, 64_000) + "\n" + read_text(reqs, 64_000)).lower()
+        if "fastapi" in content:
+            markers.add("fastapi")
+        if any(tok in content for tok in ("psycopg", "asyncpg", "sqlalchemy", "postgres")):
+            markers.add("postgresql")
+    return markers
+
+
+SOURCE_SUFFIXES = (
+    ".go",
+    ".templ",
+    ".ts",
+    ".tsx",
+    ".js",
+    ".jsx",
+    ".svelte",
+    ".rs",
+    ".py",
+    ".sql",
+    ".tf",
+    ".tofu",
+    ".html",
+    ".css",
+)
+
+
+def inspect_project_state(root: Path, candidates: list[Path], detected: set[str]) -> dict[str, object]:
+    """Classify repo lifecycle state (empty, scaffolded, brownfield) and existing artifacts."""
+    manifests_present = bool(detected) or any(
+        (c / m).is_file()
+        for c in candidates
+        for m in ("package.json", "go.mod", "Cargo.toml", "pyproject.toml", "requirements.txt", "Dockerfile")
+    )
+
+    source_files = iter_bounded_files(root, SOURCE_SUFFIXES, max_files=25, max_depth=4)
+    source_count = len(source_files)
+
+    artifacts: list[str] = []
+    if (root / ".pocket-studio/brief.md").is_file():
+        artifacts.append(".pocket-studio/brief.md")
+    if (root / ".pocket-studio/plan.md").is_file():
+        artifacts.append(".pocket-studio/plan.md")
+    if any((root / d).is_dir() and any((root / d).glob("*.md")) for d in ("docs/specs", "docs/adr")):
+        artifacts.append("docs/specs-or-adr")
+    if (root / "README.md").is_file():
+        artifacts.append("README.md")
+
+    has_migrations = (root / "migrations").is_dir() or bool(iter_bounded_files(root, (".sql",), max_files=3, max_depth=3))
+    if has_migrations:
+        artifacts.append("sql/migrations")
+
+    has_tests = (root / "tests").is_dir() or bool(
+        iter_bounded_files(
+            root,
+            ("_test.go", ".test.ts", ".test.tsx", ".test.js", ".spec.ts", ".spec.js", "_test.py"),
+            max_files=3,
+            max_depth=4,
+        )
+    )
+    if has_tests:
+        artifacts.append("tests")
+
+    wf_dir = root / ".github/workflows"
+    has_ci_or_docker = any(
+        (root / f).is_file() for f in ("Dockerfile", "compose.yml", "docker-compose.yml")
+    ) or (wf_dir.is_dir() and any(wf_dir.glob("*.yml")))
+    if has_ci_or_docker:
+        artifacts.append("ci/docker")
+
+    if source_count == 0 and not manifests_present and not has_tests and not has_migrations:
+        state = "empty"
+        entry = "Empty dir: use devops-engineer directly for single-tool setup (Tier 0), or start product-manager -> software-architect (+ product-designer) -> devops/dev -> parallel QA/Security/Code Review."
+    elif source_count >= 4 or (source_count >= 1 and (has_tests or has_migrations or "docs/specs-or-adr" in artifacts)):
+        state = "brownfield"
+        entry = "Brownfield repo: inspect existing code/tests/git hotspots first; route isolated fixes straight to 1 owning role (Tier 0), or run PM delta brief + touched Architect/Designer checks (Tier 1)."
+    else:
+        state = "scaffolded"
+        entry = "Scaffolded skeleton: run Stage Catch-Up (product-manager -> software-architect + product-designer) before ambiguous multi-file builds; allow crystal-clear Tier 0 tasks directly."
+
+    return {
+        "project_state": state,
+        "source_file_count_capped": source_count,
+        "existing_artifacts": artifacts,
+        "recommended_entry": entry,
+    }
+
+
 def detect_repo(root: Path) -> dict[str, object]:
-    """Detect stacks and map them to local adapters vs. dynamic pointers."""
+    """Detect stacks, project lifecycle state, and map local adapters vs. dynamic pointers."""
     detected: set[str] = set()
-    for candidate in candidate_roots(root):
+    candidates = candidate_roots(root)
+    for candidate in candidates:
         detected |= detect_package_json(candidate)
         detected |= detect_go(candidate, root)
+        detected |= detect_python(candidate)
         if (candidate / "Cargo.toml").is_file():
             detected.add("rust")
 
@@ -148,6 +245,12 @@ def detect_repo(root: Path) -> dict[str, object]:
         detected.add("docker")
     if iter_bounded_files(root, (".sql",), max_files=5):
         detected.add("postgresql")
+    if iter_bounded_files(root, (".tf", ".tofu"), max_files=5):
+        detected.add("terraform")
+    if any((root / f).is_file() for f in ("Chart.yaml", "kustomization.yaml", "kustomization.yml")) or any(
+        (root / d).is_dir() for d in ("k8s", "kubernetes")
+    ):
+        detected.add("kubernetes")
 
     local_adapters: list[str] = []
     if "go" in detected and detected & {"templ", "htmx", "alpine", "datastar"}:
@@ -167,9 +270,14 @@ def detect_repo(root: Path) -> dict[str, object]:
         "shadcn": shadcn_pointer,
         "typescript": "microsoft/typescript-skills (typescript-strict) / wshobson/agents@typescript-advanced-types",
         "nestjs": "nestjs/agent-skills (nestjs, nestjs-feature, nestjs-data) + nestjs.com/llms.txt (~1.65k tok) + @nestjs/mcp",
+        "nodejs-backend": "wshobson/agents@nodejs-backend-patterns + Context7",
+        "python": "Context7 / npx skills find python",
+        "fastapi": "Context7 / npx skills find fastapi",
         "postgresql": "supabase/agent-skills@supabase-postgres-best-practices (~890 tok)",
         "rust": "apollographql/skills@rust-best-practices + leonardomso/rust-skills + rust-analyzer MCP",
         "go": "samber/cc-skills-golang@golang-code-style / @golang-testing / @golang-error-handling",
+        "terraform": "antonbabenko/terraform-skill (+ devops-engineer/references/iac-and-k8s.md)",
+        "kubernetes": "devops-engineer/references/iac-and-k8s.md + Context7",
     }
 
     upstream_pointers = {}
@@ -180,8 +288,11 @@ def detect_repo(root: Path) -> dict[str, object]:
             else:
                 upstream_pointers[key] = pointer_map[key]
 
+    state_info = inspect_project_state(root, candidates, detected)
+
     return {
         "root": str(root.resolve()),
+        **state_info,
         "detected": sorted(detected),
         "local_adapters": local_adapters,
         "upstream_pointers": upstream_pointers,

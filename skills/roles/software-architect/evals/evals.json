@@ -4,20 +4,20 @@
     {
       "id": 1,
       "should_trigger": true,
-      "prompt": "Design the data model, module boundaries, and webhook processing architecture for Stripe billing in our monolith.",
-      "expected_output": "Inspects existing layout first, preserves a modular monolith unless scale requires splitting, models tables/constraints/indexes, mandates idempotency keys & failure recovery, and lists rejected alternatives."
+      "prompt": "Design the data model, ledger invariants, module boundaries, and webhook processing architecture for Stripe billing and wallet credits in our monolith.",
+      "expected_output": "Triages Type 1 One-Way Doors, designs integer minor-unit append-only ledger + idempotency keys, avoids dual writes via transactional outbox, models FMEA matrix (timeouts/retry budgets/fallbacks), defines fitness checks, and lists rejected alternatives."
     },
     {
       "id": 2,
       "should_trigger": true,
       "prompt": "Should we split our notifications worker out into a separate Rust service or keep it in the Go app? Write an ADR.",
-      "expected_output": "Evaluates build/ops trade-offs against current scale, writes a concise ADR using adr-template.md with Context, Decision, Considered Alternatives, and Reversibility."
+      "expected_output": "Classifies reversibility (Type 1 vs Type 2), evaluates operational TCO and capacity math against current scale, writes an ADR using adr-template.md with Blast Radius, Fitness Guardrail, and N-1 Rollback."
     },
     {
       "id": 3,
       "should_trigger": true,
-      "prompt": "Plan how to migrate our single-tenant database schema to multi-tenant org isolation with zero downtime.",
-      "expected_output": "Applies expand-contract migration boundaries, enforces tenant scoping at data-access layer/Postgres RLS, and analyzes failure/rollback modes before coding."
+      "prompt": "Plan how to migrate our single-tenant database schema (including soft-deleted users and audit logs) to multi-tenant org isolation with zero downtime.",
+      "expected_output": "Applies N-1 Expand-Contract migration steps, partial unique indexes for soft deletes, DB-layer tenant isolation (RLS security_invoker) + noisy-neighbor protections, and PII anonymization vs audit immutability."
     },
     {
       "id": 4,

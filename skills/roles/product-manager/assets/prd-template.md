@@ -1,23 +1,27 @@
 # Feature Brief / PRD: <Title>
 
-## 1. Problem & Target User
-- **Who**:
-- **Pain / Job-to-be-Done**:
-- **Desired Outcome**:
+## 1. Problem, Appetite & Risks
+- **Target User & JTBD**:
+- **Why Workarounds Fail & Desired Outcome**:
+- **Appetite / Timebox & Rabbit Holes**:
+- **Four Big Risks Check (Value / Usability / Feasibility / Viability)**:
 
-## 2. Scope & Non-Goals
-### In Scope (MVP Slice)
-- 
+## 2. Scope & Explicit Non-Goals
+### In Scope (MVP Vertical Slice)
+-
 
-### Explicit Non-Goals (Out of Scope Now)
-- 
+### Explicit Non-Goals (Out of Scope Now — `>= 3`)
+-
 
-## 3. User Flows & Acceptance Criteria
+## 3. User Flows, Acceptance Criteria & Conditional Edges
 ### Story 1: <Action>
 - **Given** ... **When** ... **Then** ...
-- **Error / Edge cases**:
+- **Error, Empty, Loading & Permission Denial States**:
+- **[If Touched] RBAC / Billing-Quota / Deletion-GDPR / Rollout Flag**:
+- **[If AI Feature] Golden Eval Gate, Unhappy Fallback, TTFT/Cost Budget & HITL**:
 
-## 4. Constraints, Metrics & Open Questions
-- **Success signal**:
+## 4. Metrics, Guardrails & Open Decisions
+- **Primary Activation / Outcome Metric + Tracked Events**:
+- **Guardrail Counter-Metrics** *(reliability, latency, cost, tickets, churn)*:
 - **Constraints / Dependencies**:
-- **Open decisions**:
+- **Open Decisions for Design / Architect / QA**:

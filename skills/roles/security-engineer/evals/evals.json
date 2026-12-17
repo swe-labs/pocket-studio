@@ -4,32 +4,44 @@
     {
       "id": 1,
       "should_trigger": true,
-      "prompt": "Perform an adversarial security review of our multi-tenant API, invite token lifecycle, and PostgreSQL RLS setup before launch.",
-      "expected_output": "Audits trust boundaries, IDOR/BOLA tenant isolation, token CSPRNG/hashing/revocation/expiry, role escalation/mass assignment, RLS security_invoker, and asymmetric DoS; outputs full file:line findings with abuse scenarios and minimal fixes without truncating details."
+      "prompt": "Perform an adversarial pre-launch review of our multi-tenant Postgres RLS setup behind PgBouncer, Stripe idempotency keys, and OAuth/JWT login flow.",
+      "expected_output": "Audits SET vs SET LOCAL PgBouncer tenant leaks, RLS USING+WITH CHECK, non-owner/FORCE RLS and security_invoker views, (tenant_id, idempotency_key) + request_hash tamper checks, JWT alg confusion, OAuth state/PKCE/exact redirect_uri, localStorage token storage, and protocol-relative //host open redirects with full un-truncated file:line evidence."
     },
     {
       "id": 2,
       "should_trigger": true,
-      "prompt": "Audit this webhook handler, OAuth callback, and user avatar URL importer for signature bypass, state/PKCE flaws, and SSRF.",
-      "expected_output": "Verifies raw-body HMAC + replay window, OAuth state/PKCE binding, and private/link-local/DNS-rebinding SSRF protections."
+      "prompt": "Threat-model our RAG AI assistant that reads customer support emails and proposes CRM updates or outbound email replies.",
+      "expected_output": "Loads ai-and-llm-security.md and runs STRIDE covering indirect email prompt injection (LLM01/ASI01), cross-tenant vector retrieval filtering (LLM02), schema-validated tool arguments + mandatory HITL approval before sending emails/mutating CRM (LLM06), XSS sanitization on rendered output, and token cost caps."
     },
     {
       "id": 3,
       "should_trigger": true,
-      "prompt": "Check our file upload flow, GitHub Actions CI workflow, and Templ/HTML markdown rendering for XSS, ZipSlip, or supply-chain risks.",
-      "expected_output": "Audits MaxBytesReader limits, magic-byte validation, isolated upload serving headers, SVG script risks, unescaped template rendering, and CI/Action pinning."
+      "prompt": "Check our file upload handler, GitHub Actions CI/Terraform pipeline, and X-Forwarded-For rate limiter for vulnerabilities.",
+      "expected_output": "Audits MaxBytesReader caps, magic-byte validation, isolated sandbox headers for SVG/HTML, rightmost untrusted X-Forwarded-For parsing, 40-char Action SHAs, OIDC vs static keys, github.event script injection, pull_request_target, BuildKit secret leaks, and encrypted remote tfstate."
     },
     {
       "id": 4,
+      "should_trigger": true,
+      "prompt": "Run a Diff security review on this webhook handler and PDF exporter PR before merge.",
+      "expected_output": "Scopes audit to changed files and callers, verifies raw-body HMAC + replay timestamp window, checks asymmetric CPU/PDF DoS and error leakage, separates unproven leads, and ends with Verified Controls and Runtime Checks Not Executed."
+    },
+    {
+      "id": 5,
       "should_trigger": false,
       "prompt": "Adjust the spacing tokens and typography scale on our marketing hero section.",
       "expected_output": "Does NOT trigger security-engineer; routes to product-designer / frontend-engineer."
     },
     {
-      "id": 5,
+      "id": 6,
       "should_trigger": false,
-      "prompt": "Write unit tests for pagination cursor encoding in listOrders().",
+      "prompt": "Write unit and browser Playwright tests for pagination cursor encoding in listOrders().",
       "expected_output": "Does NOT trigger security-engineer; routes to qa-engineer / backend-engineer."
+    },
+    {
+      "id": 7,
+      "should_trigger": false,
+      "prompt": "Debug why Kubernetes pods emit 502s during rolling restarts and check disk inodes with df -i.",
+      "expected_output": "Does NOT trigger security-engineer; routes to devops-engineer."
     }
   ]
 }

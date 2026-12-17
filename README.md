@@ -1,86 +1,106 @@
-# Pocket Studio
+# Pocket Studio (`v1.3.0`)
 
 **A portable, zero-bloat AI Software Company Skill System built on the open [Agent Skills (`SKILL.md`) standard](https://agentskills.io).**
 
-Pocket Studio gives a solo developer or small team the decision-making rigor of a full software organization—from product framing and UX design to architecture, implementation, security, QA, DevOps, and documentation—without heavy multi-agent servers, corporate org-chart bloat, or context-hogging instruction dumps.
+Pocket Studio gives solo developers, freelancers, and small product teams senior-level software company execution—from problem discovery and UX/WCAG 2.2 design to architecture, backend/frontend implementation, security audits, QA concurrency/browser checks, DevOps/SRE hardening, and documentation—without heavy runtime servers, corporate ceremony, or context-bloating instruction dumps.
 
-> **Read [ARCHITECTURE.md](./ARCHITECTURE.md)** for the full 7-deliverable technical blueprint, competitor benchmark, `roadmap.sh` audit, and evaluation spec.
+> Read **[ARCHITECTURE.md](./ARCHITECTURE.md)** for the full architectural blueprint, competitor comparison, `roadmap.sh` audit methodology, and evaluation spec, and **[CHANGELOG.md](./CHANGELOG.md)** for `v1.3.0` release notes.
 
 ---
 
 ## Core Design Principles
 
-1. **Roles as decision lenses, not org-chart theater**: Consolidates software delivery into **11 lean skills** (`8 Core + 1 Specialist + 2 Workflows`) so startup metadata stays compact and role boundaries only exist where mental models genuinely diverge.
-2. **Zero-bloat dynamic resolution**: Local skills never cache megabytes of framework docs or silently accumulate third-party skills. Pocket Studio uses a **3-tier context resolver**—local lightweight conventions first, automatic live docs (`llms.txt`, Context7, official MCPs) second, and **user-prompted external skill escalation** (`npx skills find` / transient `npx skills use`) only when deep vendor specialization is needed.
-3. **Dynamic-first stack strategy (`stack-catalog.md` + `go-hypermedia`)**: Avoids duplicating vendor-owned stack skills locally. Official or well-known stacks (`TypeScript`, `React / Next.js`, `Tailwind / shadcn/ui`, `Svelte`, `NestJS`, `PostgreSQL`, `Rust`) resolve dynamically via upstream pointers (`llms.txt`, MCPs, Context7, and prompted `npx skills use`), leaving **only `skills/stacks/go-hypermedia/`** locally to unify the multi-tool Go + Templ + HTMX + Alpine.js + Datastar hypermedia boundary.
-4. **Adaptive execution (single-agent portable, subagent-aware)**: Works sequentially inside a single agent on any harness; when a harness supports subagents (e.g., Antigravity, Claude Code, Codex), verification roles (`qa-engineer`, `security-engineer`, `code-review`) run in isolated contexts so builders never grade their own work.
-5. **`roadmap.sh`-audited role topic maps (`references/topic-map.md`)**: Each role skill is audited against `roadmap.sh` and industry syllabi to avoid blind spots, storing compact 1-line-per-topic trigger heuristics in `references/topic-map.md` (never textbook definitions inside `SKILL.md`).
-6. **Fast paths by complexity & zero-adapter v1 portability**: Routine fixes bypass multi-role ceremony (`Tier 0 Quick`); pure `agentskills.io` folders work via `npx skills` across 75+ harnesses without custom runtime lock-in.
+1. **Roles as decision lenses, not org-chart theater**: Organizes software delivery into **12 portable skills** (`2 Workflows + 8 Core Roles + 1 Security Specialist + 1 Cohesive Stack Adapter`) so startup context stays lean (~437 lines across all 12 `SKILL.md` entrypoints) and boundaries match real engineering trade-offs.
+2. **Project-state intake & serial-vs-parallel DAG (`sdlc-workflow`)**: Classifies whether a repository is `empty`, `scaffolded`, or `brownfield` via [`detect_stack.py`](./skills/workflows/sdlc-workflow/scripts/detect_stack.py), keeps scope/contracts serial before coding, unlocks contract-frozen parallel build/verification lanes, and catches mismatched role picks early via built-in **Role & State Guards**.
+3. **Zero-bloat dynamic stack resolution**: Never caches megabytes of vendor framework docs locally. Resolves stacks via a **3-tier resolver**—local project conventions first, targeted live docs (`llms.txt` indexes, official MCPs, Context7) second, and **user-prompted external skills** (`npx skills find` / transient `npx skills use`) third—keeping only [`skills/stacks/go-hypermedia/`](./skills/stacks/go-hypermedia/SKILL.md) locally for server-driven Go hypermedia.
+4. **Adaptive execution & isolated verification**: Works sequentially inside any single-agent harness; when a harness supports subagents (e.g., Antigravity, Claude Code, Codex), isolated verification evaluators (`qa-engineer`, `security-engineer`, `code-review`) run in fresh contexts so builders never grade their own code.
+5. **Conditional playbooks & compact `roadmap.sh` topic maps**: Specialized depth (`AI/LLM`, `Terraform/Kubernetes`, `Core Web Vitals/SSR`, `Outbox Workers/OTel`, `OpenAPI/llms.txt`) lives in scoped `references/*.md` files loaded only when touched.
 
 ---
 
-## Skill Roster (11 Baseline Skills)
+## Quickstart (`< 60s`)
 
-| Category | Skill | Responsibility |
+Install across Antigravity, Claude Code, Codex, Cursor, OpenCode, and 75+ harnesses via [`vercel-labs/skills`](https://github.com/vercel-labs/skills):
+
+```bash
+# Install the full 12-skill suite globally or into a project
+npx skills add swe-labs/pocket-studio --all
+npx skills add swe-labs/pocket-studio -a claude-code cursor
+
+# Or install individual roles / workflows / stack adapters
+npx skills add swe-labs/pocket-studio --skill sdlc-workflow
+npx skills add swe-labs/pocket-studio --skill backend-engineer
+npx skills add swe-labs/pocket-studio --skill go-hypermedia
+
+# Upgrade from <= v1.1.0 (if updating from the former company-workflow name)
+npx skills remove company-workflow -y && npx skills add swe-labs/pocket-studio --all
+```
+
+Inspect a project's lifecycle state, stack, test commands, or validate Pocket Studio locally:
+
+```bash
+# Detect lifecycle state (empty / scaffolded / brownfield) + stacks in any repo
+python3 skills/workflows/sdlc-workflow/scripts/detect_stack.py /path/to/repo
+
+# Discover project lint / typecheck / test commands
+python3 skills/roles/qa-engineer/scripts/discover_test_cmd.py /path/to/repo
+
+# Validate Pocket Studio specs, links, evals, and helper scripts
+python3 scripts/validate.py
+```
+
+---
+
+## Skill Roster (12 Portable Skills)
+
+| Category | Skill (`v1.3.0`) | Responsibility |
 | :--- | :--- | :--- |
-| **Workflow** | `company-workflow` | Complexity gating (`Tier 0/1/2`), multi-role handoff order, conflict precedence, stack resolver |
-| **Workflow** | `code-review` | Cross-role PR verification lens (Architecture + Security + QA + Accessibility) |
-| **Core Role** | `product-manager` | Problem framing, PRDs, user stories, acceptance criteria, non-goals, scope control |
-| **Core Role** | `product-designer` | User flows, IA, wireframes, design tokens, component states, **WCAG/a11y design specs** |
-| **Core Role** | `software-architect` | ADRs, system boundaries, data/schema modeling, API contracts, failure-mode analysis |
-| **Core Role** | `frontend-engineer` | Semantic UI, client state, Core Web Vitals, **keyboard/ARIA/focus implementation** |
-| **Core Role** | `backend-engineer` | Domain logic, APIs, auth/sessions, background jobs, **SQL/migrations/query tuning** |
-| **Core Role** | `qa-engineer` | Test strategy, unit/integration/E2E tests, edge-case hunting, **a11y verification** |
-| **Core Role** | `devops-engineer` | Docker, CI/CD, secrets hygiene, Linux ops, observability, **release & rollback runbooks** |
-| **Core Role** | `technical-writer` | Diátaxis docs, READMEs, API references, onboarding guides, changelogs |
-| **Specialist** | `security-engineer` | Threat modeling, OWASP checks, RBAC/auth audits, DevSecOps CI checks |
+| **Workflow** | `sdlc-workflow` | Project-state intake (`empty`/`scaffolded`/`brownfield`), `Tier 0/1/2` gating, serial/parallel DAG, wrong-role/override guards, dynamic stack resolver |
+| **Workflow** | `code-review` | Intent check vs. brief, Google code health + Conventional Comments blocking labels, cross-role diff landmines, escalation to Security/QA |
+| **Core Role** | `product-manager` | Four Big Risks, Shape Up Appetite/Rabbit Holes, `<=5` clarifying questions, Non-Goals, conditional SaaS edges (RBAC/billing/GDPR), AI Golden Eval specs, metrics/guardrails |
+| **Core Role** | `product-designer` | Domain-fit aesthetics, active microcopy, Undo vs. irreversible confirm rules, W3C DTCG tokens, **WCAG 2.2 AA** specs (`2.4.11`/`2.5.7`/`2.5.8`/`3.3.7`/`3.3.8`), AI/table UX |
+| **Core Role** | `software-architect` | Type 1/2 reversibility triage, C4 boundaries, ledgers/fencing tokens/OLTP-OLAP/RLS/Redis invariants, FMEA & retry budgets, `N-1` expand-contract, Fitness Functions, LLM gateway governance |
+| **Core Role** | `frontend-engineer` | Semantic HTML, WAI-ARIA APG (`inert`/roving `tabindex`), WCAG 2.2, `AbortController`, `Idempotency-Key`/RFC 9457 clients, DOMPurify/`//host` redirect guards, CWV/SSR hydration, `320px`/`dvh` |
+| **Core Role** | `backend-engineer` | Boundary auth/BOLA/SSRF, Stripe `(tenant_id, idempotency_key)` (`409`/`422`), RFC 9457, IETF `RateLimit-*`, Postgres `lock_timeout`/`NOT VALID`/PgBouncer/deadlocks, outbox leases/DLQ, `/livez` vs. `/readyz`, OTel |
+| **Core Role** | `qa-engineer` | Shift-left testability, EP/BVA/state matrices, parallel race tests, real-DB/RLS/`N-1`/OpenAPI drift/Fitness Functions, AI evals & `k6` smoke checks, **WCAG 2.2 + isolated debug browser checks** |
+| **Core Role** | `devops-engineer` | Docker/BuildKit/PID 1 hardening, 40-char SHA + OIDC CI, Nginx/Caddy TLS+SSE proxies, Terraform/K8s (`preStop`/`prevent_destroy`), Postgres WAL PITR drills, burn-rate SLOs, Linux USE triage |
+| **Core Role** | `technical-writer` | `Docs-with-Code` verification, sanitized snippets, Diátaxis + Google Style Guide, OpenAPI 3.1/RFC 9457/webhook API docs, `/llms.txt` indexes, Keep a Changelog & SemVer migrations |
+| **Specialist** | `security-engineer` | `Diff`/`STRIDE`/`Full Pre-Launch` audits, OWASP Top 10:2025 / API Top 10 / ASVS 5.0, RLS+PgBouncer/CI injection/`.tfstate` checks, conditional OWASP LLM/RAG/HITL security, full untruncated `file:line` output |
+| **Stack Adapter** | `go-hypermedia` | Unifies Go + Templ + HTMX + Alpine.js (`@alpinejs/csp`) + Datastar v1 (`PatchElements`/`PatchSignals`), `Vary: HX-Request`, `templ.SafeURL`/XSS/CSP nonces |
 
 > **Why aren't `accessibility-specialist` and `database-engineer` separate baseline skills?**
-> Accessibility belongs inside design, frontend, and QA by default rather than being skipped as an optional afterthought. Schema modeling and SQL belong naturally across `software-architect`, `backend-engineer`, and dynamic Postgres upstream pointers (`supabase/agent-skills`)—with deep DBA/SEO/business packs kept optional or loaded dynamically.
+> Accessibility runs automatically inside `product-designer`, `frontend-engineer`, and `qa-engineer` instead of being skipped as an optional extra. Core database boundaries and SQL engineering live across `software-architect` + `backend-engineer` + dynamic Postgres tooling (`supabase/agent-skills`).
+
+---
+
+## How Project-State Routing Works
+
+Instead of picking roles randomly, `sdlc-workflow` adapts to what already exists in the repository (`routing-and-execution.md`):
+
+- **`empty` / `scaffolded` directory**: Small single-tool setup (`Tier 0`) routes directly to `devops-engineer`. Multi-file product builds follow serial contract gates first (`product-manager` -> `software-architect` + `product-designer` [+ `security-engineer` STRIDE]), then contract-locked parallel implementation (`devops-engineer` + `backend-engineer` + `frontend-engineer`, keeping `go-hypermedia` sequential/feature-sliced), parallel isolated evaluators (`qa-engineer` + `security-engineer` + `code-review`), and final `technical-writer` + release checks.
+- **`brownfield` codebase**: Runs code archaeology first (existing conventions, tests, git hotspots). Isolated fixes (`Tier 0`) jump straight to the single owning role; cross-boundary additions (`Tier 1`) run a PM delta brief + impacted Architect/Designer checks + regression-focused verification; unfamiliar legacy audits run Architect + Security + QA concurrently.
+- **Wrong-Role & Missing-Prerequisite Guards**: Every skill surfaces clear role mismatches or missing upstream specs before wasting tokens—honoring explicit low-risk overrides with a caveat while refusing silent bypasses of Type 1 Security or Data-Loss gates.
 
 ---
 
 ## Technology Stack Strategy (Dynamic-First + Zero Bloat)
 
-Pocket Studio maximizes **dynamic upstream pointers** wherever official or well-known ecosystems exist, avoiding local stale copies and keeping startup stack overhead near zero:
-
-| Stack | Packaging | How Context Loads |
+| Stack / Domain | Packaging | How Context Loads |
 | :--- | :--- | :--- |
-| **Go + Templ + HTMX + Alpine.js + Datastar** | `skills/stacks/go-hypermedia/` | **Only local stack adapter**: unifies the server-driven HTML fragment boundary (pairs with targeted `templ.guide/llms.md` + `samber/cc-skills-golang@golang-code-style`) |
-| **PostgreSQL / SQL** | Dynamic Upstream Pointer | `supabase/agent-skills@supabase-postgres-best-practices` (~890 tok) + Postgres/Supabase MCP |
-| **NestJS** | Dynamic Upstream Pointer | Official `nestjs/agent-skills` (`nestjs`, `nestjs-data`, `nestjs-auth`, etc.) + `nestjs.com/llms.txt` (~1.65k tok) + `@nestjs/mcp` |
-| **Rust** | Dynamic Upstream Pointer | `apollographql/skills@rust-best-practices` / `leonardomso/rust-skills` + `rust-analyzer` MCP + `rustdoc` `llms.txt` |
-| **Svelte / SvelteKit** *(explicitly supported beyond roadmap.sh)* | Dynamic Upstream Pointer | Auto-fetches `svelte.dev/llms.txt` (~418 tok) or `@sveltejs/mcp`; prompts user for `sveltejs/ai-tools@svelte-code-writer` (~567 tok) / `huntabyte/shadcn-svelte@shadcn-svelte` |
-| **React / Next.js / Tailwind & shadcn/ui** | Dynamic Upstream Pointer | Targeted `nextjs.org/docs/llms.txt` / `ui.shadcn.com/llms.txt` (~3.06k tok), `next-devtools-mcp`, `shadcn@latest mcp`, Context7; prompts user for `vercel-labs/agent-skills@vercel-react-best-practices` & `@web-design-guidelines` |
-| **TypeScript** | Dynamic Upstream Pointer | Official `microsoft/typescript-skills` (`typescript-strict`, `typescript-build-references`, `typescript-publish-types`) |
-| **HTML / CSS / JS** | Built-in | Handled natively by `product-designer` + `frontend-engineer` without standalone skills |
-
----
-
-## How Dynamic Skill & Doc Escalation Works
-
-```text
-Task arrives (e.g., "Build a Svelte 5 form with PostgreSQL")
-  │
-  ├─► Tier 1 (Local): Load matched role SKILL.md + conditional references/topic-map.md
-  │                   (plus skills/stacks/go-hypermedia ONLY on Go hypermedia repos)
-  │
-  ├─► Tier 2 (Live Docs - Automatic): Fetch targeted llms.txt index / MCP (@sveltejs/mcp) / Context7
-  │                                  (~500–2,000 tokens; avoids dumping raw llms-full.txt)
-  │
-  └─► Tier 3 (External Skill - Prompted): Need deep vendor rules/autofixers?
-        └─► Agent checks stack-catalog.md or runs `npx skills find <topic>`
-        └─► Prompts user:
-            "Found `sveltejs/ai-tools@svelte-code-writer` (and `supabase/agent-skills`).
-             Run transiently (`npx skills use`), install to project (`npx skills add`),
-             or continue using live docs only?"
-```
+| **Go + Templ + HTMX + Alpine.js + Datastar v1** | [`skills/stacks/go-hypermedia/`](./skills/stacks/go-hypermedia/SKILL.md) | **Only local stack adapter**; pairs with targeted `templ.guide/llms.md` & `samber/cc-skills-golang` |
+| **PostgreSQL / SQL** | Dynamic Pointer | `supabase/agent-skills@supabase-postgres-best-practices` (~890 tok) + Postgres/Supabase MCP |
+| **Node.js Backend / NestJS** | Dynamic Pointer | `nestjs/agent-skills` (`nestjs`, `nestjs-data`, etc.) + `nestjs.com/llms.txt` (~1.65k tok) + `@nestjs/mcp` + `wshobson/agents@nodejs-backend-patterns` |
+| **Python / FastAPI** | Dynamic Pointer | FastAPI docs / Context7 + `npx skills find fastapi` |
+| **Rust** | Dynamic Pointer | `apollographql/skills@rust-best-practices` / `leonardomso/rust-skills` + `rust-analyzer` MCP |
+| **Svelte / SvelteKit** | Dynamic Pointer | `svelte.dev/llms.txt` (~418 tok) / `@sveltejs/mcp`; prompted `sveltejs/ai-tools@svelte-code-writer` (~567 tok) / `huntabyte/shadcn-svelte@shadcn-svelte` |
+| **React / Next.js / Tailwind / shadcn/ui** | Dynamic Pointer | Targeted `nextjs.org/docs/llms.txt` / `ui.shadcn.com/llms.txt` (~3.06k tok), `next-devtools-mcp`, `shadcn@latest mcp`, `vercel-labs/agent-skills` (`@vercel-react-best-practices`, `@web-design-guidelines`) |
+| **TypeScript** | Dynamic Pointer | `microsoft/typescript-skills` (`typescript-strict`, `typescript-build-references`, `typescript-publish-types`) |
+| **Terraform / OpenTofu & Kubernetes** | Conditional + Pointer | `devops-engineer/references/iac-and-k8s.md` + `antonbabenko/terraform-skill` |
+| **Browser QA / SAST / Code Review / Docs** | Dynamic Pointers | `vercel-labs/agent-browser@agent-browser`, `microsoft/playwright-cli@playwright-cli`, `wshobson/agents@e2e-testing-patterns`, `redhatproductsecurity/prodsec-skills@semgrep`, `mattpocock/skills@code-review`, `riekelt/technical-writer` |
 
 ---
 
 ## Repository Layout
-
-All installable skills live under `skills/` (`skills/<category>/<name>/SKILL.md`) so `npx skills add` discovers them out of the box without requiring `--full-depth`:
 
 ```text
 pocket-studio/
@@ -88,70 +108,33 @@ pocket-studio/
 ├── ARCHITECTURE.md
 ├── CHANGELOG.md
 ├── LICENSE
-├── .github/workflows/ci.yml           # Runs scripts/validate.py + skills CLI discovery
+├── .github/workflows/ci.yml           # SHA-pinned CI running validate.py + skills CLI discovery
 ├── scripts/
-│   └── validate.py                    # Spec, link, evals, and helper-script validator
+│   └── validate.py                    # Spec, link, evals, and helper-script regression suite
 └── skills/
     ├── workflows/
-    │   ├── company-workflow/          # Complexity gating, handoffs, stack-catalog.md, detect_stack.py
-    │   └── code-review/               # Cross-role PR review checklist
+    │   ├── sdlc-workflow/             # Project-state intake, routing DAG, stack-catalog.md, detect_stack.py
+    │   └── code-review/               # Cross-role PR review checklist & Conventional-Comment rubric
     ├── roles/
-    │   ├── product-manager/           # Each role keeps <350-line SKILL.md + topic-map.md + refs
+    │   ├── product-manager/           # SKILL.md + references/ + assets/prd-template.md + evals/
     │   ├── product-designer/
-    │   ├── software-architect/
+    │   ├── software-architect/        # SKILL.md + references/ + assets/adr-template.md + evals/
     │   ├── frontend-engineer/
     │   ├── backend-engineer/
-    │   ├── qa-engineer/
+    │   ├── qa-engineer/               # SKILL.md + references/ + scripts/discover_test_cmd.py + evals/
     │   ├── devops-engineer/
     │   ├── technical-writer/
     │   └── security-engineer/
     └── stacks/
-        └── go-hypermedia/             # Only local stack adapter (Go + Templ + HTMX + Alpine + Datastar)
+        └── go-hypermedia/             # Sole local cohesive stack adapter
 ```
-
----
-
-## Installation & Usage
-
-Install via [`vercel-labs/skills`](https://github.com/vercel-labs/skills) from [`swe-labs/pocket-studio`](https://github.com/swe-labs/pocket-studio) or from a local clone across Antigravity, Claude Code, Codex, Cursor, OpenCode, and 75+ harnesses:
-
-```bash
-# Install the full 12-skill suite from GitHub or a local checkout
-npx skills add swe-labs/pocket-studio -a claude-code cursor
-npx skills add ./pocket-studio -p -a claude-code cursor -y
-
-# Or install individual roles / cohesive stack adapters
-npx skills add swe-labs/pocket-studio --skill product-designer
-npx skills add swe-labs/pocket-studio --skill go-hypermedia
-
-# Restore team-pinned skills from skills-lock.json
-npx skills install --frozen-lockfile
-
-# Run a specialized external skill transiently without installing it to disk
-npx skills use sveltejs/ai-tools@svelte-code-writer
-```
-
-Run local repo validation at any time:
-
-```bash
-python3 scripts/validate.py
-```
-
----
 
 ## Two-Tier Artifact Handoffs
 
-To keep target repositories clean while preserving context across multi-role tasks:
+- **Ephemeral scratchpad (`.pocket-studio/`, gitignored)**: Working briefs (`brief.md`), plans (`plan.md`), QA ledgers (`qa-report.md`), and security notes (`security-notes.md`) during active execution.
+- **Durable docs (`docs/specs/`, `docs/adr/`)**: Promoted only for `Tier 1` / `Tier 2` work worth preserving in version control.
 
-- **Ephemeral scratchpad (`.pocket-studio/`, gitignored)**: Working briefs, task checklists, QA/security audit reports, and handoff notes during active execution.
-- **Durable docs (`docs/specs/`, `docs/adr/`)**: Promoted only for `Tier 1` features and `Tier 2` greenfield/architecture work so repos stay uncluttered on day-to-day fixes.
+## Version & Status
 
----
-
-## Status & Implementation Roadmap
-
-- **Current stage**: **Published (`v1.1.0`) at [`swe-labs/pocket-studio`](https://github.com/swe-labs/pocket-studio)** and indexed on [`skills.sh/swe-labs/pocket-studio`](https://skills.sh/swe-labs/pocket-studio) — all 12 skills validated via `scripts/validate.py` and GitHub Actions CI.
-- **Phase 1 (Done)**: Vertical slice (`company-workflow`, `product-manager`, `product-designer`, `software-architect`, `frontend-engineer`, `skills/stacks/go-hypermedia`, `stack-catalog.md`, `detect_stack.py`) validated with `skills --list` discovery.
-- **Phase 2 (Done)**: Full delivery loop (`backend-engineer`, `qa-engineer` + `discover_test_cmd.py`, `devops-engineer`, `technical-writer`, `security-engineer`, `code-review`, and `evals/evals.json` suites across all 12 skills).
-- **Phase 3 (Done)**: Live-verified upstream pointers and measured execution token budgets (`svelte.dev/llms.txt` ~418 tok vs. `llms-full.txt` 327k–1.21M tok; `npx skills use` ~567–1,903 tok); hardened `detect_stack.py` for monorepos and bounded traversal.
-- **Phase 4 (Done)**: Added Apache-2.0 `LICENSE`, `CHANGELOG.md`, `scripts/validate.py`, and `.github/workflows/ci.yml`; published to `swe-labs/pocket-studio`, verified CI + `skills.sh` indexing, and upgraded `security-engineer` + `qa-engineer` depth in `v1.1.0`. Optional `adapters/` remain deferred until concrete harness gaps appear.
+- **Current version (`v1.3.0`)**: All 12 skills audited against primary engineering standards (`roadmap.sh`, OWASP 2025/ASVS 5.0/LLM Top 10, WCAG 2.2 AA, W3C DTCG, Google SRE/Dev Style Guide, RFC 9457, IETF `RateLimit-*`, Stripe Idempotency, Anthropic *Building Effective Agents*, Datastar v1), `company-workflow` renamed to **`sdlc-workflow`**, and all automated links/evals/scripts passing [`scripts/validate.py`](./scripts/validate.py).
+- **Distribution**: Designed for [`swe-labs/pocket-studio`](https://github.com/swe-labs/pocket-studio) and [`skills.sh/swe-labs/pocket-studio`](https://skills.sh/swe-labs/pocket-studio); see **[CHANGELOG.md](./CHANGELOG.md)** for full version history.

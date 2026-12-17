@@ -4,32 +4,44 @@
     {
       "id": 1,
       "should_trigger": true,
-      "prompt": "I want to add an AI meeting notes feature to my solo SaaS. Help me scope an MVP and define acceptance criteria.",
-      "expected_output": "Frames target user and JTBD, cuts scope into MVP Must-Haves vs explicit Non-Goals, writes testable Given/When/Then criteria including error/edge cases, and surfaces open risks."
+      "prompt": "I want to add an AI meeting notes and follow-up email sender to my solo SaaS. Help me scope an MVP and define acceptance criteria.",
+      "expected_output": "Frames JTBD, Appetite, and Four Big Risks, asks clarifying trade-off questions with defaults, cuts MVP Must-Haves vs >=3 Non-Goals, loads ai-specs.md for Golden Eval thresholds, low-confidence/empty-transcript fallbacks, TTFT/token budget, HITL confirmation before sending emails, and activation + guardrail metrics."
     },
     {
       "id": 2,
       "should_trigger": true,
-      "prompt": "Write a concise PRD for adding workspace roles and permissions without bloating v1.",
-      "expected_output": "Produces a structured brief matching prd-template.md with clear user outcomes, explicit non-goals, success signal, and open questions for designer/architect."
+      "prompt": "Write a PRD for adding workspace roles, team billing seats, and account deletion without bloating v1.",
+      "expected_output": "Uses prd-template.md with clear user outcomes, >=3 explicit non-goals, conditional RBAC permission matrix, billing seat/downgrade limits, GDPR anonymization vs immutable audit rows, feature flag check, and open handoffs for designer/architect/QA."
     },
     {
       "id": 3,
       "should_trigger": true,
       "prompt": "We have 12 requested dashboard features and only 2 weeks before launch—help prioritize what makes the cut.",
-      "expected_output": "Applies MoSCoW/RICE and User Impact vs. Build Cost trade-offs to recommend a strict cut list with rationale."
+      "expected_output": "Applies Shape Up Appetite + MoSCoW/RICE and User Impact vs. Build Cost trade-offs to cut rabbit holes and recommend a strict vertical-slice cut list."
     },
     {
       "id": 4,
+      "should_trigger": true,
+      "prompt": "Should we spend 4 weeks building a full multi-region workflow marketplace or test demand first?",
+      "expected_output": "Identifies Value/Viability risk as primary, recommends the cheapest falsifiable validation experiment before engineering build, and sets clear outcome + guardrail criteria."
+    },
+    {
+      "id": 5,
       "should_trigger": false,
       "prompt": "Why is this PostgreSQL query doing a sequential scan on the orders table?",
       "expected_output": "Does NOT trigger product-manager; routes to backend-engineer (+ Postgres pointer)."
     },
     {
-      "id": 5,
+      "id": 6,
       "should_trigger": false,
       "prompt": "Fix keyboard focus trapping in our dialog modal component.",
       "expected_output": "Does NOT trigger product-manager; routes to frontend-engineer."
+    },
+    {
+      "id": 7,
+      "should_trigger": false,
+      "prompt": "Compare PostgreSQL row-level security vs. schema-per-tenant for noisy-neighbor isolation.",
+      "expected_output": "Does NOT trigger product-manager; routes to software-architect."
     }
   ]
 }

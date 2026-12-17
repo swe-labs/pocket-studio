@@ -4,32 +4,44 @@
     {
       "id": 1,
       "should_trigger": true,
-      "prompt": "Build an accessible modal dialog and invite form with loading, empty, and inline validation states.",
-      "expected_output": "Uses native semantic controls and labels, implements focus trapping, Escape close, focus restoration, aria-describedby/live errors, disabled double-submit guard, and resolves stack docs dynamically."
+      "prompt": "Build an accessible modal dialog, autocomplete combobox, and invite form with inline errors and payment retry submission.",
+      "expected_output": "Uses native controls/dialog or inert background + trigger focus return, aria-activedescendant combobox with scroll-into-view, pre-mounted aria-live container, preserved inputs, Idempotency-Key + RFC 9457 handling, and Testing Library role/userEvent tests."
     },
     {
       "id": 2,
       "should_trigger": true,
-      "prompt": "Our landing page LCP is 4.2s and layout shifts when the notification banner mounts—optimize it.",
-      "expected_output": "Identifies LCP preload/SSR bottleneck and CLS missing reserved space, fixes rendering/layout without breaking responsive widths."
+      "prompt": "Our Next.js landing page has LCP 4.2s, INP 340ms from heavy table filtering, CLS shifts, and a React hydration mismatch warning on timestamps.",
+      "expected_output": "Loads performance-and-ssr.md to add fetchpriority/preload without lazy hero, yield >50ms main-thread tasks, reserve aspect ratios/skeleton dimensions, preserve bfcache, and isolate Date()/window reads past client mount."
     },
     {
       "id": 3,
       "should_trigger": true,
-      "prompt": "Convert this nested clickable div table row into semantic accessible markup that works via keyboard.",
-      "expected_output": "Replaces clickable div anti-patterns with native <button>/<a> controls, logical heading/table landmarks, and visible :focus-visible styling."
+      "prompt": "Fix mobile layout breaking under 320px/iOS keyboard, add keyboard support to our drag-reorder list, and block XSS/open-redirect bugs in our search page.",
+      "expected_output": "Uses dvh over 100vh, min-w-0 wrapping, scroll-margin-top under sticky header, click move buttons alongside drag (2.5.7), AbortController on search, data-* + DOMPurify, and strict single-slash /path redirect validation rejecting //host."
     },
     {
       "id": 4,
+      "should_trigger": true,
+      "prompt": "Where should we store the auth session token in our SPA, and how do we update our dashboard SSE chat widget safely?",
+      "expected_output": "Keeps auth in HttpOnly cookies rather than localStorage, binds SSE to AbortController with a Stop button and Error Boundary, and clarifies browser check status."
+    },
+    {
+      "id": 5,
       "should_trigger": false,
       "prompt": "Add a PostgreSQL migration adding a partial unique index on invites(email) WHERE revoked_at IS NULL.",
       "expected_output": "Does NOT trigger frontend-engineer; routes to backend-engineer."
     },
     {
-      "id": 5,
+      "id": 6,
       "should_trigger": false,
       "prompt": "Threat-model our OAuth callback handler and file upload pipeline.",
       "expected_output": "Does NOT trigger frontend-engineer; routes to security-engineer."
+    },
+    {
+      "id": 7,
+      "should_trigger": false,
+      "prompt": "Write a multi-stage non-root Dockerfile and GitHub Actions workflow pinned by commit SHA.",
+      "expected_output": "Does NOT trigger frontend-engineer; routes to devops-engineer."
     }
   ]
 }

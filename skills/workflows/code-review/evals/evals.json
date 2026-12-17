@@ -4,32 +4,44 @@
     {
       "id": 1,
       "should_trigger": true,
-      "prompt": "Review my current git diff before I merge this PR adding org member deletion.",
-      "expected_output": "Inspects full diff and surrounding callers/tests, checks correctness, tenant authorization, migrations, tests, and UI states, and groups verified findings by severity (Blocker/High/Medium/Note) with exact file:line citations."
+      "prompt": "Review my current git diff before I merge this PR adding org member deletion and a migration.",
+      "expected_output": "Checks diff against spec/Non-Goals, surrounding callers, SQL migration safety (lock_timeout/N-1), tenant/RLS boundaries, swallowed errors, and tests; uses blocking vs non-blocking severity labels with file:line citations."
     },
     {
       "id": 2,
       "should_trigger": true,
-      "prompt": "Can you audit the changes I just made in handlers/webhook.go and views/billing.templ?",
-      "expected_output": "Recommends or uses an isolated verification subagent if supported, verifies webhook signature/idempotency and Templ XSS safety, and outputs a concrete Merge Readiness verdict."
+      "prompt": "Audit the changes I just made in handlers/webhook.go and views/billing.templ before opening a PR.",
+      "expected_output": "Uses an isolated subagent if supported, verifies raw-body webhook HMAC/idempotency, Templ data-* vs inline JS XSS safety, SSR/DB boundaries, escalates to security-engineer/qa-engineer if needed, and outputs Merge Readiness verdict."
     },
     {
       "id": 3,
       "should_trigger": true,
-      "prompt": "Check this pull request branch for subtle race conditions, missing tests, or regressions.",
-      "expected_output": "Focuses on behavioral bugs, concurrency hazards, missing edge-case tests, and data boundaries rather than trivial formatting nitpicks."
+      "prompt": "Check this pull request branch introducing a new Redis cache, /livez handler, and autocomplete dropdown for subtle regressions.",
+      "expected_output": "Catches behavioral bugs (e.g. DB ping in /livez, Redis eviction mixing, AbortController race or aria-activedescendant focus issues, missing concurrency tests) using Google net-code-health + Conventional Comment blocking/non-blocking clarity rather than formatting nitpicks."
     },
     {
       "id": 4,
+      "should_trigger": true,
+      "prompt": "Review this PR adding an AI email drafting action tool and GitHub Actions deploy step.",
+      "expected_output": "Checks RAG tenant scoping, HITL confirmation before sending, JSON schema validation on tool args, 40-char Action SHA pinning, env:-bound github.event inputs, and escalates deep AppSec audit to security-engineer."
+    },
+    {
+      "id": 5,
       "should_trigger": false,
       "prompt": "Help me brainstorm pricing tiers and an MVP roadmap for a new habit tracker app.",
       "expected_output": "Does NOT trigger code-review; routes to product-manager."
     },
     {
-      "id": 5,
+      "id": 6,
       "should_trigger": false,
       "prompt": "Write a multi-stage Dockerfile for our Go service with health checks.",
       "expected_output": "Does NOT trigger code-review; routes to devops-engineer."
+    },
+    {
+      "id": 7,
+      "should_trigger": false,
+      "prompt": "Write user-facing API onboarding documentation and Diataxis guides for our SDK.",
+      "expected_output": "Does NOT trigger code-review; routes to technical-writer."
     }
   ]
 }

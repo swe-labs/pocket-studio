@@ -25,12 +25,12 @@ Prefer CLI skills over heavy always-on MCP schemas whenever shell access is avai
 ## 2. Reconnaissance-Then-Action & Mandatory Runtime Signals
 
 1. **Confirm Server Readiness**: Verify the local/staging server responds before running browser steps.
-2. **Wait for Real Readiness**: Wait for `networkidle` or a deterministic visible control before inspecting refs/DOM—never inspect mid-hydration.
+2. **Wait for Real Readiness**: Use web-first accessible locators (`getByRole`, `getByLabel`) or wait for deterministic UI state—never inspect mid-hydration or add fixed sleeps.
 3. **Assert All Runtime Signals (Not Just Text Presence)**:
    - **Console**: Zero uncaught `console.error` or unhandled `pageerror` exceptions.
-   - **Network**: Zero unexpected `4xx`/`5xx` API/asset failures; inspect response payload on key mutations.
+   - **Network & Async Races**: Zero unexpected `4xx`/`5xx` failures; verify rapid search/filter typing cancels stale requests (`AbortController`) so slower earlier responses don't overwrite latest UI.
    - **Persistence**: Submit a form/mutation -> hard-reload the page -> verify server-persisted state renders identically.
-   - **Responsive & Throttled States**: Check `375px` mobile and desktop widths (`scrollWidth <= innerWidth`), loading/disabled submit states, and offline/failed-request recovery UI.
+   - **Responsive & Throttled States**: Check **`320px` / `375px` mobile** and `1280px` desktop widths (`scrollWidth <= innerWidth`), loading/disabled submit states, and offline/failed-request recovery UI.
    - **Accessibility**: Run [references/a11y-audit.md](./a11y-audit.md) checks in the same live session.
 
 ## 3. Profile Isolation & Untrusted Browser Data Security

@@ -4,32 +4,44 @@
     {
       "id": 1,
       "should_trigger": true,
-      "prompt": "Review this password-reset spec for missing edge cases (shift-left) and write regression tests covering expired tokens, boundary lengths, and concurrent reuse.",
-      "expected_output": "Flags unclear/untestable acceptance criteria early, applies Boundary Value + State Transition testing, runs discover_test_cmd.py, and outputs a Verification Ledger with exact commands and counts."
+      "prompt": "Review this password-reset and idempotent charge spec for missing edge cases (shift-left) and write concurrency + real Postgres migration tests.",
+      "expected_output": "Flags unclear/untestable criteria, writes simultaneous parallel tests (WaitGroup/Promise.all) checking (tenant_id, idempotency_key) 409/422 + RLS cross-tenant denial on real/template Postgres DB + OpenAPI contract drift, runs discover_test_cmd.py, and outputs a Verification Ledger."
     },
     {
       "id": 2,
       "should_trigger": true,
-      "prompt": "Verify the new signup modal in Brave debug mode and Firefox including console errors, network persistence, keyboard-only navigation, and mobile width.",
-      "expected_output": "Recommends isolated test profiles (--user-data-dir / --isolated) and untrusted-DOM safety, prioritizes agent-browser (Brave CDP) and playwright-cli (Firefox), asserts console/network/reload persistence + a11y/375px layout, or discloses unverified runtime checks honestly."
+      "prompt": "Verify the new signup modal and drag-reorder list in Brave debug mode and Firefox including console errors, network persistence, and WCAG 2.2 AA accessibility.",
+      "expected_output": "Uses isolated test profiles with agent-browser (Brave CDP) and playwright-cli (Firefox), runs @axe-core/playwright plus manual keyboard sweeps checking 2.4.11 focus-not-obscured under sticky headers, 2.5.7 click alternatives, 3.3.8 password paste, inert modal, 320px reflow, AbortController search races, or discloses unverified runtime checks honestly."
     },
     {
       "id": 3,
       "should_trigger": true,
-      "prompt": "Our CI integration tests randomly flake on duplicate order creation and CSV export drops quoted commas—triage the flake and reproduce the CSV bug cleanly.",
-      "expected_output": "Diagnoses shared state/race conditions in the flaky test without adding sleep() or blind retries, and writes a deterministic failing regression test for the CSV bug before fixing."
+      "prompt": "Verify our AI support assistant Golden Eval regressions, RAG zero-match fallback, HITL email send gate, and API rate-limit burst behavior before release.",
+      "expected_output": "Loads ai-and-load-qa.md to run Golden Eval pass thresholds rather than brittle string equality, tests zero-RAG honesty, HITL confirm gating, stream abort cancellation, and k6 smoke burst 429 Retry-After behavior with Go/No-Go gate."
     },
     {
       "id": 4,
+      "should_trigger": true,
+      "prompt": "Our CI integration tests randomly flake on duplicate order creation and CSV export drops quoted commas—triage the flake and reproduce the CSV bug cleanly.",
+      "expected_output": "Diagnoses shared state/race conditions in the flaky test without adding sleep() or blind retries, prefers accessible/deterministic waits, and writes a failing regression test for the CSV bug before fixing."
+    },
+    {
+      "id": 5,
       "should_trigger": false,
       "prompt": "Decide whether we should build billing in-house or use Stripe Checkout and write an ADR.",
       "expected_output": "Does NOT trigger qa-engineer; routes to software-architect."
     },
     {
-      "id": 5,
+      "id": 6,
       "should_trigger": false,
       "prompt": "Draft the onboarding guide for new open-source contributors in CONTRIBUTING.md.",
       "expected_output": "Does NOT trigger qa-engineer; routes to technical-writer."
+    },
+    {
+      "id": 7,
+      "should_trigger": false,
+      "prompt": "Perform an adversarial STRIDE security review and check JWT algorithm confusion across our API handlers.",
+      "expected_output": "Does NOT trigger qa-engineer; routes to security-engineer."
     }
   ]
 }

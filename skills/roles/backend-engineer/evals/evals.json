@@ -5,31 +5,43 @@
       "id": 1,
       "should_trigger": true,
       "prompt": "Implement the POST /invites endpoint with payload validation, workspace permission check, hashed single-use token, and transaction.",
-      "expected_output": "Validates payload at boundary, enforces caller org/admin authorization, stores hashed CSPRNG token atomically, handles errors cleanly, and includes integration/unit tests."
+      "expected_output": "Enforces body cap and payload validation, derives tenant/actor from session, verifies BOLA ownership, stores SHA-256 hashed CSPRNG token atomically, returns RFC 9457 or matched envelope errors cleanly, and adds integration tests."
     },
     {
       "id": 2,
       "should_trigger": true,
-      "prompt": "Write a safe PostgreSQL migration to rename users.full_name to display_name without breaking live traffic during deploy.",
-      "expected_output": "Applies expand-contract additive migration steps (add nullable column, dual-write/backfill in batches, drop later) and checks PostgreSQL lock/index impact."
+      "prompt": "Write a safe PostgreSQL migration to add an indexed foreign key from invoices.customer_id to customers.id on a 40M-row table behind PgBouncer transaction pooling.",
+      "expected_output": "Routes DDL via a direct/session connection, runs CREATE INDEX CONCURRENTLY outside a TX block first, uses SET LOCAL lock_timeout + ADD CONSTRAINT ... NOT VALID followed by VALIDATE CONSTRAINT, and cleans up any INVALID index on failure."
     },
     {
       "id": 3,
       "should_trigger": true,
-      "prompt": "Fix the race condition where two concurrent Stripe webhook deliveries credit the user twice.",
-      "expected_output": "Adds idempotency key unique constraint / atomic conditional update inside DB transaction with bounded external HTTP timeouts and regression test."
+      "prompt": "Fix the race condition where concurrent retried POST /charges or Stripe webhooks double-credit accounts and occasionally crash the worker forever on malformed payloads.",
+      "expected_output": "Enforces (tenant_id, idempotency_key) with SHA-256 request_hash returning RFC 9457 409 in-flight / 422 payload mismatch, verifies raw-body HMAC + replay window, moves dispatch into transactional outbox with locked_until leases, SKIP LOCKED under READ COMMITTED, Full Jitter retries, and Poison Pill DLQ quarantine."
     },
     {
       "id": 4,
+      "should_trigger": true,
+      "prompt": "Fix Kubernetes pod crash loops happening during short PostgreSQL failovers, client-spoofed X-Forwarded-For rate-limit bypasses, and Prometheus OOMs from route labels.",
+      "expected_output": "Splits /livez (process-only, no DB check) from cached timeout-bounded /readyz + SIGTERM drain, parses rightmost untrusted X-Forwarded-For only from trusted proxy CIDRs using IETF RateLimit-* headers (fail-closed on auth), and replaces raw path/user_id metric labels with templated routes + W3C traceparent."
+    },
+    {
+      "id": 5,
       "should_trigger": false,
       "prompt": "Design the visual color tokens and empty-state illustration copy for the billing screen.",
       "expected_output": "Does NOT trigger backend-engineer; routes to product-designer."
     },
     {
-      "id": 5,
+      "id": 6,
       "should_trigger": false,
-      "prompt": "Set up a multi-stage Dockerfile with non-root user and readiness probe.",
+      "prompt": "Set up a multi-stage Dockerfile with non-root user, Nginx TLS config, and GitHub Actions deployment pipeline.",
       "expected_output": "Does NOT trigger backend-engineer; routes to devops-engineer."
+    },
+    {
+      "id": 7,
+      "should_trigger": false,
+      "prompt": "Build an accessible modal dialog and keyboard-navigable combobox in React without hurting INP or CLS.",
+      "expected_output": "Does NOT trigger backend-engineer; routes to frontend-engineer."
     }
   ]
 }

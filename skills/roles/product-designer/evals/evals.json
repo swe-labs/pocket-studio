@@ -5,31 +5,43 @@
       "id": 1,
       "should_trigger": true,
       "prompt": "Design the user flow, screen states, and UI spec for a new project onboarding wizard where users keep dropping off at step 2.",
-      "expected_output": "Maps Target Actor/Action/Outcome, applies behavioral UX friction-reduction (Smart Defaults, Incidental Actions, BJ Fogg B=MAP from topic-map), specifies all states (default/loading/empty/error), and enforces WCAG AA specs."
+      "expected_output": "Applies BJ Fogg/Smart Defaults friction reduction, specifies all interactive/async states + Redundant Entry (3.3.7) persistence, undo/error recovery copy, and WCAG 2.2 AA focus/target/320px specs without emitting raw CSS/framework code."
     },
     {
       "id": 2,
       "should_trigger": true,
-      "prompt": "Create a minimal semantic design token system (colors, typography, spacing, states) before we build components.",
-      "expected_output": "Follows primitive -> semantic -> component token hierarchy, defines contrast-safe light/dark semantic roles, and specifies component state & a11y contracts."
+      "prompt": "Create a minimal semantic design token system (colors, typography, spacing, z-index, states) before we build components.",
+      "expected_output": "Follows W3C DTCG Primitive -> Semantic -> Component hierarchy with light/dark/forced-colors contrast parity, tabular-nums, elevation tiers, and component A11y/keyboard contracts."
     },
     {
       "id": 3,
       "should_trigger": true,
-      "prompt": "Critique the UX and accessibility of this settings page layout and suggest improvements.",
-      "expected_output": "Evaluates against IA, Nielsen heuristics, form error recovery, hit targets (24-44px), focus order, and contrast without writing low-level backend/build code."
+      "prompt": "Design the UX flow and states for our AI meeting summary drawer that proposes follow-up emails and lets users reorder action items.",
+      "expected_output": "Loads ai-and-complex-ui.md and accessibility-spec.md to specify AI Draft distinction, streaming cancel button, zero-source fallback, HITL approval card before sending, single-pointer up/down alternatives to drag reorder (2.5.7), and no-results/error copy."
     },
     {
       "id": 4,
+      "should_trigger": true,
+      "prompt": "Critique the UX and WCAG 2.2 AA accessibility of our sticky-header settings and login screen layout.",
+      "expected_output": "Checks Focus Not Obscured (2.4.11) behind sticky headers, Accessible Auth paste/SSO (3.3.8), 24x24/44x44px hit targets (2.5.8), 320px reflow (1.4.10), and distinct Undo vs irreversible destructive confirmation rules."
+    },
+    {
+      "id": 5,
       "should_trigger": false,
       "prompt": "Implement the Svelte 5 rune store and fetch handler for saving user profile preferences.",
       "expected_output": "Does NOT trigger product-designer; routes to frontend-engineer + Svelte upstream pointer."
     },
     {
-      "id": 5,
+      "id": 6,
       "should_trigger": false,
       "prompt": "Configure GitHub Actions to run tests and push Docker images to GHCR.",
       "expected_output": "Does NOT trigger product-designer; routes to devops-engineer."
+    },
+    {
+      "id": 7,
+      "should_trigger": false,
+      "prompt": "Define the MVP non-goals and guardrail metrics for our invoice reminder beta.",
+      "expected_output": "Does NOT trigger product-designer; routes to product-manager."
     }
   ]
 }

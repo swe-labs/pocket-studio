@@ -1,12 +1,10 @@
-# Product & UX Design Topic Map (`roadmap.sh`-Audited)
+# Product & UX Design Topic Map (`roadmap.sh`, WCAG 2.2 & NN/g-Audited)
 
-Audited against `roadmap.sh` (*UX Design*, *Product Design*, *Design System*). Use these 1-line trigger heuristics; expand deeper theory online only if requested.
+Audited against `roadmap.sh` (*UX Design*, *Product Design*, *Design System*), W3C WCAG 2.2 AA & DTCG, and NN/g Heuristics. 1-line triggers only:
 
-- **Onboarding / Activation / Habit Drop-off** -> Define *Target Actor + Target Action + Target Outcome*; check *BJ Fogg Behavior Model (Motivation × Ability × Trigger)* and *CREATE Action Funnel*; remove friction before adding reminders.
-- **Reducing User Effort ("Cheating" Friction)** -> Prefer *Smart Defaults*, *Making it Incidental* (Piggybacking on an action the user already does), and *Automating Repetition* over multi-step forms.
-- **Breaking Old Habits / Workflow Migration** -> Remove/avoid old cues, replace the routine inline at the cue moment, or add intentional confirmation friction for destructive/legacy actions.
-- **Navigation & Complex Menus** -> Run *Information Architecture* check: group by user mental model (tasks/goals), cap top-level clutter, provide clear orientation/breadcrumbs.
-- **UI Audit / Usability Critique** -> Apply *Nielsen's 10 Usability Heuristics* (visibility of system status, error prevention, recognition over recall, clear recovery).
-- **Forms & Data Entry** -> Progressive disclosure, inline validation on blur/submit, clear error recovery copy telling *how* to fix it, preserve entered data on failure.
-- **Design System Consistency** -> Use semantic tokens (`bg-surface`, `text-muted`, `status-danger`), strict spacing/type scale, and documented component APIs before creating one-off variants.
-- **Empty & First-Run States** -> Pair clear explanation with a single primary CTA or sample template instead of blank whitespace.
+- **Onboarding / Activation Drop-off** -> *Target Actor + Action + Outcome*; apply *BJ Fogg B=MAP*, *Smart Defaults*, *Incidental Actions*, and *Automating Repetition* before adding nudges.
+- **Navigation, IA & Heuristics Audit** -> Group by user task mental model, apply *NN/g 10 Heuristics* (status visibility, error recovery, recognition over recall) -> [ux-copy-and-critique.md](./ux-copy-and-critique.md).
+- **Destructive Actions & Empty/Error States** -> Reversible -> **Undo toast**; irreversible -> confirm dialog; split first-run empty vs. *"Reset filters"* zero-match states -> [ux-copy-and-critique.md](./ux-copy-and-critique.md).
+- **Design System & Dark Mode** -> W3C DTCG 3-tier tokens, light/dark/`forced-colors` parity, `tabular-nums`, z-index scale -> [design-system.md](./design-system.md).
+- **WCAG 2.2 AA Compliance** -> `2.4.11` Focus Not Obscured, `2.5.7` Drag Alt, `2.5.8` `24px` target, `3.3.7` Redundant Entry, `3.3.8` Paste/SSO Auth, `1.4.10` `320px` Reflow -> [accessibility-spec.md](./accessibility-spec.md).
+- **Dense Tables, Wizards & AI UI** -> Mobile priority, zero-CLS skeletons, AI Draft separation, streaming Cancel, citations, HITL review card -> [ai-and-complex-ui.md](./ai-and-complex-ui.md).

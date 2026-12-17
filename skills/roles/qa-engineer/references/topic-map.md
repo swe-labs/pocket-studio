@@ -1,16 +1,15 @@
-# QA Engineer Topic Map (`roadmap.sh` & SDET-Audited)
+# QA Engineer Topic Map (`roadmap.sh`, Playwright & SDET-Audited)
 
-Audited against `roadmap.sh` (*QA*) and modern SDET practices. 1-line diagnostic triggers only:
+Audited against `roadmap.sh` (*QA*), Playwright/axe-core, WCAG 2.2 AA, and Testcontainers/SDET practices. 1-line triggers only:
 
-- **Vague Story / Untestable Code** -> *Shift-Left*: challenge missing error/edge acceptance criteria and flag hardcoded clocks, singletons, or unmockable SDK calls early.
-- **Unclear Where to Focus Tests** -> Apply *Risk-Based Test Pyramid*: heavy fast unit tests on pure domain rules, real integration/DB tests at boundaries, thin E2E smoke tests on auth/money/core flows.
-- **Bug Fix Workflow** -> Reproduce with a failing automated test *first*, observe failure, apply fix, then verify the regression suite passes.
-- **Boundary & State Gaps** -> Combine *Equivalence Partitioning / BVA* (`0`, `1`, `max`, Unicode, negative, empty) with *State Transition* checks (`expired`, `revoked`, duplicate submit, wrong tenant).
-- **Flaky Tests** -> Diagnose async timing races, shared mutable DB/global state, or unseeded clocks; never mask with `sleep()` or blind `.retry()`.
-- **API / Contract & DB Changes** -> Verify status codes, error schemas, pagination cursors, consumer contracts, and real-DB migrations/constraints (not fake mocked repos).
-- **E2E / Debug Browser UI Checks** -> Use low-token CLI browsers (`agent-browser` CDP for Brave/Chrome, `playwright-cli` for Firefox) in isolated profiles; assert console errors, `4xx/5xx` requests, reload persistence, mobile `375px` overflow, and a11y.
-- **Pre-Release Risk** -> Run a brief *Exploratory Charter* (refresh mid-submit, back button, slow 3G/offline) and output a factual **Verification Ledger**.
+- **Vague Story / Untestable Code** -> *Shift-Left*: flag missing empty/error/concurrent/AI-fallback criteria, hardcoded `time.Now()`, or unmockable SDK globals -> [test-engineering.md](./test-engineering.md).
+- **Concurrency & Idempotency Bugs** -> Fire simultaneous parallel calls (`sync.WaitGroup`/`Promise.all`) against real Postgres (`409`/`422`, `40001`/`40P01`, `SKIP LOCKED`) -> [test-engineering.md](./test-engineering.md).
+- **DB, RLS, Migrations & Contracts** -> Verify via Testcontainers / `WITH TEMPLATE` clones, cross-tenant RLS behind PgBouncer `SET LOCAL`, `N-1` migrations, OpenAPI drift, `/livez` vs. `/readyz` -> [test-engineering.md](./test-engineering.md).
+- **Flaky Tests & Bug Fixes** -> Write failing test first; use Playwright web-first role locators (`getByRole`), fix timing/shared state/clocks cleanly—never `sleep()`/`.retry()` -> [test-engineering.md](./test-engineering.md).
+- **Debug Browser & Mobile Checks** -> Isolated Brave/Chrome (`agent-browser`) or Firefox (`playwright-cli`) verifying console, network, reload, `AbortController` races & `320px`/`375px` -> [browser-testing.md](./browser-testing.md).
+- **Runtime WCAG 2.2 AA** -> Pair `@axe-core/playwright` (`wcag22aa`) with keyboard sweeps (`2.4.11` Focus Not Obscured, `2.5.7` click alts, `2.5.8`, `3.3.7`/`3.3.8`, `inert`, `320px` reflow) -> [a11y-audit.md](./a11y-audit.md).
+- **AI Evals & Load Smoke** -> Run Golden Eval regression gates, RAG/HITL/abort checks, and `k6` `p95`/`429` burst smoke checks -> [ai-and-load-qa.md](./ai-and-load-qa.md).
 
 ## Intentionally Out of Scope (Corporate / Non-Code Tasks)
 
-Do not invent TestRail/Jira spreadsheet administration, manual crowd-QA team coordination, physical device-lab logistics, or distributed multi-week load-test clusters.
+Do not invent TestRail/Jira spreadsheet administration, manual crowd-QA team coordination, physical device-lab logistics, or multi-week distributed load-test clusters.

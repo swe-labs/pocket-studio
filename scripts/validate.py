@@ -90,7 +90,7 @@ def validate_skills(errors: list[str]) -> int:
 
 def validate_scripts(errors: list[str]) -> None:
     """Run deterministic regression tests for bundled helper scripts."""
-    detect = ROOT / "skills/workflows/company-workflow/scripts/detect_stack.py"
+    detect = ROOT / "skills/workflows/sdlc-workflow/scripts/detect_stack.py"
     qa_discover = ROOT / "skills/roles/qa-engineer/scripts/discover_test_cmd.py"
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -139,6 +139,24 @@ def validate_scripts(errors: list[str]) -> None:
         res_qa_node = json.loads(subprocess.check_output(["python3", str(qa_discover), str(node_repo)], text=True))
         if [c["command"] for c in res_qa_node.get("commands", [])] != ["pnpm test", "pnpm lint", "pnpm typecheck"]:
             errors.append(f"discover_test_cmd pnpm failed: {res_qa_node}")
+
+        empty_dir = t / "empty-dir"
+        empty_dir.mkdir()
+        (empty_dir / "README.md").write_text("# New Project\n", encoding="utf-8")
+        res_empty = json.loads(subprocess.check_output(["python3", str(detect), str(empty_dir)], text=True))
+        if res_empty.get("project_state") != "empty":
+            errors.append(f"detect_stack empty project_state failed: {res_empty}")
+
+        if res_hm.get("project_state") != "scaffolded":
+            errors.append(f"detect_stack scaffolded project_state failed: {res_hm}")
+
+        brown = t / "brownfield"
+        (brown / "tests").mkdir(parents=True)
+        (brown / "main.py").write_text("print('hi')\n", encoding="utf-8")
+        (brown / "tests/test_main.py").write_text("def test_ok(): pass\n", encoding="utf-8")
+        res_brown = json.loads(subprocess.check_output(["python3", str(detect), str(brown)], text=True))
+        if res_brown.get("project_state") != "brownfield":
+            errors.append(f"detect_stack brownfield project_state failed: {res_brown}")
 
 
 def main() -> int:

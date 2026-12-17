@@ -1,10 +1,14 @@
-# DevOps & Release Topic Map (`roadmap.sh`-Audited)
+# DevOps & SRE Topic Map (`roadmap.sh`, OWASP & SRE-Audited)
 
-Audited against `roadmap.sh` (*DevOps*, *Linux*, *DevSecOps*). 1-line triggers only:
+Audited against `roadmap.sh` (*DevOps*, *Linux*, *DevSecOps*), OWASP Docker/CI security, and Google SRE. 1-line triggers only:
 
-- **Bloated / Vulnerable Docker Image** -> Multi-stage build, minimal/distroless runtime base, non-root `USER`, `.dockerignore`, pinned versions, no build secrets in `ENV`/`ARG`.
-- **Flaky or Slow CI** -> Pin toolchain versions, use lockfile-strict installs (`--frozen-lockfile` / `npm ci`), cache dependency stores only, fail fast on lint/types before E2E.
-- **Zero-Downtime Deploys** -> Expose `/healthz` (liveness) and `/readyz` (DB/dependency readiness), drain connections on `SIGTERM`, run expand-phase migrations first.
-- **Linux Process / Network Debugging** -> Inspect logs (`journalctl`/container stderr), sockets (`ss -tulpn`), memory/disk pressure (`free -h`, `df -h`, `du`), and open file limits before guessing.
-- **DevSecOps Hygiene in CI** -> Run dependency vulnerability scans, secret scanning, and SBOM/image checks alongside test gates.
-- **Infrastructure Changes** -> Prefer declarative IaC/compose configs checked into git with dry-run diffs (`plan`) before apply.
+- **Bloated / Leaky / OOMKilled Containers** -> `.dockerignore`, BuildKit `--mount=type=secret`, non-root, `tini`/`exec` PID 1 `SIGTERM`, `GOMEMLIMIT`/heap caps, `--cap-drop=ALL` -> [infra-hardening.md](./infra-hardening.md).
+- **CI Supply Chain & Deploy Races** -> 40-char SHA pinning (`# vX.Y.Z`), OIDC `id-token`, `env:`-bound PR inputs, zero untrusted `pull_request_target`, `concurrency:`, Trivy/SBOM -> [infra-hardening.md](./infra-hardening.md).
+- **Reverse Proxy, Spoofed IPs & Broken SSE** -> TLS 1.3, staged HSTS ramp, edge `X-Forwarded-*` CIDRs, Nginx `proxy_buffering off` / Caddy `flush_interval -1` + `no-transform` -> [infra-hardening.md](./infra-hardening.md).
+- **Backups, DR & Burn-Rate Alerting** -> Offsite WORM + Postgres WAL PITR tested via `mktemp` restore drills; page on multi-window SLO burn rate -> [release-runbook.md](./release-runbook.md).
+- **Linux / Runtime Incident** -> USE evidence first (`dmesg -T`, `vmstat 1`, `iostat -xz`, `df -i` inodes, `lsof +L1` open deleted files, `ss -s`/`ulimit -n`, `journalctl`) -> [release-runbook.md](./release-runbook.md).
+- **Terraform / Kubernetes Clouds** -> Locked remote state, `prevent_destroy`, `plan -out`, K8s `preStop` > LB drain + `terminationGracePeriodSeconds`, `/livez` vs. `/readyz` -> [iac-and-k8s.md](./iac-and-k8s.md).
+
+## Intentionally Out of Scope (Corporate / Non-Code Tasks)
+
+Do not invent multi-team Kubernetes platform governance committees, enterprise FinOps billing reviews, or manual datacenter hardware logistics.

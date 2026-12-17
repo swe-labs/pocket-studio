@@ -5,31 +5,43 @@
       "id": 1,
       "should_trigger": true,
       "prompt": "Rewrite our repo README.md so a developer can understand the project and run it locally in under 60 seconds.",
-      "expected_output": "Verifies actual repo commands/env vars/files first, leads with value prop + minimal runnable quickstart, organizes flags/config cleanly, and avoids invented symbols."
+      "expected_output": "Verifies actual repo commands/env vars/files first, leads with value prop + minimal runnable quickstart using active voice and sanitized placeholders, organizes flags/config cleanly, and avoids invented symbols."
     },
     {
       "id": 2,
       "should_trigger": true,
-      "prompt": "Document our REST authentication endpoints and error responses cleanly for external API users.",
-      "expected_output": "Uses Reference mode (Diataxis), inspects actual handler code for exact paths/status codes/schemas, and includes realistic request/response examples."
+      "prompt": "Document our REST payment endpoints, webhooks, rate limits, and error responses cleanly for external API users.",
+      "expected_output": "Loads api-and-ai-docs.md and Reference mode (diataxis.md), derives routes/schemas from OpenAPI 3.1/handlers cleanly, documents Idempotency-Key (409/422), IETF RateLimit-*, RFC 9457 errors, HMAC webhook verification, and sanitized curl examples."
     },
     {
       "id": 3,
       "should_trigger": true,
-      "prompt": "Turn these recent breaking config changes into a clear v2.0.0 changelog and migration guide.",
-      "expected_output": "Groups by Breaking Changes/Added/Changed/Fixed, explains user impact and exact migration steps grounded in verified code."
+      "prompt": "Turn these breaking env/config changes into a clear v2.0.0 changelog and migration guide, plus generate an /llms.txt index for our docs.",
+      "expected_output": "Follows Keep a Changelog categories with Before -> After migration steps and SemVer context grounded in verified code, plus a clean llmstxt.org /llms.txt markdown index."
     },
     {
       "id": 4,
+      "should_trigger": true,
+      "prompt": "Restructure our mixed getting-started page that jumps back and forth between architecture rationale, CLI reference tables, and install steps.",
+      "expected_output": "Separates mixed content cleanly into Diataxis Tutorial, How-To, Reference, and Explanation documents following Google Style Guide clarity."
+    },
+    {
+      "id": 5,
       "should_trigger": false,
       "prompt": "Refactor the user repository layer to fix an N+1 query in GetWorkspaceMembers.",
       "expected_output": "Does NOT trigger technical-writer; routes to backend-engineer."
     },
     {
-      "id": 5,
+      "id": 6,
       "should_trigger": false,
       "prompt": "Audit our upload endpoint for path traversal and SSRF vulnerabilities.",
       "expected_output": "Does NOT trigger technical-writer; routes to security-engineer."
+    },
+    {
+      "id": 7,
+      "should_trigger": false,
+      "prompt": "Define the MVP user stories and billing edge cases for team workspaces.",
+      "expected_output": "Does NOT trigger technical-writer; routes to product-manager."
     }
   ]
 }

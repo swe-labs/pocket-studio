@@ -1,11 +1,15 @@
 # Product Manager Topic Map (`roadmap.sh`-Audited)
 
-Compact trigger-to-heuristic index. Expand via live search only if deeper methodology is requested.
+Audited against `roadmap.sh` (*Product Manager*), SVPG (*Four Big Risks*), Continuous Discovery (*Opportunity Solution Tree*), and *Shape Up*. 1-line triggers only:
 
-- **Ambiguous Problem / Feature Request** -> Start with *Jobs-to-be-Done (JTBD)* + problem statement before proposing solutions.
-- **Feature Bloat / Solo Dev Overreach** -> Apply *MoSCoW* or *RICE* scoring; enforce explicit *Non-Goals* and a single vertical slice MVP.
-- **Validation / Early Signal** -> Define the riskiest assumption and cheapest falsifiable experiment (prototype, dogfooding, landing check).
-- **Requirements Precision** -> Write user-outcome stories paired with testable *Given/When/Then* acceptance criteria (happy + failure states).
-- **Success Metrics** -> Pick 1 *North Star / Activation* metric + 1 guardrail metric (avoid vanity pageview tracking).
-- **Pricing / Packaging / Launch** -> Clarify target segment, value metric, free-tier boundary, and user-facing changelog value.
-- **Stakeholder / Solo Trade-offs** -> Frame trade-offs as *User Impact vs. Build Cost vs. Maintenance Burden* with a clear recommendation.
+- **Ambiguous Idea / Greenfield Bet** -> Start with JTBD, Opportunity Solution Tree, *Four Big Risks*, and cheapest falsifiable assumption test -> [prd.md](./prd.md).
+- **Feature Bloat / Scope Overreach** -> Set *Shape Up* fixed Appetite, call out Rabbit Holes, score via *MoSCoW*/*RICE*, enforce `>= 3` Non-Goals -> [prd.md](./prd.md).
+- **SaaS Edge Bugs Before Coding** -> Check RBAC matrix, plan/quota/dunning edge states, GDPR/soft deletion semantics, and feature-flag rollout -> [prd.md](./prd.md).
+- **AI / LLM / RAG Feature Specs** -> Specify Golden Eval dataset + release pass gate, RAG/low-confidence fallbacks, TTFT/cost budget, and HITL gates -> [ai-specs.md](./ai-specs.md).
+- **Requirements Testability** -> Observable *Given/When/Then* across happy, empty, invalid, denied, and partial-failure paths -> [prd-template.md](../assets/prd-template.md).
+- **Metrics & Anti-Vanity Check** -> Pair 1 Activation/Retention metric + tracked events with strict Guardrail counter-metrics (`5xx`, `p99`, cost, tickets) -> [prd.md](./prd.md).
+- **Pricing / Trade-Off Calls** -> Ask `<= 5` high-leverage questions with recommended defaults; weigh *User Impact vs. Build Cost vs. Maintenance Burden*.
+
+## Intentionally Out of Scope (Corporate / Non-Code Tasks)
+
+Do not invent enterprise board OKR slide decks, sales-enablement battlecards, or multi-quarter HR staffing spreadsheets.

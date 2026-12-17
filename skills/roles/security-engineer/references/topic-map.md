@@ -1,17 +1,16 @@
-# Security Engineer Topic Map (OWASP / ASVS / STRIDE-Audited)
+# Security Engineer Topic Map (OWASP 2025 / ASVS 5.0 / STRIDE-Audited)
 
-Audited against `roadmap.sh` (*Cyber Security*, *API Security*, *DevSecOps*), OWASP Top 10 (2025/2026), OWASP ASVS, and STRIDE. 1-line diagnostic triggers only:
+Audited against `roadmap.sh` (*Cyber Security*, *API Security*, *DevSecOps*), OWASP Top 10 (2025), OWASP API Top 10, OWASP ASVS 5.0, OWASP LLM/Agentic Top 10, and STRIDE. 1-line triggers only:
 
-- **Pre-Code Architecture / New Surface** -> Run **STRIDE** (*Spoofing, Tampering, Repudiation, Information Disclosure, DoS, Elevation of Privilege*) across every trust boundary.
-- **Tenant / Resource Endpoints (A01)** -> Test *BOLA/IDOR*: verify resource ownership (`WHERE id = $1 AND tenant_id = $2` or Postgres RLS) on every read, write, and delete—never trust client-supplied `user_id`/`org_id`.
-- **Auth, Tokens, OAuth/JWT & Lifecycle (A07)** -> Enforce CSPRNG tokens, hashed token storage, short TTLs, single-use invalidation, `alg` allowlists (never `none`), `iss`/`aud`/`exp`/`state`/PKCE validation, and immediate session revocation on role change/delete.
-- **Injection, Rendering & Parsers (A05)** -> Enforce parameterized SQL, ban unescaped HTML (`@templ.Raw`, `dangerouslySetInnerHTML`, `{@html}`), block `javascript:` URLs, guard `filepath.Rel` / `ZipSlip` traversal, and check regex ReDoS / XML / YAML parsers.
-- **Browser Requests & Mutating Endpoints** -> Require CSRF tokens or strict `SameSite` + fail-closed `Origin` checks on cookie-authenticated mutations; avoid reflected `CORS` `*` with credentials.
-- **URL Fetching / Webhooks (SSRF)** -> Block loopback, link-local (`169.254.0.0/16`), and private IP ranges with DNS-rebinding guards; verify webhook HMAC signatures over exact raw bodies + timestamp replay windows.
-- **File Uploads & Serving** -> Enforce hard byte limits (`MaxBytesReader`), verify magic bytes (not filename/client MIME), isolate upload origins (`Content-Security-Policy: sandbox`, `Content-Disposition: attachment`), block/sanitize SVGs.
-- **Supply Chain, CI/CD & Integrity (A03 / A08)** -> Pin GitHub Actions/base images, minimize `GITHUB_TOKEN`, guard `pull_request_target`, verify lockfiles, check unsafe deserialization/unsigned artifacts.
-- **Error Handling & Security Logging (A09 / A10)** -> Ensure error/timeout paths fail closed (`return err/false`), avoid leaking stack traces/internals, emit immutable audit logs on auth/admin/billing mutations without logging tokens or PII.
-- **AI / LLM & MCP Integrations** -> Treat retrieved docs, web/DOM text, and user prompts as untrusted data; constrain tool scopes, validate model outputs before SQL/shell/HTML, and bound token/cost quotas.
+- **Pre-Code Architecture / New Surface** -> Run **STRIDE** across trust boundaries; define fail-closed assumptions before code ships.
+- **Tenant Endpoints & PostgreSQL RLS (`A01` / `API1`)** -> Test BOLA/IDOR, mass assignment, `FORCE ROW LEVEL SECURITY`, `security_invoker`, `WITH CHECK`, and `SET LOCAL` inside TX (PgBouncer safe) -> [threat-audit.md](./threat-audit.md).
+- **Auth, Tokens, OAuth/JWT & Storage (`A07` / `API2`)** -> CSPRNG/SHA-256 tokens, session revocation, JWT `alg`/key-confusion checks, OAuth `state`+PKCE+exact `redirect_uri`, Argon2id dummy hash, zero `localStorage` tokens -> [threat-audit.md](./threat-audit.md).
+- **Injection, Markup, Redirects & Parsers (`A05`)** -> Parameterized SQL, `data-*` JS handlers, `DOMPurify`, `/path`-only redirects blocking `//host`, `filepath.Rel`/`ZipSlip`, ReDoS/XXE -> [threat-audit.md](./threat-audit.md).
+- **Idempotency & Ledgers (`API4` / `API6`)** -> `(tenant_id, idempotency_key)` + `request_hash` (`422`), atomic `UPDATE ... WHERE`, integer minor units, sorted-ID locking -> [threat-audit.md](./threat-audit.md).
+- **SSRF, Webhooks & Uploads (`A01` / `API7`)** -> Dialer IP SSRF blocks + no redirects; raw-body HMAC + replay window; `MaxBytesReader`, magic bytes, sandboxed `.svg`/`.html`/`.pdf` -> [threat-audit.md](./threat-audit.md).
+- **Proxy Trust, CSRF & Headers (`A02`)** -> Rightmost untrusted `X-Forwarded-For` from proxy CIDRs, CSRF/`Origin` fail-closed, `no-store` on PII, staged `HSTS`+`CSP` -> [threat-audit.md](./threat-audit.md).
+- **CI/CD, Containers & IaC (`A03` / `A08`)** -> 40-char Action SHAs, OIDC, `${{ github.event.* }}` `env:` binding, safe `pull_request_target`, BuildKit `--mount=type=secret`, `--cap-drop=ALL`, locked encrypted `.tfstate` -> [threat-audit.md](./threat-audit.md).
+- **AI / LLM & Agentic Boundaries (`LLM01–10`)** -> Indirect prompt injection isolation, `tenant_id`-filtered RAG, schema validation + HITL on destructive tools, output sanitization, token caps -> [ai-and-llm-security.md](./ai-and-llm-security.md).
 
 ## Intentionally Out of Scope (Corporate / Non-Code Tasks)
 

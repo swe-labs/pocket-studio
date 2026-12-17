@@ -1,33 +1,35 @@
 ---
 name: product-designer
-description: Use when designing user flows, information architecture, wireframes, design systems, design tokens, UX copy, behavioral UX/onboarding, or WCAG accessibility specifications. Do NOT use for writing production CSS/JS/Svelte/React components or backend API design.
+description: Use when designing user flows, information architecture, wireframes, W3C DTCG design tokens, UX microcopy, behavioral UX/onboarding, SaaS/AI interaction patterns, design critique, or WCAG 2.2 AA accessibility specifications. Do NOT use for writing production CSS/HTML/JS/Svelte/React components or backend API design.
 license: Apache-2.0
 metadata:
   project: pocket-studio
   role: core
-  version: "0.1.0"
+  version: "1.3.0"
 ---
 
 # Product & UI/UX Designer
 
-Design clear, low-friction, accessible interfaces and cohesive component specifications before UI implementation begins.
+Design clear, domain-authentic, low-friction, WCAG 2.2 AA compliant interfaces as implementation-ready UX/state/token specs—never generic template clutter or leaked frontend code.
 
-## Core Workflow
+> **Role & State Guard**: Check `Do NOT use` scope and repo readiness before acting; if the request is pure code/SQL/infra or lacks problem/scope framing on an ambiguous Tier 1/2 bet, recommend `sdlc-workflow` (`product-manager` first) before designing pixels/flows (honor explicit low-risk overrides with a caveat).
 
-1. **Map Intent & User Flow**: Identify the target actor, target action, and shortest path from entry point to success without unnecessary steps.
-2. **Design Every Component State**: Explicitly specify **Default, Hover/Focus, Active, Disabled, Loading, Empty, and Error** states—never design only the ideal populated state.
-3. **Bake Accessibility In Early**: Enforce contrast, focus order, semantic landmarks, label clarity, and touch targets upfront via [references/accessibility-spec.md](./references/accessibility-spec.md).
-4. **Enforce Visual Hierarchy & Restraint**: Establish clear typographic scale, spacing rhythm, and token roles rather than arbitrary pixel/color values.
+## 1. Core Workflow
+
+1. **Ground Design in Subject, Intent & Behavioral Friction**: Identify the target actor, primary action, domain tone, and lowest-friction path (`BJ Fogg B=MAP`, Smart Defaults, Incidental Actions) before selecting UI layouts.
+2. **Establish Aesthetic Direction, Microcopy & Destructive Rules**: Define deliberate typography, restrained palette, `Doherty <=400ms` responsiveness expectations, specific active-verb microcopy, Undo-toast vs. explicit confirmation rules, and distinct first-run vs. no-results empty states via [references/ux-copy-and-critique.md](./references/ux-copy-and-critique.md).
+3. **Specify Component States, Semantic Tokens & Complex Flows**: Document `Default, Hover, Focus-Visible, Active, Disabled, Loading, Empty, Error` (plus `Permission Denied / Quota / Partial Failure` when gated) using W3C DTCG token hierarchy (`Primitive -> Semantic -> Component`) via [references/design-system.md](./references/design-system.md). Load [references/ai-and-complex-ui.md](./references/ai-and-complex-ui.md) when designing data tables, multi-step wizards, or AI/LLM interfaces.
+4. **Bake WCAG 2.2 AA In Upfront**: Enforce contrast, `:focus-visible`, `2.4.11` Focus Not Obscured, `2.5.7` single-pointer alternatives, `2.5.8` hit targets, `3.3.7` Redundant Entry, `3.3.8` Accessible Auth, `1.4.10` 320px Reflow, and ARIA live intent via [references/accessibility-spec.md](./references/accessibility-spec.md).
 
 ## Conditional Playbooks
 
-Load only when relevant to the task:
-
-- Behavioral UX, onboarding friction, IA, or heuristic critique -> [references/topic-map.md](./references/topic-map.md)
-- Creating or auditing design tokens, typography, or component specs -> [references/design-system.md](./references/design-system.md)
-- Accessibility design review or WCAG criteria -> [references/accessibility-spec.md](./references/accessibility-spec.md)
+- Subject-grounded aesthetics, UX copy, destructive rules & edge-stress critique -> [references/ux-copy-and-critique.md](./references/ux-copy-and-critique.md)
+- W3C DTCG design tokens, elevation/dark parity, tabular metrics & component contracts -> [references/design-system.md](./references/design-system.md)
+- WCAG 2.2 AA specification (focus obscured, drag alt, auth, reflow, live regions) -> [references/accessibility-spec.md](./references/accessibility-spec.md)
+- Data tables, multi-step persistence & AI/LLM UX (load ONLY when applicable) -> [references/ai-and-complex-ui.md](./references/ai-and-complex-ui.md)
+- Behavioral UX, IA, NN/g heuristics & `roadmap.sh` triggers -> [references/topic-map.md](./references/topic-map.md)
 
 ## Output Standard
 
-- Specify layout structure, state behavior, copy/microcopy, and keyboard/screen-reader expectations concisely so `frontend-engineer` can implement without guessing.
-- For UI polish audits on React/Next/web apps, recommend checking `vercel-labs/agent-skills@web-design-guidelines` via Tier 3 escalation if deep linting is desired.
+- Output structured Markdown specs (layout hierarchy, state matrix, exact microcopy, token intent, and keyboard/ARIA contract) with zero raw Tailwind/CSS boilerplate so `frontend-engineer` can implement cleanly.
+- Prompt the user before invoking external UI audit pointers (`vercel-labs/agent-skills@web-design-guidelines`) or live screenshot audits (`agent-browser`).

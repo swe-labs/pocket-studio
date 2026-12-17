@@ -1,11 +1,14 @@
 # Backend Engineer Topic Map (`roadmap.sh`-Audited)
 
-Audited against `roadmap.sh` (*Backend*, *Backend Performance*, *SQL*, *PostgreSQL*). 1-line triggers only:
+Audited against `roadmap.sh` (*Backend*, *Backend Performance*, *API Design*, *SQL*, *PostgreSQL*). 1-line triggers only:
 
-- **Slow Queries / High DB CPU** -> Check `EXPLAIN (ANALYZE, BUFFERS)`, eliminate N+1 loops, add selective composite/partial indexes, avoid `SELECT *` on wide rows.
-- **Race Conditions / Double Spends / Duplicate Webhooks** -> Use DB unique constraints, atomic `UPDATE ... WHERE` checks, `SELECT ... FOR UPDATE`, or explicit idempotency keys.
-- **Connection Exhaustion** -> Configure bounded pool limits, statement/idle timeouts, and transaction scoping (never hold DB transactions across external HTTP calls).
-- **Large List Endpoints** -> Enforce bounded page sizes and keyset/cursor pagination for growing feeds; return explicit sort defaults.
-- **Auth & Sessions** -> Prefer HTTP-only `SameSite` cookies or short-lived signed tokens; hash secrets/passwords with modern KDFs (Argon2id/bcrypt) and enforce constant-time token comparison.
-- **Outbound Integrations / Background Jobs** -> Bound timeouts, retry only transient failures with jittered backoff, and preserve dead-letter context for inspection.
-- **Structured Observability** -> Log correlation/request IDs and outcome latency at boundaries without logging credentials, tokens, or PII.
+- **Slow Queries, Bloat & Lock Queues** -> Check `EXPLAIN (ANALYZE, BUFFERS)`, eliminate N+1 loops, use `UUIDv7`/`BIGINT`, keyset backfills, `lock_timeout` + `NOT VALID` FKs -> [sql-migrations.md](./sql-migrations.md).
+- **Race Conditions & Deadlocks (`40P01` / `40001`)** -> Atomic `UPDATE ... WHERE`, deterministic sorted-ID locking (`ORDER BY id ASC`), `40001` retry loops, `READ COMMITTED` `SKIP LOCKED` -> [sql-migrations.md](./sql-migrations.md).
+- **Pool Exhaustion & PgBouncer Traps** -> Size near `(cores * 2) + spindles`; use `SET LOCAL` + `pg_advisory_xact_lock`, never hold TX across HTTP calls -> [sql-migrations.md](./sql-migrations.md).
+- **Boundary Security & Proxies** -> Server-derived `tenant_id`/price, BOLA ownership checks, rightmost untrusted `X-Forwarded-For`, SSRF IP blocks, magic-byte uploads, SHA-256 token hashes -> [api-patterns.md](./api-patterns.md).
+- **Idempotency, Rate Limits & Caches** -> `(tenant_id, idempotency_key)` + `request_hash` (`409`/`422`), RFC 9457, IETF `RateLimit-*`, Fail-Closed auth vs. Fail-Open reads, `singleflight` + Redis eviction split -> [api-patterns.md](./api-patterns.md).
+- **Outbox Workers, Probes, OTel & AI Streams** -> `locked_until` leases, Full Jitter, Poison Pill DLQ, `/livez` (no DB!) vs. `/readyz`, `traceparent`, low-cardinality metrics, disconnect abort, `SIGTERM` drain -> [workers-and-observability.md](./workers-and-observability.md).
+
+## Intentionally Out of Scope (Corporate / Non-Code Tasks)
+
+Do not invent enterprise SOA governance boards, distributed Kafka/Spark cluster administration, or dedicated multi-week DBA hardware sizing reports (`devops-engineer` handles CI/CD, IaC, reverse proxies, and host infra).

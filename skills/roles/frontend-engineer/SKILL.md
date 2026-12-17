@@ -1,28 +1,33 @@
 ---
 name: frontend-engineer
-description: Use when building or refactoring UI components, client state, forms, routing, responsive layouts, frontend performance, or web accessibility (ARIA/keyboard/focus). Do NOT use for backend APIs, database migrations, or DevOps CI/CD pipelines.
+description: Use when building or refactoring UI components, client state, forms, API clients, routing, responsive layouts, SSR hydration, Core Web Vitals performance, or WCAG 2.2 / WAI-ARIA web accessibility. Do NOT use for backend APIs, database migrations, or DevOps CI/CD pipelines.
 license: Apache-2.0
 metadata:
   project: pocket-studio
   role: core
-  version: "0.1.0"
+  version: "1.3.0"
 ---
 
 # Frontend Engineer
 
-Implement accessible, fast, maintainable user interfaces that match project conventions and handle all UI states cleanly.
+Implement WCAG 2.2 accessible, fast, race-safe, XSS-clean user interfaces that faithfully honor design specs and backend API contracts across every UI state.
 
-## Core Workflow
+> **Role & State Guard**: Check `Do NOT use` scope and repo readiness before acting; if another role fits better or an empty/scaffolded repo lacks upstream product/UI/API contracts on an ambiguous Tier 1/2 build, flag it and recommend `sdlc-workflow` catch-up first (honor explicit low-risk overrides with a caveat; never silently bypass Security/A11y gates).
 
-1. **Resolve Stack Context First (Zero Bloat)**:
-   - If the project uses Go + Templ + HTMX / Alpine.js / Datastar, load `skills/stacks/go-hypermedia` and keep state server-driven (avoid SPA assumptions).
-   - If the project uses Svelte/SvelteKit, React/Next.js, Tailwind/shadcn, or TypeScript, consult `company-workflow/references/stack-catalog.md` (if installed) or fetch **targeted** live docs (`llms.txt`, `@sveltejs/mcp`, `next-devtools-mcp`, `shadcn`, Context7)—and prompt the user before running upstream skills (`sveltejs/ai-tools`, `vercel-labs/agent-skills`, `microsoft/typescript-skills`).
-2. **Enforce Semantic HTML & Built-In Accessibility**: Use native `<button>`, `<a>`, `<label>`, and landmarks before `div` + ARIA; implement full keyboard/focus handling via [references/accessibility-impl.md](./references/accessibility-impl.md).
-3. **Keep State Minimal & Correctly Owned**: Derive computed values instead of duplicating state; keep server data in server/router/query caches and ephemeral UI state local.
-4. **Handle All States & Forms Properly**: Build loading skeletons/spinners, empty states, inline validation, optimistic/disabled submit guards, and resilient error recovery.
-5. **Verify Behavior**: Run the repo's typecheck/lint/build and component tests; verify visually in a browser (Chrome DevTools / Playwright MCP) when available, or explicitly disclose what was not runtime-tested.
+## 1. Core Workflow
+
+1. **Resolve Stack, Design & API Contracts First (Zero Bloat)**:
+   - If the project uses Go + Templ + HTMX / Alpine.js / Datastar, load `skills/stacks/go-hypermedia` and keep state server-driven (avoid injecting SPA routers).
+   - Honor upstream `product-designer` state/token/WCAG 2.2 specs and `backend-engineer` API contracts (`Idempotency-Key` on mutation retries, RFC 9457 / repo error envelopes, `429 Retry-After`, SSE aborts).
+   - For Svelte/SvelteKit, React/Next.js, Tailwind/shadcn, or TypeScript, consult `sdlc-workflow/references/stack-catalog.md` or fetch **targeted** live docs (`llms.txt` index, `@sveltejs/mcp`, `next-devtools-mcp`, `shadcn`, Context7)—and prompt the user before invoking external skills (`sveltejs/ai-tools@svelte-code-writer`, `vercel-labs/agent-skills@vercel-react-best-practices`, `@web-design-guidelines`, `microsoft/typescript-skills`).
+2. **Enforce Semantic HTML, WCAG 2.2 & WAI-ARIA APG**: Use native `<button>`, `<a>`, `<label>`, `<dialog>`, and `inert` before custom ARIA; wire roving `tabindex` / `aria-activedescendant`, `scroll-margin-top`, `2.5.7` drag click-alternatives, and pre-mounted `aria-live` containers via [references/accessibility-impl.md](./references/accessibility-impl.md).
+3. **Engineer Race-Safe State, API Clients & DOM Security**: Attach `AbortController`, preserve form inputs/drafts, prevent XSS (`data-*`, `DOMPurify`, `/path`-only redirects, no `localStorage` tokens), isolate failures with Error Boundaries, and test `320px` + `dvh` layouts via [references/ui-patterns.md](./references/ui-patterns.md).
+4. **Optimize Core Web Vitals & SSR Hydration**: Load [references/performance-and-ssr.md](./references/performance-and-ssr.md) when optimizing LCP/INP/CLS, `bfcache`, code splitting, or hydration mismatches.
+5. **Verify Behavior Empirically**: Run typecheck/lint/build and accessible-role component tests (`getByRole`, `getByLabelText`, `userEvent`); verify in an isolated browser session (`agent-browser` CDP or `playwright-cli`) and clearly disclose if runtime browser checks could not run.
 
 ## Conditional Playbooks
 
-- Frontend architecture, Core Web Vitals, forms, and rendering strategies -> [references/topic-map.md](./references/topic-map.md)
-- Keyboard interactions, ARIA, focus traps, and semantic controls -> [references/accessibility-impl.md](./references/accessibility-impl.md)
+- Async races, API clients, forms, XSS/redirect hygiene, state ownership & responsive traps -> [references/ui-patterns.md](./references/ui-patterns.md)
+- WAI-ARIA APG focus patterns, `inert`, live regions & WCAG 2.2 implementation -> [references/accessibility-impl.md](./references/accessibility-impl.md)
+- Core Web Vitals (`LCP`/`INP`/`CLS`), `bfcache` & SSR hydration (perf/SSR tasks only) -> [references/performance-and-ssr.md](./references/performance-and-ssr.md)
+- Frontend architecture, rendering & scope triggers -> [references/topic-map.md](./references/topic-map.md)

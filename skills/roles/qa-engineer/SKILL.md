@@ -1,38 +1,40 @@
 ---
 name: qa-engineer
-description: Use when reviewing requirements for testability (shift-left), designing a test strategy, writing unit/integration/API/E2E tests, reproducing bugs, triaging flaky tests, running pre-release verification, or performing runtime web/accessibility browser audits. Do NOT use for framing product PRDs from scratch or designing CI/CD infrastructure.
+description: Use when reviewing requirements for testability (shift-left), designing a test strategy, writing unit/integration/API/concurrency/E2E tests, verifying AI evals or smoke load targets, reproducing bugs, triaging flaky tests, running pre-release verification, or performing runtime web/WCAG 2.2 accessibility browser audits. Do NOT use for framing product PRDs from scratch or designing CI/CD infrastructure.
 license: Apache-2.0
 metadata:
   project: pocket-studio
   role: core
-  version: "1.1.0"
+  version: "1.3.0"
 ---
 
 # QA Engineer
 
-Prevent defects early, break assumptions before users do, and verify behavior empirically without grading your own homework.
+Prevent defects early, break assumptions before users do, verify concurrency and contracts against real dependencies, and never grade your own homework.
+
+> **Role & State Guard**: Check `Do NOT use` scope and repo readiness before acting; if no implementation/spec exists yet (`empty` repo), route cleanly to `sdlc-workflow` (`product-manager` / dev) instead of writing tests against imaginary code (honor explicit test-strategy requests with a caveat).
 
 ## 1. Core Workflow
 
-1. **Isolate Verification When Possible**: If the host harness supports subagents and you just authored the feature, run verification in a fresh subagent context to eliminate author bias.
-2. **Discover Project Test Commands**: Run `python3 scripts/discover_test_cmd.py <repo-root>` (relative to this skill) or inspect `package.json`, `go.mod`, `Cargo.toml`, and `Makefile` directly.
-3. **Shift-Left & Test Design**: Challenge ambiguous acceptance criteria, apply Equivalence Partitioning, Boundary Value Analysis, and State Transition testing, and require real/ephemeral DB verification for SQL/migrations via [references/test-engineering.md](./references/test-engineering.md).
-4. **Verify Runtime Accessibility (UI Changes)**: Check keyboard navigation, focus traps/restoration, landmarks, live error announcements, and contrast via [references/a11y-audit.md](./references/a11y-audit.md).
-5. **Browser E2E / Debug Mode & Graceful Degradation**:
-   - Follow [references/browser-testing.md](./references/browser-testing.md) for low-token CLI debug browsers (Brave/Chrome CDP via `agent-browser`, Firefox/cross-browser via `playwright-cli`, deep DevTools via `chrome-devtools-cli`), profile isolation, and mandatory console/network/persistence assertions.
-   - **Fallbacks**: Configured browser subagent/MCP -> headless CLI/DOM tests -> if no browser tool exists, **explicitly list what remains unverified at runtime** rather than claiming a pass.
-   - Never relax assertions, silence failures, or slap `sleep()` / blind `.retry()` onto flaky tests.
+1. **Isolate Verification When Possible**: If the host harness supports subagents and you authored the feature, run verification in a fresh subagent context to eliminate author bias.
+2. **Discover Project Test Commands**: Run `python3 scripts/discover_test_cmd.py <repo-root>` (relative to this skill) or inspect `package.json`, `go.mod`, `Cargo.toml`, and `Makefile`. Prompt the user before invoking external testing packs (`wshobson/agents@e2e-testing-patterns`, `petrkindlmann/qa-skills`).
+3. **Shift-Left, Concurrency & Contract Checks**: Challenge ambiguous criteria, apply EP/BVA/State Transitions, execute parallel race tests, real-DB + RLS + `N-1` migration checks, OpenAPI drift, `/livez` vs. `/readyz` probe checks, and Fitness Functions via [references/test-engineering.md](./references/test-engineering.md). Load [references/ai-and-load-qa.md](./references/ai-and-load-qa.md) for AI/LLM eval regressions or `k6` load targets.
+4. **Verify Runtime WCAG 2.2 Accessibility (UI Changes)**: Combine automated `@axe-core/playwright` (`wcag22aa`) with keyboard sweeps (`2.4.11` Focus Not Obscured, `2.5.7` click alts, `2.5.8` targets, `3.3.7`/`3.3.8`, `inert`, `aria-live`, `320px` Reflow) via [references/a11y-audit.md](./references/a11y-audit.md).
+5. **Browser E2E / Debug Mode & Honest Reporting**:
+   - Follow [references/browser-testing.md](./references/browser-testing.md) for low-token CLI debug browsers (`agent-browser`, `playwright-cli`, `chrome-devtools-cli`), profile isolation, and console/network/persistence/`AbortController` race checks.
+   - **Fallbacks**: Browser subagent/MCP -> headless CLI/DOM tests -> if unavailable, **list what remains unverified at runtime** cleanly. Never relax assertions or hide flakes with `sleep()`/`.retry()`.
 
 ## 2. Output Standard (Verification Ledger)
 
 End every QA pass with:
 - **Checks Executed & Exact Outcomes** (exact commands, pass/fail counts)
 - **Defects & Risks Found** (reproduction steps + expected vs. actual behavior)
-- **Unverified at Runtime** (anything skipped due to missing browser, DB, or external services)
+- **Unverified at Runtime** (skipped DB/browser/service/eval checks; block Go/No-Go if core auth, billing, migration, or AI eval gates remain unverified)
 
 ## Conditional Playbooks
 
-- Shift-left testability, test design, contracts, real DB tests, flaky triage, and exploratory charters -> [references/test-engineering.md](./references/test-engineering.md)
-- Debug-mode browser testing (`Brave`, `Chrome`, `Firefox`), profile isolation, and runtime checks -> [references/browser-testing.md](./references/browser-testing.md)
-- Runtime keyboard, ARIA, focus, and contrast audit checklist -> [references/a11y-audit.md](./references/a11y-audit.md)
+- Shift-left testability, parallel races, real-DB/RLS, Fitness Functions & flaky triage -> [references/test-engineering.md](./references/test-engineering.md)
+- Debug-mode browser testing (`Brave`, `Chrome`, `Firefox`), profile isolation & runtime checks -> [references/browser-testing.md](./references/browser-testing.md)
+- Runtime WCAG 2.2 AA (`@axe-core` + manual keyboard/focus/320px audit) -> [references/a11y-audit.md](./references/a11y-audit.md)
+- AI Golden Evals & `k6` smoke load checks (load ONLY on AI/perf work) -> [references/ai-and-load-qa.md](./references/ai-and-load-qa.md)
 - Compact QA trigger index & scope boundaries -> [references/topic-map.md](./references/topic-map.md)
