@@ -2,7 +2,7 @@
 
 > **Version**: `1.5.0`  
 > **Standard**: [Agent Skills Open Specification (`agentskills.io`)](https://agentskills.io)  
-> **Primary Distribution**: GitHub + [`npx skills`](https://github.com/vercel-labs/skills) ([`skills.sh`](https://skills.sh))
+> **Primary Distribution**: GitHub + [`skills` CLI](https://github.com/vercel-labs/skills) (`pnpm dlx` / `bunx` / `npx` / `yarn dlx` via [`skills.sh`](https://skills.sh))
 
 Pocket Studio packages the capabilities of a software development company into a **portable, zero-bloat set of AI Agent Skills**. It separates **established ecosystem facts** from **architectural recommendations** across seven deliverables.
 

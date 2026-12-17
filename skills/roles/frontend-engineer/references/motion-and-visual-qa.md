@@ -13,7 +13,7 @@ Load **ONLY** when implementing marketing/brand sites, editorial layouts, custom
 - **Preserve Unsplit Accessible Names**: When splitting headlines into word/character `<span>` nodes for staggered reveals, set an explicit `aria-label` on the heading (or `sr-only` text) with `aria-hidden="true"` on visual fragments so screen readers never spell letters one by one.
 - **Reduced Motion Parity**: Under `prefers-reduced-motion: reduce` (e.g., `gsap.matchMedia()`), skip scrubbed scroll/translate entrance delays and reveal content immediately at final crisp opacity/position.
 - **Complete Static First Frame**: Render above-the-fold typography, hero media, and primary CTAs cleanly before/without JS hydration or WebGL initialization so progressive failure never leaves a blank hero (`opacity: 0` trap).
-- **Dynamic Escalation**: If deep GSAP/Lenis patterns are needed, consult Context7 (`ctx7` / `npx` / `pnpm dlx`) or local `gsap-*` skills when installed.
+- **Dynamic Escalation**: If deep GSAP/Lenis patterns are needed, consult Context7 (`ctx7` via `pnpm dlx` / `bunx` / `npx` / `yarn dlx`) or local `gsap-*` skills when installed.
 
 ## 3. Studio Visual Self-Critique Gate (`1440px` + `375px`)
 

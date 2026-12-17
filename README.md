@@ -12,7 +12,7 @@ Pocket Studio gives solo developers, freelancers, and small product teams senior
 
 1. **Roles as decision lenses, not org-chart theater**: Organizes software delivery into **12 portable skills** (`2 Workflows + 8 Core Roles + 1 Security Specialist + 1 Cohesive Stack Adapter`) so startup context stays lean (`~441` lines across all 12 `SKILL.md` entrypoints) and boundaries match real engineering trade-offs.
 2. **Project-state intake & serial-vs-parallel DAG (`sdlc-workflow`)**: Classifies whether a repository is `empty`, `scaffolded`, or `brownfield` via [`detect_stack.py`](./skills/workflows/sdlc-workflow/scripts/detect_stack.py), keeps scope/contracts serial before coding, unlocks contract-frozen parallel build/verification lanes, and catches mismatched role picks early via built-in **Role & State Guards**.
-3. **Zero-bloat dynamic stack resolution**: Never caches megabytes of vendor framework docs locally. Resolves stacks via a **3-tier resolver**—local project conventions first, targeted live docs (`llms.txt` indexes, official MCPs, Context7) second, and **user-prompted external skills** (`skills find` / transient `skills use` via `npx` or `pnpm dlx`) third—keeping only [`skills/stacks/go-hypermedia/`](./skills/stacks/go-hypermedia/SKILL.md) locally for server-driven Go hypermedia.
+3. **Zero-bloat dynamic stack resolution**: Never caches megabytes of vendor framework docs locally. Resolves stacks via a **3-tier resolver**—local project conventions first, targeted live docs (`llms.txt` indexes, official MCPs, Context7) second, and **user-prompted external skills** (`skills find` / transient `skills use` via `pnpm dlx`, `bunx`, `npx`, or `yarn dlx`) third—keeping only [`skills/stacks/go-hypermedia/`](./skills/stacks/go-hypermedia/SKILL.md) locally for server-driven Go hypermedia.
 4. **Adaptive execution & isolated verification**: Works sequentially inside any single-agent harness; when a harness supports subagents (e.g., Antigravity, Claude Code, Codex), isolated verification evaluators (`qa-engineer`, `security-engineer`, `code-review`) run in fresh contexts so builders never grade their own code.
 5. **Conditional playbooks & compact `roadmap.sh` topic maps**: Specialized depth (`AI/LLM`, `Terraform/Kubernetes`, `Core Web Vitals/SSR`, `Outbox Workers/OTel`, `OpenAPI/llms.txt`) lives in scoped `references/*.md` files loaded only when touched.
 
@@ -20,21 +20,26 @@ Pocket Studio gives solo developers, freelancers, and small product teams senior
 
 ## Quickstart (`< 60s`)
 
-Install across Antigravity, Claude Code, Codex, Cursor, OpenCode, and 75+ harnesses via [`vercel-labs/skills`](https://github.com/vercel-labs/skills) (`npx` or `pnpm dlx`):
+Install across Antigravity, Claude Code, Codex, Cursor, OpenCode, and 75+ harnesses via [`vercel-labs/skills`](https://github.com/vercel-labs/skills) using **`pnpm`**, **`bun`**, **`npm`**, or **`yarn`** (`v2+`):
 
 ```bash
-# Install the full 12-skill suite globally or into a project
-npx skills add swe-labs/pocket-studio --all
-npx skills add swe-labs/pocket-studio -a claude-code cursor
+# Install the full 12-skill suite (choose your package runner)
+pnpm dlx skills add swe-labs/pocket-studio --all
+bunx     skills add swe-labs/pocket-studio --all
+npx      skills add swe-labs/pocket-studio --all
+yarn dlx skills add swe-labs/pocket-studio --all
 
-# Or install the 11 core/workflow/security skills WITHOUT go-hypermedia (React/Next/Svelte/Python/Rust repos)
-npx skills add swe-labs/pocket-studio --skill sdlc-workflow product-manager product-designer software-architect frontend-engineer backend-engineer qa-engineer devops-engineer technical-writer security-engineer code-review
+# Global install targeting specific agents (e.g., Antigravity, OpenCode, Claude Code, Cursor)
+pnpm dlx skills add swe-labs/pocket-studio -g -a antigravity opencode claude-code --skill '*'
 
-# Or install individual roles / workflows / stack adapters
-npx skills add swe-labs/pocket-studio --skill sdlc-workflow backend-engineer go-hypermedia
+# Core 11 skills WITHOUT go-hypermedia (React/Next/Svelte/Python/Rust repos)
+pnpm dlx skills add swe-labs/pocket-studio --skill sdlc-workflow product-manager product-designer software-architect frontend-engineer backend-engineer qa-engineer devops-engineer technical-writer security-engineer code-review
 
-# Upgrade from <= v1.1.0 (if updating from the former company-workflow name)
-npx skills remove company-workflow -y && npx skills add swe-labs/pocket-studio --all
+# Individual roles / workflows / stack adapters
+pnpm dlx skills add swe-labs/pocket-studio --skill sdlc-workflow backend-engineer go-hypermedia
+
+# Upgrade from <= v1.1.0 and prune removed skill entries (e.g., company-workflow -> sdlc-workflow)
+pnpm dlx skills remove company-workflow -g -y && pnpm dlx skills update --prune && pnpm dlx skills add swe-labs/pocket-studio --all
 ```
 
 Inspect a project's state, tests, CI/Docker hardening, or benchmark evals locally:
@@ -96,7 +101,7 @@ Instead of picking roles randomly, `sdlc-workflow` adapts to what already exists
 | **Go + Templ + HTMX + Alpine.js + Datastar v1** | [`skills/stacks/go-hypermedia/`](./skills/stacks/go-hypermedia/SKILL.md) | **Only local stack adapter**; pairs with targeted `templ.guide/llms.md` & `samber/cc-skills-golang` |
 | **PostgreSQL / SQL** | Dynamic Pointer | `supabase/agent-skills@supabase-postgres-best-practices` (~890 tok) + Postgres/Supabase MCP |
 | **Node.js Backend / NestJS** | Dynamic Pointer | `nestjs/agent-skills` (`nestjs`, `nestjs-data`, etc.) + `nestjs.com/llms.txt` (~1.65k tok) + `@nestjs/mcp` + `wshobson/agents@nodejs-backend-patterns` |
-| **Python / FastAPI** | Dynamic Pointer | FastAPI docs / Context7 + `skills find fastapi` (`npx` / `pnpm dlx`) |
+| **Python / FastAPI** | Dynamic Pointer | FastAPI docs / Context7 + `skills find fastapi` (`pnpm dlx` / `bunx` / `npx` / `yarn dlx`) |
 | **Rust** | Dynamic Pointer | `apollographql/skills@rust-best-practices` / `leonardomso/rust-skills` + `rust-analyzer` MCP |
 | **Svelte / SvelteKit** | Dynamic Pointer | `svelte.dev/llms.txt` (~418 tok) / `@sveltejs/mcp`; prompted `sveltejs/ai-tools@svelte-code-writer` (~567 tok) / `huntabyte/shadcn-svelte@shadcn-svelte` |
 | **React / Next.js / Tailwind / shadcn/ui** | Dynamic Pointer | Targeted `nextjs.org/docs/llms.txt` / `ui.shadcn.com/llms.txt` (~3.06k tok), `next-devtools-mcp`, `shadcn@latest mcp`, `vercel-labs/agent-skills` (`@vercel-react-best-practices`, `@web-design-guidelines`) |
