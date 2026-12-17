@@ -2,6 +2,12 @@
 
 All notable changes to Pocket Studio are documented in this file.
 
+## [1.0.1] - 2026-12-17
+
+### Changed
+- **`security-engineer`**: Added token-efficient severity compression (`Critical`/`High` full detail, `Medium` 2–3 lines, `Low` 1-line summary), local scanner checks (`govulncheck`, `npm audit`, `cargo audit`, `gitleaks`), and 4 generalized checks in [threat-audit.md](./skills/roles/security-engineer/references/threat-audit.md) (asymmetric CPU/disk DoS & `MaxBytesReader`, proxy trust/`X-Forwarded-*` & `Cache-Control: private, no-store`, seeded default credentials/CSPRNG crypto hygiene, and TOCTOU/race conditions).
+- **`qa-engineer` & `stack-catalog.md`**: Added low-token CLI browser debug-mode escalation (`vercel-labs/agent-browser@agent-browser` for Brave/Chrome CDP, `microsoft/playwright-cli@playwright-cli` for Firefox/cross-browser, `chromedevtools/chrome-devtools-mcp@chrome-devtools-cli` for deep DevTools diagnostics) ahead of verbose MCP fallbacks.
+
 ## [1.0.0] - 2026-12-16
 
 ### Added
