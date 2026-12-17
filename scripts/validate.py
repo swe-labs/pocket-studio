@@ -128,6 +128,16 @@ def validate_scripts(errors: list[str]) -> None:
     if len(res_evals.get("skills", [])) != 12:
         errors.append(f"run_evals.py --dry-run expected 12 skills, got {res_evals}")
 
+    eval_unit = (
+        "import importlib.util; s=importlib.util.spec_from_file_location('re','scripts/run_evals.py'); "
+        "m=importlib.util.module_from_spec(s); s.loader.exec_module(m); "
+        "assert m.strip_reasoning('x\\n</think>\\nbackend-engineer')=='backend-engineer'; "
+        "assert m.extract_message_text({'content': None, 'reasoning_content': '<think>a</think>ok'})=='ok'; "
+        "assert m.parse_json_object('<think>{bad}</think>\\n```json\\n{\"results\":[{\"pass\":true}]}\\n```')=={'results':[{'pass':True}]}; "
+        "assert m.parse_trigger_name('<think>think</think>\\nSkill: `backend-engineer`', {'backend-engineer'})=='backend-engineer'"
+    )
+    subprocess.check_call(["python3", "-c", eval_unit], cwd=str(ROOT))
+
     res_self_infra = json.loads(subprocess.check_output(["python3", str(audit_infra), str(ROOT)], text=True))
     if res_self_infra.get("findings") != []:
         errors.append(f"audit_infra.py flagged repo itself: {res_self_infra}")
