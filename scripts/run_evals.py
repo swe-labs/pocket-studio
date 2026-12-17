@@ -86,16 +86,22 @@ def load_skills() -> list[tuple[str, str, Path]]:
 
 def chat(base_url: str, api_key: str, model: str, system: str, prompt: str, temp: float = 0.0) -> str:
     """Call OpenAI-compatible /chat/completions using stdlib urllib."""
+    endpoint = f"{base_url.rstrip('/')}/chat/completions"
+    if not endpoint.startswith(("http://", "https://")):
+        raise ValueError(f"Unsupported base_url scheme (expected http:// or https://): {base_url}")
     body = json.dumps({"model": model, "temperature": temp, "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}]}).encode("utf-8")
     req = urllib.request.Request(
-        f"{base_url.rstrip('/')}/chat/completions",
+        endpoint,
         data=body,
         headers={"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"},
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=120) as resp:
         data = json.loads(resp.read().decode("utf-8"))
-    msg = data["choices"][0]["message"]
+    choices = data.get("choices") if isinstance(data, dict) else None
+    if not isinstance(choices, list) or not choices or not isinstance(choices[0], dict):
+        raise RuntimeError(f"Unexpected completion response from {endpoint}: {str(data)[:240]}")
+    msg = choices[0].get("message")
     return extract_message_text(msg if isinstance(msg, dict) else {})
 
 

@@ -4,7 +4,7 @@ description: Use when a task spans multiple software disciplines (such as planni
 license: Apache-2.0
 metadata:
   project: pocket-studio
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 # SDLC Workflow (Multi-Role Router)
@@ -37,4 +37,4 @@ Select only relevant stages from [references/lifecycle-stages.md](./references/l
 2. **Isolated Parallel Verification**: When subagents exist, run `qa-engineer`, `security-engineer`, and `code-review` concurrently in fresh isolated contexts; fall back cleanly and disclose unverified checks explicitly.
 3. **Conflict Precedence** ([references/conflict-resolution.md](./references/conflict-resolution.md)):
    `Security & Data Integrity > User/Product Acceptance Criteria > Accessibility (WCAG 2.2 AA) > Architectural Maintainability > Visual Polish`
-4. **Two-Tier Artifacts**: Keep active scratch files (`brief.md`, `plan.md`, `qa-report.md`, `security-notes.md`) inside gitignored `.pocket-studio/`; promote durable `Tier 1/2` specs/ADRs to `docs/specs/` and `docs/adr/`.
+4. **Two-Tier Artifacts**: Keep active scratch files (`brief.md`, `plan.md`, `handoff.md` via [assets/handoff-template.md](./assets/handoff-template.md), `qa-report.md`, `security-notes.md`) inside gitignored `.pocket-studio/`; promote durable `Tier 1/2` specs/ADRs to `docs/specs/` and `docs/adr/`.

@@ -73,6 +73,17 @@
         "Does NOT trigger frontend-engineer",
         "Routes to devops-engineer"
       ]
+    },
+    {
+      "id": 8,
+      "should_trigger": true,
+      "prompt": "Build our marketing launch hero with a GSAP ScrollTrigger staggered word reveal, smooth scrolling, and inspect desktop/mobile visual polish.",
+      "expected_output": "Loads motion-and-visual-qa.md to use at most one smooth-scroll engine alongside GSAP/ScrollTrigger, keep an unsplit accessible heading name, support prefers-reduced-motion and static first frame without JS, and inspect 1440px/375px screenshots under 4x CPU throttle (or disclose Unverified at Runtime).",
+      "assertions": [
+        "Loads references/motion-and-visual-qa.md keeping at most one smooth-scroll engine and composited transform/opacity motion",
+        "Preserves unsplit accessible heading name on word-split animations, respects prefers-reduced-motion, and guarantees a static first frame",
+        "Runs 1440px + 375px visual screenshot critique (plus 4x throttle) or explicitly discloses Visual screenshot QA Unverified at Runtime"
+      ]
     }
   ]
 }

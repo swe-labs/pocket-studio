@@ -5,7 +5,7 @@ license: Apache-2.0
 metadata:
   project: pocket-studio
   role: core
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 # QA Engineer

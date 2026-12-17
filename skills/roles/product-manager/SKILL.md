@@ -5,7 +5,7 @@ license: Apache-2.0
 metadata:
   project: pocket-studio
   role: core
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 # Product Manager
@@ -19,7 +19,7 @@ Turn vague ideas into falsifiable, tightly scoped problem definitions, observabl
 1. **Frame Problem, Discovery & Appetite**:
    - Define the target user, Job-to-be-Done (JTBD), why current workarounds fail, and validate SVPG's **Four Big Risks** (*Value, Usability, Feasibility, Viability*) plus **Shape Up Appetite & Rabbit Holes** (fix timebox, vary scope).
    - For greenfield `Tier 2` bets, name the riskiest assumption and cheapest falsifiable check first; if deeper discovery/pricing frameworks are needed, check `skills find product-manager` (`npx` / `pnpm dlx`: `deanpeters/product-manager-skills`, `product-on-purpose/pm-skills`) after asking the user.
-2. **Clarify Irreversible Ambiguities First**: Ask `<= 5` high-leverage questions (with recommended defaults) whenever permissions/RBAC, billing/quotas, data retention/deletion, or core edge behavior are ambiguous rather than inventing policy silently.
+2. **Clarify Irreversible Ambiguities First**: Ask `<= 5` high-impact questions (with recommended defaults) whenever permissions/RBAC, billing/quotas, data retention/deletion, or core edge behavior are ambiguous rather than inventing policy silently.
 3. **Cut Scope & Declare Non-Goals**: Separate `Must Have` (one vertical MVP slice), `Later`, and `>= 3` explicit `Out of Scope` Non-Goals to prevent feature-factory bloat.
 4. **Specify Behavior & Conditional SaaS / AI Contracts**:
    - Write concrete Given/When/Then criteria (happy path, empty/loading/validation states, permission denials, failure recovery) using [references/prd.md](./references/prd.md) and [assets/prd-template.md](./assets/prd-template.md).

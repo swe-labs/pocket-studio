@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REL_LINK_RE = re.compile(r"\[[^\]]+\]\((\./[^)#]+|\.\./[^)#]+)")
-EXPECTED_VERSION = "1.4.0"
+EXPECTED_VERSION = "1.5.0"
 BROKEN_INSTALLED_REFS = (
     "skills/stacks/go-hypermedia",
     "sdlc-workflow/references/",
@@ -97,10 +97,17 @@ def validate_skills(errors: list[str]) -> int:
         neg = sum(1 for c in cases if c.get("should_trigger") is False)
         if len(cases) < 5 or pos < 3 or neg < 2:
             errors.append(f"{eval_path.relative_to(ROOT)}: need >=5 cases (>=3 positive, >=2 negative)")
+        seen_ids: set[object] = set()
         for idx, case in enumerate(cases, start=1):
             for key in ("id", "prompt", "expected_output"):
                 if not case.get(key):
                     errors.append(f"{eval_path.relative_to(ROOT)}: case #{idx} missing '{key}'")
+            if not isinstance(case.get("should_trigger"), bool):
+                errors.append(f"{eval_path.relative_to(ROOT)}: case #{idx} must define boolean 'should_trigger'")
+            cid = case.get("id")
+            if cid in seen_ids:
+                errors.append(f"{eval_path.relative_to(ROOT)}: duplicate case id '{cid}'")
+            seen_ids.add(cid)
             assertions = case.get("assertions")
             if (
                 not isinstance(assertions, list)
@@ -119,8 +126,9 @@ def validate_scripts(errors: list[str]) -> None:
     audit_infra = ROOT / "skills/roles/devops-engineer/scripts/audit_infra.py"
     run_evals = ROOT / "scripts/run_evals.py"
 
-    if not (ROOT / "skills/workflows/sdlc-workflow/assets/plan-template.md").is_file():
-        errors.append("Missing skills/workflows/sdlc-workflow/assets/plan-template.md")
+    for asset_name in ("plan-template.md", "handoff-template.md"):
+        if not (ROOT / "skills/workflows/sdlc-workflow/assets" / asset_name).is_file():
+            errors.append(f"Missing skills/workflows/sdlc-workflow/assets/{asset_name}")
     if len(run_evals.read_text(encoding="utf-8").splitlines()) > 200:
         errors.append("scripts/run_evals.py exceeded 200-line ceiling")
 
@@ -134,7 +142,9 @@ def validate_scripts(errors: list[str]) -> None:
         "assert m.strip_reasoning('x\\n</think>\\nbackend-engineer')=='backend-engineer'; "
         "assert m.extract_message_text({'content': None, 'reasoning_content': '<think>a</think>ok'})=='ok'; "
         "assert m.parse_json_object('<think>{bad}</think>\\n```json\\n{\"results\":[{\"pass\":true}]}\\n```')=={'results':[{'pass':True}]}; "
-        "assert m.parse_trigger_name('<think>think</think>\\nSkill: `backend-engineer`', {'backend-engineer'})=='backend-engineer'"
+        "assert m.parse_trigger_name('<think>think</think>\\nSkill: `backend-engineer`', {'backend-engineer'})=='backend-engineer'; "
+        "ok=False\n"
+        "try:\n m.chat('ftp://127.0.0.1','k','m','s','p')\nexcept ValueError:\n ok=True\nassert ok"
     )
     subprocess.check_call(["python3", "-c", eval_unit], cwd=str(ROOT))
 
@@ -286,6 +296,34 @@ def validate_scripts(errors: list[str]) -> None:
         }
         if not expected_rules.issubset(rules_hit):
             errors.append(f"audit_infra.py missed rules {sorted(expected_rules - rules_hit)}: {res_bad_infra}")
+
+        good_multi = t / "good-multi"
+        (good_multi / "apps/api").mkdir(parents=True)
+        (good_multi / ".github/workflows").mkdir(parents=True)
+        (good_multi / "apps/api/.dockerignore").write_text(".env\n.git\n", encoding="utf-8")
+        (good_multi / "apps/api/Dockerfile").write_text(
+            "FROM --platform=$BUILDPLATFORM golang:1.24-alpine AS builder\n"
+            "FROM gcr.io/distroless/static-debian12:nonroot\nUSER 65532:65532\n",
+            encoding="utf-8",
+        )
+        (good_multi / ".github/workflows/ok.yml").write_text(
+            "permissions:\n  contents: read\nconcurrency:\n  group: g\njobs:\n  t:\n    runs-on: ubuntu-latest\n    steps:\n"
+            "      - uses: \"actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803\"\n",
+            encoding="utf-8",
+        )
+        res_good = json.loads(subprocess.check_output(["python3", str(audit_infra), str(good_multi)], text=True))
+        if res_good.get("findings") != []:
+            errors.append(f"audit_infra.py false positive on valid multi-arch/quoted-SHA repo: {res_good}")
+
+        write_all_ci = t / "write-all"
+        (write_all_ci / ".github/workflows").mkdir(parents=True)
+        (write_all_ci / ".github/workflows/ci.yml").write_text(
+            "permissions: write-all\nconcurrency:\n  group: g\njobs: {}\n",
+            encoding="utf-8",
+        )
+        res_wa = json.loads(subprocess.check_output(["python3", str(audit_infra), str(write_all_ci)], text=True))
+        if "ci-excessive-permissions" not in {f["rule"] for f in res_wa.get("findings", [])}:
+            errors.append(f"audit_infra.py missed permissions: write-all: {res_wa}")
 
 
 def main() -> int:

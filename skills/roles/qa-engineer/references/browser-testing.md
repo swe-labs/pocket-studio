@@ -30,7 +30,7 @@ Prefer CLI skills over heavy always-on MCP schemas whenever shell access is avai
    - **Console**: Zero uncaught `console.error` or unhandled `pageerror` exceptions.
    - **Network & Async Races**: Zero unexpected `4xx`/`5xx` failures; verify rapid search/filter typing cancels stale requests (`AbortController`) so slower earlier responses don't overwrite latest UI.
    - **Persistence**: Submit a form/mutation -> hard-reload the page -> verify server-persisted state renders identically.
-   - **Responsive & Throttled States**: Check **`320px` / `375px` mobile** and `1280px` desktop widths (`scrollWidth <= innerWidth`), loading/disabled submit states, and offline/failed-request recovery UI.
+   - **Responsive & Throttled States**: Check **`320px` / `375px` mobile** and **`1280px` / `1440px` desktop** widths (`scrollWidth <= innerWidth`), descender/crop framing on hero displays, `4x` CPU throttle + `prefers-reduced-motion` when auditing motion choreography, loading/disabled submit states, and offline/failed-request recovery UI.
    - **Accessibility**: Run [references/a11y-audit.md](./a11y-audit.md) checks in the same live session.
 
 ## 3. Profile Isolation & Untrusted Browser Data Security

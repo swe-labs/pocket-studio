@@ -28,7 +28,8 @@ SKIP_DIRS = {
 
 USES_RE = re.compile(r"^\s*-?\s*uses:\s*([^\s#]+)")
 SHA40_RE = re.compile(r"@[0-9a-f]{40}$")
-FROM_RE = re.compile(r"^\s*FROM\s+([^\s]+)", re.IGNORECASE)
+FROM_RE = re.compile(r"^\s*FROM\s+(?:--\S+\s+)*([^\s#]+)", re.IGNORECASE)
+PERMS_WRITE_ALL_RE = re.compile(r"^permissions\s*:\s*write-all\b", re.IGNORECASE)
 USER_RE = re.compile(r"^\s*USER\s+([^\s#]+)", re.IGNORECASE)
 SECRET_ENV_RE = re.compile(
     r"^\s*(?:ARG|ENV)\s+[A-Z0-9_]*(?:SECRET|TOKEN|PASSWORD|PASSWD|API_KEY|PRIVATE_KEY|ACCESS_KEY)\b",
@@ -57,13 +58,13 @@ def finding(file_path: str, line: int, severity: str, rule: str, message: str, f
     }
 
 
-def audit_dockerignore(root: Path) -> list[dict[str, object]]:
+def audit_dockerignore(di: Path, root: Path) -> list[dict[str, object]]:
     """Verify .dockerignore exists and excludes sensitive local artifacts."""
-    di = root / ".dockerignore"
+    rel = rel_posix(di, root)
     if not di.is_file():
         return [
             finding(
-                ".dockerignore",
+                rel,
                 1,
                 "medium",
                 "missing-dockerignore",
@@ -76,11 +77,11 @@ def audit_dockerignore(root: Path) -> list[dict[str, object]]:
     if missing:
         return [
             finding(
-                ".dockerignore",
+                rel,
                 1,
                 "low",
                 "dockerignore-incomplete",
-                f".dockerignore missing recommended exclusions: {', '.join(missing)}",
+                f"{rel} missing recommended exclusions: {', '.join(missing)}",
                 "Add .env, .env.*, and .git entries to .dockerignore",
             )
         ]
@@ -212,9 +213,21 @@ def audit_workflow(path: Path, root: Path) -> list[dict[str, object]]:
                 )
             )
 
+        if PERMS_WRITE_ALL_RE.match(raw):
+            issues.append(
+                finding(
+                    rel,
+                    lineno,
+                    "high",
+                    "ci-excessive-permissions",
+                    "Workflow sets 'permissions: write-all', granting overly broad GITHUB_TOKEN scopes",
+                    "Replace write-all with minimal explicit permissions (e.g., contents: read)",
+                )
+            )
+
         uses_m = USES_RE.match(raw)
         if uses_m:
-            target = uses_m.group(1)
+            target = uses_m.group(1).strip("\"'")
             if not target.startswith(("./", "docker://")) and not SHA40_RE.search(target):
                 issues.append(
                     finding(
@@ -282,11 +295,16 @@ def audit_repo(root: Path) -> dict[str, object]:
     """Run deterministic CI and Dockerfile hardening checks across root."""
     dockerfiles, workflows = find_infra_files(root)
     findings: list[dict[str, object]] = []
-    has_dockerignore = (root / ".dockerignore").is_file()
-    if dockerfiles:
-        findings.extend(audit_dockerignore(root))
+    seen_dockerignores: set[Path] = set()
     for df in dockerfiles:
-        findings.extend(audit_dockerfile(df, root, has_dockerignore))
+        sibling_di = df.parent / ".dockerignore"
+        root_di = root / ".dockerignore"
+        target_di = sibling_di if sibling_di.is_file() else root_di
+        has_di = target_di.is_file()
+        if target_di not in seen_dockerignores:
+            seen_dockerignores.add(target_di)
+            findings.extend(audit_dockerignore(target_di, root))
+        findings.extend(audit_dockerfile(df, root, has_di))
     for wf in workflows:
         findings.extend(audit_workflow(wf, root))
 

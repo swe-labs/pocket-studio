@@ -8,7 +8,7 @@ Audited against `roadmap.sh` (*Product Manager*), SVPG (*Four Big Risks*), Conti
 - **AI / LLM / RAG Feature Specs** -> Specify Golden Eval dataset + release pass gate, RAG/low-confidence fallbacks, TTFT/cost budget, and HITL gates -> [ai-specs.md](./ai-specs.md).
 - **Requirements Testability** -> Observable *Given/When/Then* across happy, empty, invalid, denied, and partial-failure paths -> [prd-template.md](../assets/prd-template.md).
 - **Metrics & Anti-Vanity Check** -> Pair 1 Activation/Retention metric + tracked events with strict Guardrail counter-metrics (`5xx`, `p99`, cost, tickets) -> [prd.md](./prd.md).
-- **Pricing / Trade-Off Calls** -> Ask `<= 5` high-leverage questions with recommended defaults; weigh *User Impact vs. Build Cost vs. Maintenance Burden*.
+- **Pricing / Trade-Off Calls** -> Ask `<= 5` high-impact questions with recommended defaults; weigh *User Impact vs. Build Cost vs. Maintenance Burden*.
 
 ## Intentionally Out of Scope (Corporate / Non-Code Tasks)
 

@@ -6,7 +6,7 @@ Load when implementing interactive views, async fetches, forms, state flows, or 
 
 - **Cancel Stale Requests & Streams**: Attach `AbortController` (or monotonic request sequence IDs) to live searches, filters, tab switches, route transitions, and SSE/LLM streams (paired with an accessible Stop button); ignore intentional `AbortError` cleanly without error toasts.
 - **Clean Up Side Effects**: Tear down timers, `ResizeObserver`/`IntersectionObserver`, WebSockets/SSE, and global listeners on unmount.
-- **Match Backend Contracts**: Send unique `Idempotency-Key` headers on retried payment/order/invite submissions; parse RFC 9457 (`application/problem+json` `detail`/`code`) or matched repo envelopes cleanly; respect `429 Retry-After`; wrap independent dashboard/feature trees in localized **Error Boundaries** with inline Retry.
+- **Match Backend Contracts**: Send unique `Idempotency-Key` headers on retried payment/order/invite submissions; parse RFC 9457 (`application/problem+json` `detail`/`code`) or matched repo envelopes and map technical codes to plain user copy (never echo raw `409`/DB jargon directly to end users); respect `429 Retry-After`; wrap independent dashboard/feature trees in localized **Error Boundaries** with inline Retry.
 
 ## 2. Forms, Multi-Step Resilience & Optimistic UI
 

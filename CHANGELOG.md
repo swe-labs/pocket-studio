@@ -4,6 +4,22 @@ All notable changes to Pocket Studio are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-12-17
+
+### Added
+- **Mid-Flight Session Handoff Template**: Added [`skills/workflows/sdlc-workflow/assets/handoff-template.md`](./skills/workflows/sdlc-workflow/assets/handoff-template.md) for `.pocket-studio/handoff.md` (timestamp + state-drift warning, linked artifact index without duplication, secret/PII redaction rule, 2-strike rejected-attempt log, next recommended role, and resume command) wired into [`sdlc-workflow`](./skills/workflows/sdlc-workflow/SKILL.md) and [`routing-and-execution.md`](./skills/workflows/sdlc-workflow/references/routing-and-execution.md).
+- **Creative Art Direction, Motion Choreography & Visual QA (`Keep 12 Skills`)**:
+  - Added conditional [`art-direction.md`](./skills/roles/product-designer/references/art-direction.md) covering the 5-line Pre-Code Visual Thesis, named visual AI-slop bans, honest media rules (banning model-drawn SVG illustrations), and prompted escalation via `anthropics/skills@frontend-design`.
+  - Added conditional [`motion-and-visual-qa.md`](./skills/roles/frontend-engineer/references/motion-and-visual-qa.md) covering CSS vs. GSAP + ScrollTrigger, single smooth-scroll engine discipline, accessible unsplit heading names, `prefers-reduced-motion` final-state fallback, static first frames without JS/WebGL, and **`1440px`/`375px` + `4x` CPU throttle** visual self-critique (extending [`browser-testing.md`](./skills/roles/qa-engineer/references/browser-testing.md) and adding verified **Brand / Editorial & Motion UI** pointers to [`stack-catalog.md`](./skills/workflows/sdlc-workflow/references/stack-catalog.md)).
+- **Audience Split & Anti-Slop Copy Gate**: Upgraded [`ux-copy-and-critique.md`](./skills/roles/product-designer/references/ux-copy-and-critique.md), [`art-direction.md`](./skills/roles/product-designer/references/art-direction.md), [`diataxis.md`](./skills/roles/technical-writer/references/diataxis.md), and [`ui-patterns.md`](./skills/roles/frontend-engineer/references/ui-patterns.md) with backend-to-UI jargon translation (`tenant`, `409` idempotency -> plain user outcomes), Explain-It-Out-Loud test, banned AI filler/hype/robotic error/em-dash patterns, calm confirmation tone, and RFC 9457 -> plain copy client mapping.
+
+### Fixed & Changed
+- **Hardened Audit & Eval Scripts**:
+  - Fixed [`audit_infra.py`](./skills/roles/devops-engineer/scripts/audit_infra.py) multi-arch `FROM --platform=...` false positives, quoted 40-char SHA `uses:` parsing, explicit `permissions: write-all` flagging (`ci-excessive-permissions`), and subdirectory `.dockerignore` lookup.
+  - Hardened [`run_evals.py`](./scripts/run_evals.py) against `<think>` / orphan `</think>` / `reasoning_content` / fenced JSON outputs while enforcing `http://`/`https://` scheme validation and safe empty-`choices` handling under `200` lines.
+  - Expanded [`validate.py`](./scripts/validate.py) with `v1.5.0` parity checks, `handoff-template.md` checks, boolean `should_trigger` & unique case `id` validation, `run_evals.py` parser unit tests, and new `audit_infra.py` regression checks.
+- **CI Runner Upgrade & Copy Alignment**: Pinned [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) to verified v6 action commit SHAs (`checkout@v6.1.0`, `setup-python@v6.3.0`, `setup-node@v6.5.0`), added creative eval #8 cases in `product-designer` & `frontend-engineer`, aligned `"high-leverage"` -> `"high-impact"` phrasing, and synced [`README.md`](./README.md) & [`ARCHITECTURE.md`](./ARCHITECTURE.md).
+
 ## [1.4.0] - 2026-12-17
 
 ### Added

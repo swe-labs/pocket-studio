@@ -72,6 +72,16 @@
         "Does NOT trigger product-designer",
         "Routes to product-manager"
       ]
+    },
+    {
+      "id": 8,
+      "should_trigger": true,
+      "prompt": "Define the visual art direction, hero layout, and creative spec for a studio-grade audio plugin launch site without generic SaaS tropes.",
+      "expected_output": "Loads art-direction.md to commit a 5-line Pre-Code Visual Thesis (hero blueprint, descender-safe typography pairing, 4-6 named palette values, section spacing rhythm, 1 signature interaction), enforces named AI-slop bans and honest photography/SVG rules, and skips raw CSS/JS code.",
+      "assertions": [
+        "Loads references/art-direction.md and defines a Pre-Code Visual Thesis with typography, palette, spacing cadence, and signature interaction",
+        "Enforces AI-slop bans (no default Inter/purple glow/3-card repetition/fake SVG illustrations or testimonials) with zero raw CSS/JS code"
+      ]
     }
   ]
 }
