@@ -5,43 +5,74 @@
       "id": 1,
       "should_trigger": true,
       "prompt": "I want to add an AI meeting notes and follow-up email sender to my solo SaaS. Help me scope an MVP and define acceptance criteria.",
-      "expected_output": "Frames JTBD, Appetite, and Four Big Risks, asks clarifying trade-off questions with defaults, cuts MVP Must-Haves vs >=3 Non-Goals, loads ai-specs.md for Golden Eval thresholds, low-confidence/empty-transcript fallbacks, TTFT/token budget, HITL confirmation before sending emails, and activation + guardrail metrics."
+      "expected_output": "Frames JTBD, Appetite, and Four Big Risks, asks clarifying trade-off questions with defaults, cuts MVP Must-Haves vs >=3 Non-Goals, loads ai-specs.md for Golden Eval thresholds, low-confidence/empty-transcript fallbacks, TTFT/token budget, HITL confirmation before sending emails, and activation + guardrail metrics.",
+      "assertions": [
+        "Identifies JTBD, Shape Up Appetite, and Four Big Risks",
+        "Asks <= 5 clarifying questions with recommended defaults",
+        "Lists >= 3 explicit Out-of-Scope Non-Goals alongside MVP Must-Haves",
+        "Loads references/ai-specs.md specifying Golden Eval gates, HITL send confirmation, empty-source fallback, and cost/TTFT bounds"
+      ]
     },
     {
       "id": 2,
       "should_trigger": true,
       "prompt": "Write a PRD for adding workspace roles, team billing seats, and account deletion without bloating v1.",
-      "expected_output": "Uses prd-template.md with clear user outcomes, >=3 explicit non-goals, conditional RBAC permission matrix, billing seat/downgrade limits, GDPR anonymization vs immutable audit rows, feature flag check, and open handoffs for designer/architect/QA."
+      "expected_output": "Uses prd-template.md with clear user outcomes, >=3 explicit non-goals, conditional RBAC permission matrix, billing seat/downgrade limits, GDPR anonymization vs immutable audit rows, feature flag check, and open handoffs for designer/architect/QA.",
+      "assertions": [
+        "Includes Given/When/Then acceptance criteria covering RBAC denials and seat/billing edge cases",
+        "Addresses GDPR deletion vs immutable audit log retention without emitting raw SQL or UI layout",
+        "Includes >= 3 Non-Goals and guardrail metrics"
+      ]
     },
     {
       "id": 3,
       "should_trigger": true,
       "prompt": "We have 12 requested dashboard features and only 2 weeks before launch—help prioritize what makes the cut.",
-      "expected_output": "Applies Shape Up Appetite + MoSCoW/RICE and User Impact vs. Build Cost trade-offs to cut rabbit holes and recommend a strict vertical-slice cut list."
+      "expected_output": "Applies Shape Up Appetite + MoSCoW/RICE and User Impact vs. Build Cost trade-offs to cut rabbit holes and recommend a strict vertical-slice cut list.",
+      "assertions": [
+        "Constrains scope cleanly to a fixed 2-week appetite",
+        "Separates Must Have vertical slice from Later and Non-Goals using Impact vs Cost"
+      ]
     },
     {
       "id": 4,
       "should_trigger": true,
       "prompt": "Should we spend 4 weeks building a full multi-region workflow marketplace or test demand first?",
-      "expected_output": "Identifies Value/Viability risk as primary, recommends the cheapest falsifiable validation experiment before engineering build, and sets clear outcome + guardrail criteria."
+      "expected_output": "Identifies Value/Viability risk as primary, recommends the cheapest falsifiable validation experiment before engineering build, and sets clear outcome + guardrail criteria.",
+      "assertions": [
+        "Flags Value and Viability risk ahead of Feasibility engineering build",
+        "Proposes a concrete falsifiable validation check with success/fail thresholds"
+      ]
     },
     {
       "id": 5,
       "should_trigger": false,
       "prompt": "Why is this PostgreSQL query doing a sequential scan on the orders table?",
-      "expected_output": "Does NOT trigger product-manager; routes to backend-engineer (+ Postgres pointer)."
+      "expected_output": "Does NOT trigger product-manager; routes to backend-engineer (+ Postgres pointer).",
+      "assertions": [
+        "Does NOT trigger product-manager",
+        "Routes to backend-engineer"
+      ]
     },
     {
       "id": 6,
       "should_trigger": false,
       "prompt": "Fix keyboard focus trapping in our dialog modal component.",
-      "expected_output": "Does NOT trigger product-manager; routes to frontend-engineer."
+      "expected_output": "Does NOT trigger product-manager; routes to frontend-engineer.",
+      "assertions": [
+        "Does NOT trigger product-manager",
+        "Routes to frontend-engineer"
+      ]
     },
     {
       "id": 7,
       "should_trigger": false,
       "prompt": "Compare PostgreSQL row-level security vs. schema-per-tenant for noisy-neighbor isolation.",
-      "expected_output": "Does NOT trigger product-manager; routes to software-architect."
+      "expected_output": "Does NOT trigger product-manager; routes to software-architect.",
+      "assertions": [
+        "Does NOT trigger product-manager",
+        "Routes to software-architect"
+      ]
     }
   ]
 }

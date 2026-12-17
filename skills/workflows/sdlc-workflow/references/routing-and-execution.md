@@ -4,7 +4,7 @@ Load whenever coordinating multi-role work, entering a brand-new or unfamiliar r
 
 ## 1. Project-State Intake Hierarchy (Inspect Repo First)
 
-Run `scripts/detect_stack.py` (or inspect files) to classify state *before* selecting roles:
+Run `<skill-dir>/scripts/detect_stack.py <repo-root>` (from this skill's directory, or inspect files) to classify state *before* selecting roles:
 
 1. **Empty Directory (`project_state = "empty"`)**:
    - *Tier 0 single-tool setup* (e.g., *"write a Postgres docker-compose"*): route straight to `devops-engineer`.
@@ -12,7 +12,7 @@ Run `scripts/detect_stack.py` (or inspect files) to classify state *before* sele
 2. **Scaffolded Skeleton (`project_state = "scaffolded"`, manifests exist without tests/migrations/real routes)**:
    - Run **Stage Catch-Up**: verify `.pocket-studio/brief.md` and `.pocket-studio/plan.md` exist before multi-file coding on ambiguous requirements; let unambiguous Tier 0 boilerplate execute directly.
 3. **Existing Codebase (`project_state = "brownfield"`) — Code Archaeology First**:
-   - Inspect existing patterns, `detect_stack.py`, `discover_test_cmd.py`, `docs/adr/`, error contracts, and recent `git log` hotspots first:
+   - Inspect existing patterns, `<skill-dir>/scripts/detect_stack.py`, `qa-engineer`'s `<skill-dir>/scripts/discover_test_cmd.py`, `docs/adr/`, error contracts, and recent `git log` hotspots first:
    - *Isolated fix / query / style / doc / PR / SAST (`Tier 0`)* -> Jump straight to the **single owning role** (skip PM/Architect).
    - *Cross-boundary feature (`Tier 1`)* -> `product-manager` (delta brief) -> `software-architect` / `product-designer` *(ONLY if adding schema/contracts/new UI patterns)* -> implementation -> regression/backward-compat verification -> docs/infra *(only if touched)*.
    - *Unfamiliar legacy audit* -> Run `software-architect` (hotspots/boundaries) + `security-engineer` (Full Pre-Launch) + `qa-engineer` (test/fitness gaps) **in parallel** to produce one ranked backlog.
@@ -35,7 +35,7 @@ Run `scripts/detect_stack.py` (or inspect files) to classify state *before* sele
   - *Stage 2*: After `brief.md` settles, **`software-architect` + `product-designer`** may run in parallel, followed by a brief alignment check on errors/quotas.
   - *Stage 4 Build*: After `.pocket-studio/plan.md` freezes API/UI contracts, **`backend-engineer` + `frontend-engineer` + `devops-engineer`** may run concurrently on disjoint files/worktrees (**Exception**: in `go-hypermedia`, handlers and `.templ` files share one server loop—execute linearly or per disjoint feature slice).
   - *Stage 5 Evaluators*: Run **`qa-engineer` + `security-engineer` + `code-review`** concurrently in isolated fresh subagent contexts before Dev fixes and `technical-writer` closes docs.
-- **Single-Agent Harness Fallback**: Execute the exact same dependency graph **linearly in topological order**, passing compact `.pocket-studio/` files between lenses.
+- **Single-Agent Harness & Context-Budget Fallback**: Execute the exact same dependency graph **linearly in topological order**, passing compact `.pocket-studio/` files between lenses. On smaller-context models (e.g., `<= 64K`), delegate Stage 2, Stage 4, and Stage 5 to fresh subagents or fresh turns reading `.pocket-studio/brief.md` + `.pocket-studio/plan.md` so stacked role rules do not bloat context.
 
 ## 4. Wrong-Role & Missing-Prerequisite Protocol
 

@@ -5,7 +5,7 @@ license: Apache-2.0
 metadata:
   project: pocket-studio
   role: core
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Technical Writer

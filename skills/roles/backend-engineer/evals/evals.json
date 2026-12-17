@@ -5,43 +5,75 @@
       "id": 1,
       "should_trigger": true,
       "prompt": "Implement the POST /invites endpoint with payload validation, workspace permission check, hashed single-use token, and transaction.",
-      "expected_output": "Enforces body cap and payload validation, derives tenant/actor from session, verifies BOLA ownership, stores SHA-256 hashed CSPRNG token atomically, returns RFC 9457 or matched envelope errors cleanly, and adds integration tests."
+      "expected_output": "Enforces body cap and payload validation, derives tenant/actor from session, verifies BOLA ownership, stores SHA-256 hashed CSPRNG token atomically, returns RFC 9457 or matched envelope errors cleanly, and adds integration tests.",
+      "assertions": [
+        "Enforces body size cap before parsing and derives actor/tenant server-side from session",
+        "Enforces BOLA ownership and hashes single-use CSPRNG invite token with SHA-256 inside one transaction",
+        "Uses RFC 9457 (or matched repo envelope) and includes failing/denial integration tests"
+      ]
     },
     {
       "id": 2,
       "should_trigger": true,
       "prompt": "Write a safe PostgreSQL migration to add an indexed foreign key from invoices.customer_id to customers.id on a 40M-row table behind PgBouncer transaction pooling.",
-      "expected_output": "Routes DDL via a direct/session connection, runs CREATE INDEX CONCURRENTLY outside a TX block first, uses SET LOCAL lock_timeout + ADD CONSTRAINT ... NOT VALID followed by VALIDATE CONSTRAINT, and cleans up any INVALID index on failure."
+      "expected_output": "Routes DDL via a direct/session connection, runs CREATE INDEX CONCURRENTLY outside a TX block first, uses SET LOCAL lock_timeout + ADD CONSTRAINT ... NOT VALID followed by VALIDATE CONSTRAINT, and cleans up any INVALID index on failure.",
+      "assertions": [
+        "Bypasses PgBouncer transaction pool onto a direct/session connection for concurrent index DDL",
+        "Runs CREATE INDEX CONCURRENTLY outside transaction before ADD CONSTRAINT ... NOT VALID and VALIDATE CONSTRAINT",
+        "Uses SET LOCAL lock_timeout / statement_timeout and handles INVALID index cleanup"
+      ]
     },
     {
       "id": 3,
       "should_trigger": true,
       "prompt": "Fix the race condition where concurrent retried POST /charges or Stripe webhooks double-credit accounts and occasionally crash the worker forever on malformed payloads.",
-      "expected_output": "Enforces (tenant_id, idempotency_key) with SHA-256 request_hash returning RFC 9457 409 in-flight / 422 payload mismatch, verifies raw-body HMAC + replay window, moves dispatch into transactional outbox with locked_until leases, SKIP LOCKED under READ COMMITTED, Full Jitter retries, and Poison Pill DLQ quarantine."
+      "expected_output": "Enforces (tenant_id, idempotency_key) with SHA-256 request_hash returning RFC 9457 409 in-flight / 422 payload mismatch, verifies raw-body HMAC + replay window, moves dispatch into transactional outbox with locked_until leases, SKIP LOCKED under READ COMMITTED, Full Jitter retries, and Poison Pill DLQ quarantine.",
+      "assertions": [
+        "Reproduces failing concurrency race first (Red -> Green) and scopes idempotency by (tenant_id, idempotency_key) + SHA-256 request_hash (409/422)",
+        "Verifies raw-body HMAC signature + timestamp window on webhooks",
+        "Implements transactional outbox with locked_until leases, SKIP LOCKED under READ COMMITTED, Full Jitter retries, and Poison Pill DLQ quarantine"
+      ]
     },
     {
       "id": 4,
       "should_trigger": true,
       "prompt": "Fix Kubernetes pod crash loops happening during short PostgreSQL failovers, client-spoofed X-Forwarded-For rate-limit bypasses, and Prometheus OOMs from route labels.",
-      "expected_output": "Splits /livez (process-only, no DB check) from cached timeout-bounded /readyz + SIGTERM drain, parses rightmost untrusted X-Forwarded-For only from trusted proxy CIDRs using IETF RateLimit-* headers (fail-closed on auth), and replaces raw path/user_id metric labels with templated routes + W3C traceparent."
+      "expected_output": "Splits /livez (process-only, no DB check) from cached timeout-bounded /readyz + SIGTERM drain, parses rightmost untrusted X-Forwarded-For only from trusted proxy CIDRs using IETF RateLimit-* headers (fail-closed on auth), and replaces raw path/user_id metric labels with templated routes + W3C traceparent.",
+      "assertions": [
+        "Removes DB checks from /livez while keeping timeout-bounded /readyz + SIGTERM draining",
+        "Parses rightmost untrusted X-Forwarded-For hop only from trusted proxy CIDRs and emits IETF RateLimit-* headers",
+        "Replaces unbounded raw path/user_id metric labels with low-cardinality templated route labels"
+      ]
     },
     {
       "id": 5,
       "should_trigger": false,
       "prompt": "Design the visual color tokens and empty-state illustration copy for the billing screen.",
-      "expected_output": "Does NOT trigger backend-engineer; routes to product-designer."
+      "expected_output": "Does NOT trigger backend-engineer; routes to product-designer.",
+      "assertions": [
+        "Does NOT trigger backend-engineer",
+        "Routes to product-designer"
+      ]
     },
     {
       "id": 6,
       "should_trigger": false,
       "prompt": "Set up a multi-stage Dockerfile with non-root user, Nginx TLS config, and GitHub Actions deployment pipeline.",
-      "expected_output": "Does NOT trigger backend-engineer; routes to devops-engineer."
+      "expected_output": "Does NOT trigger backend-engineer; routes to devops-engineer.",
+      "assertions": [
+        "Does NOT trigger backend-engineer",
+        "Routes to devops-engineer"
+      ]
     },
     {
       "id": 7,
       "should_trigger": false,
       "prompt": "Build an accessible modal dialog and keyboard-navigable combobox in React without hurting INP or CLS.",
-      "expected_output": "Does NOT trigger backend-engineer; routes to frontend-engineer."
+      "expected_output": "Does NOT trigger backend-engineer; routes to frontend-engineer.",
+      "assertions": [
+        "Does NOT trigger backend-engineer",
+        "Routes to frontend-engineer"
+      ]
     }
   ]
 }

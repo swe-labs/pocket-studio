@@ -5,31 +5,52 @@
       "id": 1,
       "should_trigger": true,
       "prompt": "Add inline editing and form validation for task rows using Templ, HTMX, and Alpine.js in this Go app without breaking Back navigation or CSP.",
-      "expected_output": "Renders typed Templ fragments on Go server via HX-Request + Vary: HX-Request, checks scheme before templ.SafeURL, uses data-* + $el.dataset.* instead of ComponentScript/@click interpolation, handles 422 response-targets swaps with CSRF headers, runs templ generate + go test ./...."
+      "expected_output": "Renders typed Templ fragments on Go server via HX-Request + Vary: HX-Request, checks scheme before templ.SafeURL, uses data-* + $el.dataset.* instead of ComponentScript/@click interpolation, handles 422 response-targets swaps with CSRF headers, runs templ generate + go test ./....",
+      "assertions": [
+        "Checks HX-Request and emits Vary: HX-Request to protect Back-button cache history",
+        "Uses scheme validation before templ.SafeURL and data-* + $el.dataset.* instead of ComponentScript/@click interpolation",
+        "Configures HTMX 422 validation swap + CSRF verification and runs templ generate + go test ./..."
+      ]
     },
     {
       "id": 2,
       "should_trigger": true,
       "prompt": "Stream live build progress logs and validation feedback to the browser using Go and Datastar v1 SSE signals.",
-      "expected_output": "Uses datastar.ReadSignals + datastar.NewSSE emitting Datastar v1 PatchElements/PatchFragmentTempl and PatchSignals over 200 OK SSE with X-CSRF-Token headers, data-nonce CSP safety, X-Accel-Buffering: no, and r.Context().Done() cleanup."
+      "expected_output": "Uses datastar.ReadSignals + datastar.NewSSE emitting Datastar v1 PatchElements/PatchFragmentTempl and PatchSignals over 200 OK SSE with X-CSRF-Token headers, data-nonce CSP safety, X-Accel-Buffering: no, and r.Context().Done() cleanup.",
+      "assertions": [
+        "Uses Datastar v1 APIs (datastar.ReadSignals, datastar.NewSSE, PatchElements/PatchFragmentTempl, PatchSignals) over 200 OK SSE",
+        "Handles X-CSRF-Token, data-nonce CSP safety, X-Accel-Buffering: no, and r.Context().Done() cleanup"
+      ]
     },
     {
       "id": 3,
       "should_trigger": true,
       "prompt": "My HTMX form post returns 422 validation errors from Go, but the error HTML isn't swapping into the form.",
-      "expected_output": "Diagnoses HTMX default non-2xx swap behavior, configures response-targets or beforeSwap rules explicitly, and renders server-side Templ field error fragments with preserved values and CSRF headers."
+      "expected_output": "Diagnoses HTMX default non-2xx swap behavior, configures response-targets or beforeSwap rules explicitly, and renders server-side Templ field error fragments with preserved values and CSRF headers.",
+      "assertions": [
+        "Identifies HTMX default behavior ignoring non-2xx swaps and configures response-targets or beforeSwap cleanly",
+        "Renders server-side Templ error fragments preserving user inputs and CSRF headers"
+      ]
     },
     {
       "id": 4,
       "should_trigger": false,
       "prompt": "Optimize React useEffect waterfalls in our Next.js App Router dashboard.",
-      "expected_output": "Does NOT trigger go-hypermedia; routes to frontend-engineer + Next.js/React upstream pointers."
+      "expected_output": "Does NOT trigger go-hypermedia; routes to frontend-engineer + Next.js/React upstream pointers.",
+      "assertions": [
+        "Does NOT trigger go-hypermedia",
+        "Routes to frontend-engineer"
+      ]
     },
     {
       "id": 5,
       "should_trigger": false,
       "prompt": "Design a pure headless gRPC microservice in Go with protobuf schemas and no web UI.",
-      "expected_output": "Does NOT trigger go-hypermedia; routes to software-architect / backend-engineer."
+      "expected_output": "Does NOT trigger go-hypermedia; routes to software-architect / backend-engineer.",
+      "assertions": [
+        "Does NOT trigger go-hypermedia",
+        "Routes to software-architect or backend-engineer"
+      ]
     }
   ]
 }

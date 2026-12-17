@@ -5,43 +5,71 @@
       "id": 1,
       "should_trigger": true,
       "prompt": "Create a production Dockerfile and GitHub Actions CI/CD workflow deploying to AWS with zero static IAM keys.",
-      "expected_output": "Produces non-root multi-stage Dockerfile with .dockerignore, BuildKit secret mount, tini/exec PID 1 signal forwarding, 40-char SHA-pinned GitHub Actions, OIDC id-token auth, env-bound untrusted inputs, concurrency guard, and CVE/image scans."
+      "expected_output": "Produces non-root multi-stage Dockerfile with .dockerignore, BuildKit secret mount, tini/exec PID 1 signal forwarding, 40-char SHA-pinned GitHub Actions, OIDC id-token auth, env-bound untrusted inputs, concurrency guard, and CVE/image scans.",
+      "assertions": [
+        "Produces non-root multi-stage Dockerfile with .dockerignore, BuildKit --mount=type=secret, and tini/exec PID 1 SIGTERM propagation",
+        "Pins GitHub Actions to 40-char commit SHAs, configures OIDC id-token auth, binds untrusted event fields via env:, and sets concurrency"
+      ]
     },
     {
       "id": 2,
       "should_trigger": true,
       "prompt": "Our Kubernetes pods emit 502s during rolling deploys, crash-loop when Postgres blips, and one host says disk full even though df -h shows 40% free.",
-      "expected_output": "Splits /livez (never DB) from /readyz, adds preStop sleep exceeding LB deregistration with terminationGracePeriodSeconds > preStop + drain, checks df -i / lsof +L1 / dmesg -T / ss -s, and outputs rollback triggers."
+      "expected_output": "Splits /livez (never DB) from /readyz, adds preStop sleep exceeding LB deregistration with terminationGracePeriodSeconds > preStop + drain, checks df -i / lsof +L1 / dmesg -T / ss -s, and outputs rollback triggers.",
+      "assertions": [
+        "Splits DB-free /livez from /readyz and sets preStop LB-drain sleep + terminationGracePeriodSeconds safely",
+        "Runs Linux USE diagnostics including df -i (inodes) and lsof +L1 (deleted unclosed files) before tuning config"
+      ]
     },
     {
       "id": 3,
       "should_trigger": true,
       "prompt": "Configure Nginx and Caddy in front of our LLM SSE chat endpoint and set up a PostgreSQL PITR backup verification script.",
-      "expected_output": "Disables proxy buffering and gzip transform (proxy_buffering off / X-Accel-Buffering: no / flush_interval -1), extends read/write timeouts (~300s), aligns trusted-proxy X-Forwarded-* headers + staged HSTS, and builds a mktemp PITR/restore drill verifying RTO/RPO."
+      "expected_output": "Disables proxy buffering and gzip transform (proxy_buffering off / X-Accel-Buffering: no / flush_interval -1), extends read/write timeouts (~300s), aligns trusted-proxy X-Forwarded-* headers + staged HSTS, and builds a mktemp PITR/restore drill verifying RTO/RPO.",
+      "assertions": [
+        "Disables SSE proxy buffering/compression (proxy_buffering off, X-Accel-Buffering: no, flush_interval -1) and extends timeouts",
+        "Builds PITR restore drill using safe temp paths (mktemp) verifying RTO/RPO targets"
+      ]
     },
     {
       "id": 4,
       "should_trigger": true,
       "prompt": "Review our Terraform RDS module and GitHub Actions apply pipeline before production launch.",
-      "expected_output": "Enforces encrypted remote locked state, lifecycle prevent_destroy on DB/storage, saved tfplan PR review before CI apply, drift detection, and explicit user confirmation before any apply/destroy mutation."
+      "expected_output": "Enforces encrypted remote locked state, lifecycle prevent_destroy on DB/storage, saved tfplan PR review before CI apply, drift detection, and explicit user confirmation before any apply/destroy mutation.",
+      "assertions": [
+        "Loads references/iac-and-k8s.md verifying encrypted locked remote state, lifecycle prevent_destroy, and saved tfplan artifact checks",
+        "Refuses destructive apply/destroy execution without showing diff/plan and getting explicit confirmation"
+      ]
     },
     {
       "id": 5,
       "should_trigger": false,
       "prompt": "Implement a dark-mode toggle button in Tailwind and Alpine.js.",
-      "expected_output": "Does NOT trigger devops-engineer; routes to frontend-engineer."
+      "expected_output": "Does NOT trigger devops-engineer; routes to frontend-engineer.",
+      "assertions": [
+        "Does NOT trigger devops-engineer",
+        "Routes to frontend-engineer"
+      ]
     },
     {
       "id": 6,
       "should_trigger": false,
       "prompt": "Define the MVP user stories and non-goals for our invoice reminder feature.",
-      "expected_output": "Does NOT trigger devops-engineer; routes to product-manager."
+      "expected_output": "Does NOT trigger devops-engineer; routes to product-manager.",
+      "assertions": [
+        "Does NOT trigger devops-engineer",
+        "Routes to product-manager"
+      ]
     },
     {
       "id": 7,
       "should_trigger": false,
       "prompt": "Implement idempotency keys and a SELECT FOR UPDATE SKIP LOCKED outbox worker in our Go API.",
-      "expected_output": "Does NOT trigger devops-engineer; routes to backend-engineer."
+      "expected_output": "Does NOT trigger devops-engineer; routes to backend-engineer.",
+      "assertions": [
+        "Does NOT trigger devops-engineer",
+        "Routes to backend-engineer"
+      ]
     }
   ]
 }

@@ -5,7 +5,7 @@ license: Apache-2.0
 metadata:
   project: pocket-studio
   role: core
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Product Manager
@@ -30,7 +30,7 @@ Turn vague ideas into falsifiable, tightly scoped problem definitions, observabl
 
 - Discovery, Four Big Risks, Appetite, conditional SaaS edge checks & PRD guide -> [references/prd.md](./references/prd.md) and [assets/prd-template.md](./assets/prd-template.md)
 - AI/LLM behavioral envelopes, Golden Evals, RAG fallbacks, cost/TTFT & HITL (AI features only) -> [references/ai-specs.md](./references/ai-specs.md)
-- Discovery, prioritization, metrics, and scope boundaries index -> [references/topic-map.md](./references/topic-map.md)
+- Optional quick-lookup index (use playbooks above directly when clear) -> [references/topic-map.md](./references/topic-map.md)
 
 ## Output Standard
 

@@ -5,7 +5,7 @@ license: Apache-2.0
 metadata:
   project: pocket-studio
   role: core
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Product & UI/UX Designer
@@ -27,7 +27,7 @@ Design clear, domain-authentic, low-friction, WCAG 2.2 AA compliant interfaces a
 - W3C DTCG design tokens, elevation/dark parity, tabular metrics & component contracts -> [references/design-system.md](./references/design-system.md)
 - WCAG 2.2 AA specification (focus obscured, drag alt, auth, reflow, live regions) -> [references/accessibility-spec.md](./references/accessibility-spec.md)
 - Data tables, multi-step persistence & AI/LLM UX (load ONLY when applicable) -> [references/ai-and-complex-ui.md](./references/ai-and-complex-ui.md)
-- Behavioral UX, IA, NN/g heuristics & `roadmap.sh` triggers -> [references/topic-map.md](./references/topic-map.md)
+- Optional quick-lookup index (use playbooks above directly when clear) -> [references/topic-map.md](./references/topic-map.md)
 
 ## Output Standard
 

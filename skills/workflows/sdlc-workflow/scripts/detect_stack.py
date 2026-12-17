@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -20,8 +21,51 @@ SKIP_DIRS = {
     ".svelte-kit",
     ".pocket-studio",
     "__pycache__",
+    ".venv",
+    "venv",
     "vendor",
 }
+
+DRIZZLE_DIALECT_RE = re.compile(
+    r"""dialect\s*:\s*["'](postgresql|sqlite|turso|mysql|singlestore)["']""", re.IGNORECASE
+)
+DRIZZLE_DRIVER_RE = re.compile(
+    r"""driver\s*:\s*["'](pg|postgres|better-sqlite|libsql|turso|d1-http|mysql2)["']""", re.IGNORECASE
+)
+PRISMA_PROVIDER_RE = re.compile(
+    r"""provider\s*=\s*["'](postgresql|postgres|cockroachdb|sqlite|mysql)["']""", re.IGNORECASE
+)
+SQLC_ENGINE_RE = re.compile(r"""engine\s*:\s*["']?(postgresql|postgres|sqlite|mysql)["']?""", re.IGNORECASE)
+
+SOURCE_SUFFIXES = (
+    ".go",
+    ".templ",
+    ".ts",
+    ".tsx",
+    ".js",
+    ".jsx",
+    ".svelte",
+    ".rs",
+    ".py",
+    ".sql",
+    ".tf",
+    ".tofu",
+    ".html",
+    ".css",
+)
+
+TEST_SUFFIXES = (
+    "_test.go",
+    ".test.ts",
+    ".test.tsx",
+    ".test.js",
+    ".test.jsx",
+    ".spec.ts",
+    ".spec.tsx",
+    ".spec.js",
+    ".spec.jsx",
+    "_test.py",
+)
 
 
 def read_text(path: Path, max_bytes: int = 200_000) -> str:
@@ -48,31 +92,86 @@ def iter_bounded_files(root: Path, suffixes: tuple[str, ...], max_files: int = 4
     return matches
 
 
+def has_test_files(root: Path, max_depth: int = 4) -> bool:
+    """Check for common test file naming conventions, including pytest test_*.py."""
+    root_depth = len(root.parts)
+    for dirpath, dirnames, filenames in os.walk(root):
+        current = Path(dirpath)
+        depth = len(current.parts) - root_depth
+        dirnames[:] = [d for d in sorted(dirnames) if d not in SKIP_DIRS and depth < max_depth]
+        for fname in filenames:
+            if fname.endswith(TEST_SUFFIXES) or (fname.startswith("test_") and fname.endswith(".py")):
+                return True
+    return False
+
+
 def candidate_roots(root: Path) -> list[Path]:
     """Return root plus shallow monorepo package roots."""
     roots = [root]
-    for child in sorted(root.iterdir()):
+    try:
+        children = sorted(root.iterdir())
+    except OSError:
+        return roots
+
+    for child in children:
         if child.is_dir() and child.name not in SKIP_DIRS:
             if child.name in {"apps", "packages", "services"}:
-                roots.extend(sorted(p for p in child.iterdir() if p.is_dir() and p.name not in SKIP_DIRS))
-            elif any((child / m).is_file() for m in ("package.json", "go.mod", "Cargo.toml")):
+                try:
+                    subchildren = sorted(child.iterdir())
+                except OSError:
+                    continue
+                roots.extend(p for p in subchildren if p.is_dir() and p.name not in SKIP_DIRS)
+            elif any((child / m).is_file() for m in ("package.json", "go.mod", "Cargo.toml", "pyproject.toml")):
                 roots.append(child)
     return roots[:20]
 
 
-def detect_package_json(pkg_dir: Path) -> set[str]:
+def normalize_db_dialect(raw: str) -> str:
+    """Normalize config dialect/provider tokens to canonical DB markers."""
+    val = raw.lower()
+    if val in {"postgresql", "postgres", "pg", "cockroachdb"}:
+        return "postgresql"
+    if val in {"sqlite", "turso", "better-sqlite", "libsql", "d1-http"}:
+        return "sqlite"
+    if val in {"mysql", "mysql2", "singlestore"}:
+        return "mysql"
+    return "sql"
+
+
+def detect_orm_dialect(pkg_dir: Path) -> set[str]:
+    """Inspect Drizzle and Prisma config files for their actual SQL dialect."""
+    markers: set[str] = set()
+    for cfg in ("drizzle.config.ts", "drizzle.config.js", "drizzle.config.mjs", "drizzle.config.cjs"):
+        path = pkg_dir / cfg
+        if path.is_file():
+            snippet = read_text(path, 32_000)
+            match = DRIZZLE_DIALECT_RE.search(snippet) or DRIZZLE_DRIVER_RE.search(snippet)
+            markers.add(normalize_db_dialect(match.group(1)) if match else "sql")
+
+    prisma_schema = pkg_dir / "prisma/schema.prisma"
+    if prisma_schema.is_file():
+        match = PRISMA_PROVIDER_RE.search(read_text(prisma_schema, 32_000))
+        markers.add(normalize_db_dialect(match.group(1)) if match else "sql")
+
+    return markers
+
+
+def detect_package_json(pkg_dir: Path) -> tuple[set[str], dict[str, object]]:
     """Extract major JS/TS ecosystem markers from package.json and config files."""
     markers: set[str] = set()
+    pkg_data: dict[str, object] = {}
     pkg_path = pkg_dir / "package.json"
     if pkg_path.is_file():
         try:
-            data = json.loads(read_text(pkg_path))
+            loaded = json.loads(read_text(pkg_path))
+            if isinstance(loaded, dict):
+                pkg_data = loaded
         except json.JSONDecodeError:
-            data = {}
+            pkg_data = {}
 
         deps: dict[str, str] = {}
         for key in ("dependencies", "devDependencies", "peerDependencies"):
-            section = data.get(key)
+            section = pkg_data.get(key)
             if isinstance(section, dict):
                 deps.update(section)
 
@@ -84,7 +183,9 @@ def detect_package_json(pkg_dir: Path) -> set[str]:
             "nodejs-backend": ("express", "fastify", "hono", "@hono/node-server"),
             "tailwind": ("tailwindcss", "@tailwindcss/vite", "@tailwindcss/postcss"),
             "typescript": ("typescript",),
-            "postgresql": ("pg", "postgres", "@neondatabase/serverless", "drizzle-orm", "prisma", "@prisma/client"),
+            "postgresql": ("pg", "postgres", "@neondatabase/serverless", "@vercel/postgres", "@electric-sql/pglite"),
+            "sqlite": ("better-sqlite3", "@libsql/client", "sqlite3"),
+            "mysql": ("mysql2",),
             "htmx": ("htmx.org",),
             "alpine": ("alpinejs", "@alpinejs/csp"),
             "datastar": ("@starfederation/datastar",),
@@ -92,6 +193,13 @@ def detect_package_json(pkg_dir: Path) -> set[str]:
         for label, packages in checks.items():
             if any(pkg in deps for pkg in packages):
                 markers.add(label)
+
+        if any(pkg in deps for pkg in ("drizzle-orm", "prisma", "@prisma/client")) and not (
+            markers & {"postgresql", "sqlite", "mysql"}
+        ):
+            markers |= detect_orm_dialect(pkg_dir) or {"sql"}
+
+    markers |= detect_orm_dialect(pkg_dir)
 
     if (pkg_dir / "components.json").is_file():
         markers.add("shadcn")
@@ -103,28 +211,35 @@ def detect_package_json(pkg_dir: Path) -> set[str]:
         markers.add("svelte")
     if any((pkg_dir / f).is_file() for f in ("next.config.js", "next.config.mjs", "next.config.ts")):
         markers.add("nextjs")
-    if any((pkg_dir / f).is_file() for f in ("drizzle.config.ts", "drizzle.config.js", "prisma/schema.prisma")):
-        markers.add("postgresql")
-    return markers
+    return markers, pkg_data
 
 
-def detect_go(go_dir: Path, root: Path) -> set[str]:
-    """Detect Go and hypermedia companions."""
+def detect_go(go_dir: Path) -> set[str]:
+    """Detect Go, SQL engine, and hypermedia companions scoped to go_dir."""
     go_mod = go_dir / "go.mod"
     if not go_mod.is_file():
         return set()
     content = read_text(go_mod).lower()
     markers = {"go"}
-    templ_files = iter_bounded_files(root, (".templ",), max_files=25)
-    html_files = iter_bounded_files(root, (".html",), max_files=25)
+    templ_files = iter_bounded_files(go_dir, (".templ",), max_files=25)
+    html_files = iter_bounded_files(go_dir, (".html",), max_files=25)
     if "templ" in content or templ_files:
         markers.add("templ")
     if "datastar" in content:
         markers.add("datastar")
-    if any(tok in content for tok in ("pgx", "lib/pq", "sqlc", "postgres")):
+    if any(tok in content for tok in ("pgx", "lib/pq", "postgres")):
         markers.add("postgresql")
-    if any((go_dir / f).is_file() for f in ("sqlc.yaml", "sqlc.yml")):
-        markers.add("postgresql")
+    if any(tok in content for tok in ("go-sqlite3", "modernc.org/sqlite")):
+        markers.add("sqlite")
+    if "go-sql-driver/mysql" in content:
+        markers.add("mysql")
+
+    for sqlc_name in ("sqlc.yaml", "sqlc.yml"):
+        sqlc_path = go_dir / sqlc_name
+        if sqlc_path.is_file():
+            match = SQLC_ENGINE_RE.search(read_text(sqlc_path, 32_000))
+            markers.add(normalize_db_dialect(match.group(1)) if match else "sql")
+
     for path in templ_files + html_files:
         snippet = read_text(path, 32_000).lower()
         if "hx-" in snippet or "htmx" in snippet:
@@ -137,7 +252,7 @@ def detect_go(go_dir: Path, root: Path) -> set[str]:
 
 
 def detect_python(py_dir: Path) -> set[str]:
-    """Detect Python and FastAPI web services."""
+    """Detect Python, FastAPI, and explicit SQL drivers."""
     markers: set[str] = set()
     pyproject = py_dir / "pyproject.toml"
     reqs = py_dir / "requirements.txt"
@@ -146,27 +261,33 @@ def detect_python(py_dir: Path) -> set[str]:
         content = (read_text(pyproject, 64_000) + "\n" + read_text(reqs, 64_000)).lower()
         if "fastapi" in content:
             markers.add("fastapi")
-        if any(tok in content for tok in ("psycopg", "asyncpg", "sqlalchemy", "postgres")):
+        if any(tok in content for tok in ("psycopg", "asyncpg", "postgres")):
             markers.add("postgresql")
+        elif any(tok in content for tok in ("aiosqlite", "sqlite")):
+            markers.add("sqlite")
+        elif any(tok in content for tok in ("pymysql", "aiomysql", "mysqlclient")):
+            markers.add("mysql")
+        elif any(tok in content for tok in ("sqlalchemy", "alembic", "sqlmodel")):
+            markers.add("sql")
     return markers
 
 
-SOURCE_SUFFIXES = (
-    ".go",
-    ".templ",
-    ".ts",
-    ".tsx",
-    ".js",
-    ".jsx",
-    ".svelte",
-    ".rs",
-    ".py",
-    ".sql",
-    ".tf",
-    ".tofu",
-    ".html",
-    ".css",
-)
+def detect_js_package_manager(root: Path, root_pkg: dict[str, object]) -> str | None:
+    """Detect root JS package manager from lockfiles or packageManager field."""
+    if (root / "pnpm-lock.yaml").is_file():
+        return "pnpm"
+    if (root / "bun.lock").is_file() or (root / "bun.lockb").is_file():
+        return "bun"
+    if (root / "yarn.lock").is_file():
+        return "yarn"
+    if (root / "package-lock.json").is_file():
+        return "npm"
+    pkg_mgr = root_pkg.get("packageManager")
+    if isinstance(pkg_mgr, str):
+        for name in ("pnpm", "bun", "yarn", "npm"):
+            if pkg_mgr.startswith(f"{name}@"):
+                return name
+    return None
 
 
 def inspect_project_state(root: Path, candidates: list[Path], detected: set[str]) -> dict[str, object]:
@@ -194,21 +315,16 @@ def inspect_project_state(root: Path, candidates: list[Path], detected: set[str]
     if has_migrations:
         artifacts.append("sql/migrations")
 
-    has_tests = (root / "tests").is_dir() or bool(
-        iter_bounded_files(
-            root,
-            ("_test.go", ".test.ts", ".test.tsx", ".test.js", ".spec.ts", ".spec.js", "_test.py"),
-            max_files=3,
-            max_depth=4,
-        )
-    )
+    has_tests = (root / "tests").is_dir() or has_test_files(root)
     if has_tests:
         artifacts.append("tests")
 
     wf_dir = root / ".github/workflows"
-    has_ci_or_docker = any(
-        (root / f).is_file() for f in ("Dockerfile", "compose.yml", "docker-compose.yml")
-    ) or (wf_dir.is_dir() and any(wf_dir.glob("*.yml")))
+    has_workflows = wf_dir.is_dir() and (any(wf_dir.glob("*.yml")) or any(wf_dir.glob("*.yaml")))
+    has_ci_or_docker = (
+        any((root / f).is_file() for f in ("Dockerfile", "compose.yml", "compose.yaml", "docker-compose.yml", "docker-compose.yaml"))
+        or has_workflows
+    )
     if has_ci_or_docker:
         artifacts.append("ci/docker")
 
@@ -233,18 +349,25 @@ def inspect_project_state(root: Path, candidates: list[Path], detected: set[str]
 def detect_repo(root: Path) -> dict[str, object]:
     """Detect stacks, project lifecycle state, and map local adapters vs. dynamic pointers."""
     detected: set[str] = set()
+    root_pkg: dict[str, object] = {}
     candidates = candidate_roots(root)
     for candidate in candidates:
-        detected |= detect_package_json(candidate)
-        detected |= detect_go(candidate, root)
+        pkg_markers, pkg_data = detect_package_json(candidate)
+        if candidate == root and pkg_data:
+            root_pkg = pkg_data
+        detected |= pkg_markers
+        detected |= detect_go(candidate)
         detected |= detect_python(candidate)
         if (candidate / "Cargo.toml").is_file():
             detected.add("rust")
 
-    if any((root / f).is_file() for f in ("Dockerfile", "compose.yml", "docker-compose.yml")):
+    if any(
+        (root / f).is_file()
+        for f in ("Dockerfile", "compose.yml", "compose.yaml", "docker-compose.yml", "docker-compose.yaml")
+    ):
         detected.add("docker")
-    if iter_bounded_files(root, (".sql",), max_files=5):
-        detected.add("postgresql")
+    if iter_bounded_files(root, (".sql",), max_files=5) and not (detected & {"postgresql", "sqlite", "mysql"}):
+        detected.add("sql")
     if iter_bounded_files(root, (".tf", ".tofu"), max_files=5):
         detected.add("terraform")
     if any((root / f).is_file() for f in ("Chart.yaml", "kustomization.yaml", "kustomization.yml")) or any(
@@ -252,9 +375,12 @@ def detect_repo(root: Path) -> dict[str, object]:
     ):
         detected.add("kubernetes")
 
+    if detected & {"postgresql", "sqlite", "mysql"}:
+        detected.discard("sql")
+
     local_adapters: list[str] = []
     if "go" in detected and detected & {"templ", "htmx", "alpine", "datastar"}:
-        local_adapters.append("skills/stacks/go-hypermedia")
+        local_adapters.append("go-hypermedia")
 
     shadcn_pointer = (
         "huntabyte/shadcn-svelte@shadcn-svelte"
@@ -271,32 +397,36 @@ def detect_repo(root: Path) -> dict[str, object]:
         "typescript": "microsoft/typescript-skills (typescript-strict) / wshobson/agents@typescript-advanced-types",
         "nestjs": "nestjs/agent-skills (nestjs, nestjs-feature, nestjs-data) + nestjs.com/llms.txt (~1.65k tok) + @nestjs/mcp",
         "nodejs-backend": "wshobson/agents@nodejs-backend-patterns + Context7",
-        "python": "Context7 / npx skills find python",
-        "fastapi": "Context7 / npx skills find fastapi",
+        "python": "Context7 / skills find python",
+        "fastapi": "Context7 / skills find fastapi",
         "postgresql": "supabase/agent-skills@supabase-postgres-best-practices (~890 tok)",
         "rust": "apollographql/skills@rust-best-practices + leonardomso/rust-skills + rust-analyzer MCP",
         "go": "samber/cc-skills-golang@golang-code-style / @golang-testing / @golang-error-handling",
-        "terraform": "antonbabenko/terraform-skill (+ devops-engineer/references/iac-and-k8s.md)",
-        "kubernetes": "devops-engineer/references/iac-and-k8s.md + Context7",
+        "terraform": "antonbabenko/terraform-skill (+ devops-engineer skill -> references/iac-and-k8s.md)",
+        "kubernetes": "devops-engineer skill -> references/iac-and-k8s.md + Context7",
     }
 
     upstream_pointers = {}
     for key in sorted(detected):
         if key in pointer_map:
-            if key == "go" and "skills/stacks/go-hypermedia" in local_adapters:
-                upstream_pointers["go"] = f"Local go-hypermedia + optional {pointer_map['go']}"
+            if key == "go" and "go-hypermedia" in local_adapters:
+                upstream_pointers["go"] = f"Local go-hypermedia skill + optional {pointer_map['go']}"
             else:
                 upstream_pointers[key] = pointer_map[key]
 
     state_info = inspect_project_state(root, candidates, detected)
 
-    return {
+    result: dict[str, object] = {
         "root": str(root.resolve()),
         **state_info,
         "detected": sorted(detected),
         "local_adapters": local_adapters,
         "upstream_pointers": upstream_pointers,
     }
+    pkg_mgr = detect_js_package_manager(root, root_pkg)
+    if pkg_mgr:
+        result["package_manager"] = pkg_mgr
+    return result
 
 
 def main() -> int:

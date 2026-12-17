@@ -1,10 +1,10 @@
-# Pocket Studio (`v1.3.0`)
+# Pocket Studio (`v1.3.1`)
 
 **A portable, zero-bloat AI Software Company Skill System built on the open [Agent Skills (`SKILL.md`) standard](https://agentskills.io).**
 
 Pocket Studio gives solo developers, freelancers, and small product teams senior-level software company execution—from problem discovery and UX/WCAG 2.2 design to architecture, backend/frontend implementation, security audits, QA concurrency/browser checks, DevOps/SRE hardening, and documentation—without heavy runtime servers, corporate ceremony, or context-bloating instruction dumps.
 
-> Read **[ARCHITECTURE.md](./ARCHITECTURE.md)** for the full architectural blueprint, competitor comparison, `roadmap.sh` audit methodology, and evaluation spec, and **[CHANGELOG.md](./CHANGELOG.md)** for `v1.3.0` release notes.
+> Read **[ARCHITECTURE.md](./ARCHITECTURE.md)** for the full architectural blueprint, competitor comparison, `roadmap.sh` audit methodology, and evaluation spec, and **[CHANGELOG.md](./CHANGELOG.md)** for `v1.3.1` release notes.
 
 ---
 
@@ -53,7 +53,7 @@ python3 scripts/validate.py
 
 ## Skill Roster (12 Portable Skills)
 
-| Category | Skill (`v1.3.0`) | Responsibility |
+| Category | Skill (`v1.3.1`) | Responsibility |
 | :--- | :--- | :--- |
 | **Workflow** | `sdlc-workflow` | Project-state intake (`empty`/`scaffolded`/`brownfield`), `Tier 0/1/2` gating, serial/parallel DAG, wrong-role/override guards, dynamic stack resolver |
 | **Workflow** | `code-review` | Intent check vs. brief, Google code health + Conventional Comments blocking labels, cross-role diff landmines, escalation to Security/QA |
@@ -95,7 +95,7 @@ Instead of picking roles randomly, `sdlc-workflow` adapts to what already exists
 | **Svelte / SvelteKit** | Dynamic Pointer | `svelte.dev/llms.txt` (~418 tok) / `@sveltejs/mcp`; prompted `sveltejs/ai-tools@svelte-code-writer` (~567 tok) / `huntabyte/shadcn-svelte@shadcn-svelte` |
 | **React / Next.js / Tailwind / shadcn/ui** | Dynamic Pointer | Targeted `nextjs.org/docs/llms.txt` / `ui.shadcn.com/llms.txt` (~3.06k tok), `next-devtools-mcp`, `shadcn@latest mcp`, `vercel-labs/agent-skills` (`@vercel-react-best-practices`, `@web-design-guidelines`) |
 | **TypeScript** | Dynamic Pointer | `microsoft/typescript-skills` (`typescript-strict`, `typescript-build-references`, `typescript-publish-types`) |
-| **Terraform / OpenTofu & Kubernetes** | Conditional + Pointer | `devops-engineer/references/iac-and-k8s.md` + `antonbabenko/terraform-skill` |
+| **Terraform / OpenTofu & Kubernetes** | Conditional + Pointer | `devops-engineer` (`references/iac-and-k8s.md`) + `antonbabenko/terraform-skill` |
 | **Browser QA / SAST / Code Review / Docs** | Dynamic Pointers | `vercel-labs/agent-browser@agent-browser`, `microsoft/playwright-cli@playwright-cli`, `wshobson/agents@e2e-testing-patterns`, `redhatproductsecurity/prodsec-skills@semgrep`, `mattpocock/skills@code-review`, `riekelt/technical-writer` |
 
 ---
@@ -136,5 +136,5 @@ pocket-studio/
 
 ## Version & Status
 
-- **Current version (`v1.3.0`)**: All 12 skills audited against primary engineering standards (`roadmap.sh`, OWASP 2025/ASVS 5.0/LLM Top 10, WCAG 2.2 AA, W3C DTCG, Google SRE/Dev Style Guide, RFC 9457, IETF `RateLimit-*`, Stripe Idempotency, Anthropic *Building Effective Agents*, Datastar v1), `company-workflow` renamed to **`sdlc-workflow`**, and all automated links/evals/scripts passing [`scripts/validate.py`](./scripts/validate.py).
+- **Current version (`v1.3.1`)**: All 12 skills audited against primary engineering standards (`roadmap.sh`, OWASP 2025/ASVS 5.0/LLM Top 10, WCAG 2.2 AA, W3C DTCG, Google SRE/Dev Style Guide, RFC 9457, IETF `RateLimit-*`, Stripe Idempotency, Anthropic *Building Effective Agents*, Datastar v1), `sdlc-workflow` + machine-gradable `evals.json` `assertions`, hardened monorepo/dialect scripts, and all automated links/evals/scripts passing [`scripts/validate.py`](./scripts/validate.py).
 - **Distribution**: Designed for [`swe-labs/pocket-studio`](https://github.com/swe-labs/pocket-studio) and [`skills.sh/swe-labs/pocket-studio`](https://skills.sh/swe-labs/pocket-studio); see **[CHANGELOG.md](./CHANGELOG.md)** for full version history.

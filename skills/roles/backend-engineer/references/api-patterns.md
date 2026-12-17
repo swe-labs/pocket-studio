@@ -4,7 +4,7 @@ Load when designing or implementing HTTP APIs, auth/upload/egress boundaries, we
 
 ## 1. Error Contracts & Request Boundaries
 
-- **Consistent Error Envelopes**: Match an existing repo error contract if established; otherwise default new JSON APIs to **RFC 9457 (`application/problem+json`)** (`type`, `title`, `status`, `detail`, `instance`, plus safe `code` and `request_id`). Exempt server-rendered HTML/hypermedia fragments (`skills/stacks/go-hypermedia`). Never expose raw SQL errors, stack traces, or internal file paths.
+- **Consistent Error Envelopes**: Match an existing repo error contract if established; otherwise default new JSON APIs to **RFC 9457 (`application/problem+json`)** (`type`, `title`, `status`, `detail`, `instance`, plus safe `code` and `request_id`). Exempt server-rendered HTML/hypermedia fragments (`go-hypermedia` skill). Never expose raw SQL errors, stack traces, or internal file paths.
 - **Hard Body Caps & Trusted Proxies**: Enforce request/multipart payload limits (`http.MaxBytesReader`, framework caps) *before* buffering or parsing. Parse `X-Forwarded-For` / `Forwarded` ONLY when the direct TCP peer belongs to configured trusted proxy CIDRs, reading the **rightmost untrusted hop** (never `parts[0]`).
 - **Auth, BOLA, SSRF & Uploads**:
   - Never accept `tenant_id`, `user_id`, roles, prices, or billing statuses from request bodies; derive actor/tenant from verified sessions/tokens and price/state from DB records. Enforce resource ownership (`WHERE id = $1 AND tenant_id = $2`) on every read, mutation, and download (BOLA/IDOR defense).

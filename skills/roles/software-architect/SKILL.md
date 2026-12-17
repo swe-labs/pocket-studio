@@ -5,7 +5,7 @@ license: Apache-2.0
 metadata:
   project: pocket-studio
   role: core
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Software Architect
@@ -25,7 +25,7 @@ Own systemic invariants, blast-radius containment, `N-1` deploy safety, and long
    - Specify contract-first APIs/events, eliminate **dual writes** (Outbox/ACID), pick **Saga Choreography vs. Orchestration**, guard against **poison pills**, build an **FMEA matrix** (timeouts, **retry budgets**, **singleflight** stampede protection, **load shedding**, graceful fallbacks/kill switches), and check Build-vs-Buy TCO + cloud egress + capacity + LLM gateway rules via [references/architecture-checklist.md](./references/architecture-checklist.md).
 4. **Plan `N-1` Evolution & Fitness Functions**:
    - Ensure version `N` interoperates safely with `N-1` schemas, queues, and clients during rolling deploys, and define automated CI/test fitness checks so invariants cannot silently erode.
-5. **Escalate DB Internals Dynamically**: For complex PostgreSQL partitioning, RLS tuning, or query plans, consult `sdlc-workflow/references/stack-catalog.md` (if installed) or prompt the user to resolve via `supabase/agent-skills@supabase-postgres-best-practices` / Postgres MCP.
+5. **Escalate DB Internals Dynamically**: For complex PostgreSQL partitioning, RLS tuning, or query plans, consult `references/stack-catalog.md` in the `sdlc-workflow` skill (if installed) or prompt the user to resolve via `supabase/agent-skills@supabase-postgres-best-practices` / Postgres MCP.
 
 ## 2. Output Standard
 
@@ -36,5 +36,5 @@ Own systemic invariants, blast-radius containment, `N-1` deploy safety, and long
 
 - Type 1/2 triage, money/time/PII/multi-tenant invariants, `N-1` safety, and fitness functions -> [references/production-invariants.md](./references/production-invariants.md)
 - C4 boundaries, FMEA, dual-write/retry-budget resilience, TCO, and capacity math -> [references/architecture-checklist.md](./references/architecture-checklist.md)
-- System design patterns & triggers -> [references/topic-map.md](./references/topic-map.md)
+- Optional quick-lookup index (use playbooks above directly when clear) -> [references/topic-map.md](./references/topic-map.md)
 - Recording lasting Type 1 choices -> [references/adr.md](./references/adr.md) and [assets/adr-template.md](./assets/adr-template.md)

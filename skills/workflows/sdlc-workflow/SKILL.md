@@ -4,7 +4,7 @@ description: Use when a task spans multiple software disciplines (such as planni
 license: Apache-2.0
 metadata:
   project: pocket-studio
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # SDLC Workflow (Multi-Role Router)
@@ -15,7 +15,7 @@ Route work by **project lifecycle state + change complexity** rather than guessi
 
 Inspect the repo before planning or picking roles:
 
-1. If shell access exists, run `python3 scripts/detect_stack.py <repo-root>` (relative to this skill) or inspect root files directly to classify BOTH **Project State** (`empty` / `scaffolded` / `brownfield`) and **Complexity** ([references/complexity-tiers.md](./references/complexity-tiers.md)):
+1. If shell access exists, run `python3 <skill-dir>/scripts/detect_stack.py <repo-root>` (where `<skill-dir>` is this skill's directory) or inspect root files directly to classify BOTH **Project State** (`empty` / `scaffolded` / `brownfield`) and **Complexity** ([references/complexity-tiers.md](./references/complexity-tiers.md)):
    - **Tier 0 — Quick / Single-Role**: Bug fix, isolated query/UI tweak, doc edit, or PR review in a known context. **Exit `sdlc-workflow`** and execute with the single owning role. Write zero disk artifacts.
    - **Tier 1 — Multi-Role Feature**: Cross-boundary change (schema + API + UI + tests). Select only the **2–5 needed roles**; store scratch handoffs in `.pocket-studio/` (gitignored).
    - **Tier 2 — Greenfield / Architectural Change**: New app/service on an `empty`/`scaffolded` directory or major rewrite. Follow full scoped SDLC stages; promote durable specs/ADRs to `docs/specs/` and `docs/adr/`.
@@ -25,9 +25,9 @@ Inspect the repo before planning or picking roles:
 
 Using `detect_stack.py` and [references/stack-catalog.md](./references/stack-catalog.md):
 
-- **Tier 1 (Local)**: Load `skills/stacks/go-hypermedia` *only* for Go + Templ / HTMX / Alpine.js / Datastar repos. Load surface-conditional role playbooks (`ai-*`, `iac-and-k8s`, `performance-and-ssr`, `workers-and-observability`, `api-and-ai-docs`) *only* when triggered by the actual task/repo.
-- **Tier 2 (Auto Live Docs)**: Fetch **targeted** sections via `llms.txt` index (never dump full `llms-full.txt`), framework MCPs (`@sveltejs/mcp`, `next-devtools-mcp`, `@nestjs/mcp`, `shadcn`, `rust-analyzer`), or Context7 (`npx ctx7`).
-- **Tier 3 (Prompted External Skill)**: Search via `npx skills find <topic>` or `stack-catalog.md`, then **prompt the user** before running transiently (`npx skills use`) or installing (`npx skills add`).
+- **Tier 1 (Local)**: Load the `go-hypermedia` skill *only* for Go + Templ / HTMX / Alpine.js / Datastar repos. Load surface-conditional role playbooks (`ai-*`, `iac-and-k8s`, `performance-and-ssr`, `workers-and-observability`, `api-and-ai-docs`) *only* when triggered by the actual task/repo.
+- **Tier 2 (Auto Live Docs)**: Fetch **targeted** sections via `llms.txt` index (never dump full `llms-full.txt`), framework MCPs (`@sveltejs/mcp`, `next-devtools-mcp`, `@nestjs/mcp`, `shadcn`, `rust-analyzer`), or Context7 (`npx ctx7` / matching `package_manager` runner such as `pnpm dlx`).
+- **Tier 3 (Prompted External Skill)**: Search via `npx skills find <topic>` (or `pnpm dlx` / `bunx` matching `package_manager`) or `stack-catalog.md`, then **prompt the user** before running transiently (`npx skills use`) or installing (`npx skills add`).
 
 ## 3. Linear Gates, Parallel Lanes & Conflict Precedence
 

@@ -11,15 +11,27 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REL_LINK_RE = re.compile(r"\[[^\]]+\]\((\./[^)#]+|\.\./[^)#]+)")
+EXPECTED_VERSION = "1.3.1"
+BROKEN_INSTALLED_REFS = (
+    "skills/stacks/go-hypermedia",
+    "sdlc-workflow/references/",
+    "devops-engineer/references/",
+)
+
+
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
 
-def check_links(md_path: Path, errors: list[str]) -> None:
-    """Verify every relative markdown link resolves cleanly."""
+def check_links(md_path: Path, errors: list[str], check_portable_refs: bool = False) -> None:
+    """Verify every relative markdown link resolves cleanly and check installed-skill portability."""
     text = md_path.read_text(encoding="utf-8")
     for rel in REL_LINK_RE.findall(text):
         if not (md_path.parent / rel).resolve().exists():
             errors.append(f"{md_path.relative_to(ROOT)}: broken relative link -> {rel}")
+    if check_portable_refs:
+        for bad in BROKEN_INSTALLED_REFS:
+            if bad in text:
+                errors.append(f"{md_path.relative_to(ROOT)}: hardcoded monorepo cross-skill path '{bad}'")
 
 
 def validate_skills(errors: list[str]) -> int:
@@ -48,9 +60,14 @@ def validate_skills(errors: list[str]) -> int:
         name_m = re.search(r"^name:\s*(.+)$", fm, re.M)
         desc_m = re.search(r"^description:\s*(.+)$", fm, re.M)
         lic_m = re.search(r"^license:\s*(.+)$", fm, re.M)
-        if not name_m or not desc_m or not lic_m:
-            errors.append(f"{rel_path}: frontmatter must define name, description, and license")
+        ver_m = re.search(r"^\s+version:\s*(.+)$", fm, re.M)
+        if not name_m or not desc_m or not lic_m or not ver_m:
+            errors.append(f"{rel_path}: frontmatter must define name, description, license, and metadata.version")
             continue
+
+        ver = ver_m.group(1).strip().strip('"').strip("'")
+        if ver != EXPECTED_VERSION:
+            errors.append(f"{rel_path}: metadata.version '{ver}' != '{EXPECTED_VERSION}'")
 
         name = name_m.group(1).strip().strip('"').strip("'")
         desc = desc_m.group(1).strip().strip('"').strip("'")
@@ -61,7 +78,7 @@ def validate_skills(errors: list[str]) -> int:
         if not desc or len(desc) > 1024:
             errors.append(f"{rel_path}: description length {len(desc)} out of bounds (1..1024)")
 
-        check_links(sf, errors)
+        check_links(sf, errors, check_portable_refs=True)
 
         eval_path = sf.parent / "evals/evals.json"
         if not eval_path.is_file():
@@ -84,6 +101,13 @@ def validate_skills(errors: list[str]) -> int:
             for key in ("id", "prompt", "expected_output"):
                 if not case.get(key):
                     errors.append(f"{eval_path.relative_to(ROOT)}: case #{idx} missing '{key}'")
+            assertions = case.get("assertions")
+            if (
+                not isinstance(assertions, list)
+                or len(assertions) < 2
+                or not all(isinstance(a, str) and a.strip() for a in assertions)
+            ):
+                errors.append(f"{eval_path.relative_to(ROOT)}: case #{idx} must define >=2 non-empty string assertions")
 
     return len(skill_files)
 
@@ -100,14 +124,46 @@ def validate_scripts(errors: list[str]) -> None:
         (mono / "apps/web").mkdir(parents=True)
         (mono / "apps/web/svelte.config.js").write_text("export default {};", encoding="utf-8")
         (mono / "apps/web/components.json").write_text("{}", encoding="utf-8")
+        (mono / "apps/web/bun.lock").write_text("", encoding="utf-8")
+        (mono / "apps/web/package.json").write_text(
+            json.dumps({"scripts": {"test": "vitest run", "typecheck": "svelte-check"}}),
+            encoding="utf-8",
+        )
         (mono / "services/api").mkdir(parents=True)
         (mono / "services/api/nest-cli.json").write_text("{}", encoding="utf-8")
-        (mono / "services/api/drizzle.config.ts").write_text("export default {};", encoding="utf-8")
+        (mono / "services/api/drizzle.config.ts").write_text(
+            'export default { dialect: "postgresql" };', encoding="utf-8"
+        )
+        (mono / "services/py").mkdir(parents=True)
+        (mono / "services/py/uv.lock").write_text("version = 1\n", encoding="utf-8")
+        (mono / "services/py/pyproject.toml").write_text("[tool.ruff]\nline-length = 100\n", encoding="utf-8")
         res_mono = json.loads(subprocess.check_output(["python3", str(detect), str(mono)], text=True))
         if res_mono.get("local_adapters") != []:
             errors.append(f"detect_stack monorepo expected empty local_adapters, got {res_mono}")
         if res_mono.get("upstream_pointers", {}).get("shadcn") != "huntabyte/shadcn-svelte@shadcn-svelte":
             errors.append(f"detect_stack monorepo failed shadcn-svelte resolution: {res_mono}")
+        if "postgresql" not in res_mono.get("detected", []):
+            errors.append(f"detect_stack monorepo missed explicit postgresql dialect: {res_mono}")
+        res_qa_mono = json.loads(subprocess.check_output(["python3", str(qa_discover), str(mono)], text=True))
+        mono_cmds = [(c.get("cwd"), c.get("command")) for c in res_qa_mono.get("commands", [])]
+        if ("apps/web", "bun run test") not in mono_cmds or ("services/py", "uv run ruff check .") not in mono_cmds:
+            errors.append(f"discover_test_cmd monorepo bun/uv failed: {res_qa_mono}")
+
+        sqlite_repo = t / "sqlite-repo"
+        sqlite_repo.mkdir()
+        (sqlite_repo / "drizzle.config.ts").write_text('export default { dialect: "sqlite" };', encoding="utf-8")
+        (sqlite_repo / "migrations").mkdir()
+        (sqlite_repo / "migrations/001.sql").write_text("CREATE TABLE items(id INTEGER PRIMARY KEY);", encoding="utf-8")
+        res_sqlite = json.loads(subprocess.check_output(["python3", str(detect), str(sqlite_repo)], text=True))
+        if "postgresql" in res_sqlite.get("detected", []) or "sqlite" not in res_sqlite.get("detected", []):
+            errors.append(f"detect_stack misclassified sqlite repo: {res_sqlite}")
+
+        raw_sql_repo = t / "raw-sql"
+        raw_sql_repo.mkdir()
+        (raw_sql_repo / "schema.sql").write_text("CREATE TABLE docs(id INT);", encoding="utf-8")
+        res_sql = json.loads(subprocess.check_output(["python3", str(detect), str(raw_sql_repo)], text=True))
+        if "postgresql" in res_sql.get("detected", []) or "sql" not in res_sql.get("detected", []):
+            errors.append(f"detect_stack generic .sql fallback failed: {res_sql}")
 
         go_trap = t / "go-trap"
         go_trap.mkdir()
@@ -117,13 +173,16 @@ def validate_scripts(errors: list[str]) -> None:
         res_trap = json.loads(subprocess.check_output(["python3", str(detect), str(go_trap)], text=True))
         if res_trap.get("local_adapters") != []:
             errors.append(f"detect_stack node_modules trap leaked: {res_trap}")
+        res_qa_trap = json.loads(subprocess.check_output(["python3", str(qa_discover), str(go_trap)], text=True))
+        if "templ generate" in [c["command"] for c in res_qa_trap.get("commands", [])]:
+            errors.append(f"discover_test_cmd node_modules templ trap leaked: {res_qa_trap}")
 
         go_hm = t / "go-hm"
         go_hm.mkdir()
         (go_hm / "go.mod").write_text("module example.com/web\nrequire github.com/a-h/templ v0.3.0\n", encoding="utf-8")
         (go_hm / "view.templ").write_text("<div data-signals='{count:0}'></div>", encoding="utf-8")
         res_hm = json.loads(subprocess.check_output(["python3", str(detect), str(go_hm)], text=True))
-        if res_hm.get("local_adapters") != ["skills/stacks/go-hypermedia"]:
+        if res_hm.get("local_adapters") != ["go-hypermedia"]:
             errors.append(f"detect_stack go-hypermedia failed: {res_hm}")
         res_qa_go = json.loads(subprocess.check_output(["python3", str(qa_discover), str(go_hm)], text=True))
         if [c["command"] for c in res_qa_go.get("commands", [])] != ["templ generate", "go test ./...", "go vet ./..."]:
@@ -136,6 +195,9 @@ def validate_scripts(errors: list[str]) -> None:
             json.dumps({"scripts": {"test": "vitest run", "lint": "eslint .", "typecheck": "tsc --noEmit"}}),
             encoding="utf-8",
         )
+        res_node_detect = json.loads(subprocess.check_output(["python3", str(detect), str(node_repo)], text=True))
+        if res_node_detect.get("package_manager") != "pnpm":
+            errors.append(f"detect_stack package_manager failed: {res_node_detect}")
         res_qa_node = json.loads(subprocess.check_output(["python3", str(qa_discover), str(node_repo)], text=True))
         if [c["command"] for c in res_qa_node.get("commands", [])] != ["pnpm test", "pnpm lint", "pnpm typecheck"]:
             errors.append(f"discover_test_cmd pnpm failed: {res_qa_node}")
@@ -151,21 +213,27 @@ def validate_scripts(errors: list[str]) -> None:
             errors.append(f"detect_stack scaffolded project_state failed: {res_hm}")
 
         brown = t / "brownfield"
-        (brown / "tests").mkdir(parents=True)
+        (brown / ".github/workflows").mkdir(parents=True)
+        (brown / ".github/workflows/ci.yaml").write_text("on: push\n", encoding="utf-8")
         (brown / "main.py").write_text("print('hi')\n", encoding="utf-8")
-        (brown / "tests/test_main.py").write_text("def test_ok(): pass\n", encoding="utf-8")
+        (brown / "test_main.py").write_text("def test_ok(): pass\n", encoding="utf-8")
         res_brown = json.loads(subprocess.check_output(["python3", str(detect), str(brown)], text=True))
-        if res_brown.get("project_state") != "brownfield":
-            errors.append(f"detect_stack brownfield project_state failed: {res_brown}")
+        if res_brown.get("project_state") != "brownfield" or not {"tests", "ci/docker"}.issubset(
+            set(res_brown.get("existing_artifacts", []))
+        ):
+            errors.append(f"detect_stack brownfield test_*.py/*.yaml detection failed: {res_brown}")
 
 
 def main() -> int:
     errors: list[str] = []
     skill_count = validate_skills(errors)
 
-    for md in [ROOT / "README.md", ROOT / "ARCHITECTURE.md", *sorted((ROOT / "skills").glob("**/references/*.md"))]:
+    for md in [ROOT / "README.md", ROOT / "ARCHITECTURE.md"]:
         if md.is_file():
-            check_links(md, errors)
+            check_links(md, errors, check_portable_refs=False)
+    for md in sorted((ROOT / "skills").glob("**/references/*.md")):
+        if md.is_file():
+            check_links(md, errors, check_portable_refs=True)
 
     validate_scripts(errors)
 

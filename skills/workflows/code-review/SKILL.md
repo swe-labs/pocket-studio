@@ -5,7 +5,7 @@ license: Apache-2.0
 metadata:
   project: pocket-studio
   category: workflow
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Code Review (Cross-Role Verification Lens)

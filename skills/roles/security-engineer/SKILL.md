@@ -5,7 +5,7 @@ license: Apache-2.0
 metadata:
   project: pocket-studio
   role: specialist
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Security Engineer
@@ -39,4 +39,4 @@ Provide **Location (`file:line` + symbol) / Issue / Failure & Abuse Scenario / M
 
 - Core AppSec, Auth/OAuth, RLS/PgBouncer, Idempotency, CI/IaC & Supply Chain -> [references/threat-audit.md](./references/threat-audit.md)
 - OWASP LLM / Agentic AI, RAG tenant isolation & HITL (AI/MCP apps only) -> [references/ai-and-llm-security.md](./references/ai-and-llm-security.md)
-- OWASP Top 10 (2025), API Top 10, ASVS 5.0, STRIDE & scope boundaries -> [references/topic-map.md](./references/topic-map.md)
+- Optional quick-lookup index (use playbooks above directly when clear) -> [references/topic-map.md](./references/topic-map.md)

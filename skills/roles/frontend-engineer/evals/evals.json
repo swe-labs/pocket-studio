@@ -5,43 +5,74 @@
       "id": 1,
       "should_trigger": true,
       "prompt": "Build an accessible modal dialog, autocomplete combobox, and invite form with inline errors and payment retry submission.",
-      "expected_output": "Uses native controls/dialog or inert background + trigger focus return, aria-activedescendant combobox with scroll-into-view, pre-mounted aria-live container, preserved inputs, Idempotency-Key + RFC 9457 handling, and Testing Library role/userEvent tests."
+      "expected_output": "Uses native controls/dialog or inert background + trigger focus return, aria-activedescendant combobox with scroll-into-view, pre-mounted aria-live container, preserved inputs, Idempotency-Key + RFC 9457 handling, and Testing Library role/userEvent tests.",
+      "assertions": [
+        "Uses native <dialog> or inert background + restores focus to trigger on close",
+        "Uses pre-mounted aria-live regions and preserves form inputs on error",
+        "Attaches Idempotency-Key on retry mutations and handles RFC 9457/429 responses cleanly"
+      ]
     },
     {
       "id": 2,
       "should_trigger": true,
       "prompt": "Our Next.js landing page has LCP 4.2s, INP 340ms from heavy table filtering, CLS shifts, and a React hydration mismatch warning on timestamps.",
-      "expected_output": "Loads performance-and-ssr.md to add fetchpriority/preload without lazy hero, yield >50ms main-thread tasks, reserve aspect ratios/skeleton dimensions, preserve bfcache, and isolate Date()/window reads past client mount."
+      "expected_output": "Loads performance-and-ssr.md to add fetchpriority/preload without lazy hero, yield >50ms main-thread tasks, reserve aspect ratios/skeleton dimensions, preserve bfcache, and isolate Date()/window reads past client mount.",
+      "assertions": [
+        "Loads references/performance-and-ssr.md",
+        "Fixes LCP (no lazy hero, fetchpriority/preload) and breaks long tasks (>50ms) for INP <= 200ms",
+        "Fixes SSR hydration mismatch by deferring locale/time reads until mounted"
+      ]
     },
     {
       "id": 3,
       "should_trigger": true,
       "prompt": "Fix mobile layout breaking under 320px/iOS keyboard, add keyboard support to our drag-reorder list, and block XSS/open-redirect bugs in our search page.",
-      "expected_output": "Uses dvh over 100vh, min-w-0 wrapping, scroll-margin-top under sticky header, click move buttons alongside drag (2.5.7), AbortController on search, data-* + DOMPurify, and strict single-slash /path redirect validation rejecting //host."
+      "expected_output": "Uses dvh over 100vh, min-w-0 wrapping, scroll-margin-top under sticky header, click move buttons alongside drag (2.5.7), AbortController on search, data-* + DOMPurify, and strict single-slash /path redirect validation rejecting //host.",
+      "assertions": [
+        "Replaces 100vh with dvh, applies min-w-0/320px reflow, and adds click move controls alongside drag (2.5.7)",
+        "Cancels stale search requests with AbortController",
+        "Validates redirects as single-slash relative paths rejecting //host and avoids HTML injection"
+      ]
     },
     {
       "id": 4,
       "should_trigger": true,
       "prompt": "Where should we store the auth session token in our SPA, and how do we update our dashboard SSE chat widget safely?",
-      "expected_output": "Keeps auth in HttpOnly cookies rather than localStorage, binds SSE to AbortController with a Stop button and Error Boundary, and clarifies browser check status."
+      "expected_output": "Keeps auth in HttpOnly cookies rather than localStorage, binds SSE to AbortController with a Stop button and Error Boundary, and clarifies browser check status.",
+      "assertions": [
+        "Rejects localStorage for long-lived auth tokens in favor of HttpOnly/SameSite cookies",
+        "Wires AbortController Stop control + Error Boundary for SSE streaming and discloses unverified browser checks if not run"
+      ]
     },
     {
       "id": 5,
       "should_trigger": false,
       "prompt": "Add a PostgreSQL migration adding a partial unique index on invites(email) WHERE revoked_at IS NULL.",
-      "expected_output": "Does NOT trigger frontend-engineer; routes to backend-engineer."
+      "expected_output": "Does NOT trigger frontend-engineer; routes to backend-engineer.",
+      "assertions": [
+        "Does NOT trigger frontend-engineer",
+        "Routes to backend-engineer"
+      ]
     },
     {
       "id": 6,
       "should_trigger": false,
       "prompt": "Threat-model our OAuth callback handler and file upload pipeline.",
-      "expected_output": "Does NOT trigger frontend-engineer; routes to security-engineer."
+      "expected_output": "Does NOT trigger frontend-engineer; routes to security-engineer.",
+      "assertions": [
+        "Does NOT trigger frontend-engineer",
+        "Routes to security-engineer"
+      ]
     },
     {
       "id": 7,
       "should_trigger": false,
       "prompt": "Write a multi-stage non-root Dockerfile and GitHub Actions workflow pinned by commit SHA.",
-      "expected_output": "Does NOT trigger frontend-engineer; routes to devops-engineer."
+      "expected_output": "Does NOT trigger frontend-engineer; routes to devops-engineer.",
+      "assertions": [
+        "Does NOT trigger frontend-engineer",
+        "Routes to devops-engineer"
+      ]
     }
   ]
 }

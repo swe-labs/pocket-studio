@@ -21,7 +21,7 @@ Load when designing test suites, reviewing PR testability, investigating flaky t
 ## 4. Accessible Locators, Flaky Triage & Bug Reproduction
 
 - **Web-First Accessible Locators**: Prefer Playwright/Testing Library role/label assertions (`getByRole`, `getByLabel`, `toBeVisible`) over brittle CSS/XPath selectors.
-- **Deterministic Reproduction & Root-Cause Triage**: Write a failing test reproducing exact triggers *first*; diagnose async timing races (replace fixed sleeps with explicit state/event waits), shared DB/port state (`:0`), and unseeded clocks—never mask flakes with `sleep()` or blind `.retry()`.
+- **Red -> Green Reproduction & Root-Cause Triage**: Write a failing test reproducing exact triggers and observe it fail *first* before editing code; diagnose async timing races (replace fixed sleeps with explicit state/event waits), shared DB/port state (`:0`), and unseeded clocks—never mask flakes with `sleep()` or blind `.retry()`.
 
 ## 5. Exploratory Testing Charter & Go/No-Go Gate
 

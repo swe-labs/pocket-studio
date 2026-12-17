@@ -5,43 +5,78 @@
       "id": 1,
       "should_trigger": true,
       "prompt": "Build a team member invitation flow from scratch for our SvelteKit + PostgreSQL app, including invite limits, UI modal, email token API, and tests.",
-      "expected_output": "Runs detect_stack.py classifying brownfield/scaffolded + SvelteKit + PostgreSQL, executes serial PM brief -> Architect/Designer contract freeze -> parallel Backend/Frontend -> parallel isolated QA/Security/Code-Review verification, and prompts before external skills."
+      "expected_output": "Runs detect_stack.py classifying brownfield/scaffolded + SvelteKit + PostgreSQL, executes serial PM brief -> Architect/Designer contract freeze -> parallel Backend/Frontend -> parallel isolated QA/Security/Code-Review verification, and prompts before external skills.",
+      "assertions": [
+        "Runs or inspects repo state and stack using detect_stack.py to identify SvelteKit and PostgreSQL",
+        "Freezes brief and contracts serially before starting parallel implementation",
+        "Prompts the user before invoking external skills such as sveltejs/ai-tools or supabase/agent-skills",
+        "Routes final verification through qa-engineer, security-engineer, and code-review"
+      ]
     },
     {
       "id": 2,
       "should_trigger": true,
       "prompt": "We just created a brand-new empty directory for a multi-tenant invoicing SaaS in Go + Templ + HTMX. Where do we start and which roles go first vs in parallel?",
-      "expected_output": "Detects empty/scaffolded project_state, starts linearly at product-manager -> software-architect (+ STRIDE) & product-designer -> devops-engineer bootstrap -> go-hypermedia sequential/feature-sliced build (no separate Backend/Frontend .templ conflicts) -> parallel verification -> technical-writer."
+      "expected_output": "Detects empty/scaffolded project_state, starts linearly at product-manager -> software-architect (+ STRIDE) & product-designer -> devops-engineer bootstrap -> go-hypermedia sequential/feature-sliced build (no separate Backend/Frontend .templ conflicts) -> parallel verification -> technical-writer.",
+      "assertions": [
+        "Classifies project_state as empty and invokes product-manager first",
+        "Schedules software-architect (with STRIDE) and product-designer before coding",
+        "Routes Go + Templ + HTMX work through go-hypermedia sequentially or by disjoint slices",
+        "Separates verification (qa-engineer, security-engineer, code-review) before technical-writer"
+      ]
     },
     {
       "id": 3,
       "should_trigger": true,
       "prompt": "Add Stripe billing subscriptions, customer portal, and Terraform deployment setup to our Next.js app across frontend, backend webhooks, infra, and security.",
-      "expected_output": "Classifies Tier 1 Feature, gates conditional playbooks (iac-and-k8s.md for Terraform), uses Tier 2 docs and prompts user via Tier 3 before pulling external Stripe/Terraform skills, enforcing Security > Acceptance Criteria precedence."
+      "expected_output": "Classifies Tier 1 Feature, gates conditional playbooks (iac-and-k8s.md for Terraform), uses Tier 2 docs and prompts user via Tier 3 before pulling external Stripe/Terraform skills, enforcing Security > Acceptance Criteria precedence.",
+      "assertions": [
+        "Classifies the request as Tier 1 multi-role feature",
+        "Loads conditional references/iac-and-k8s.md in devops-engineer only for Terraform",
+        "Prompts user before running Tier 3 external Terraform or Stripe skills",
+        "Applies conflict precedence with Security & Data Integrity over speed or UX"
+      ]
     },
     {
       "id": 4,
       "should_trigger": true,
       "prompt": "I picked frontend-engineer on our empty folder to build an entire AI CRM with team roles and billing—should you just build UI or guide the workflow?",
-      "expected_output": "Applies Missing-Prerequisite / Stage Catch-Up rule from routing-and-execution.md, flags missing product scope and schema/API contracts, runs PM -> Architect + Designer catch-up (with <=5 questions/defaults) before parallelizing build lanes."
+      "expected_output": "Applies Missing-Prerequisite / Stage Catch-Up rule from routing-and-execution.md, flags missing product scope and schema/API contracts, runs PM -> Architect + Designer catch-up (with <=5 questions/defaults) before parallelizing build lanes.",
+      "assertions": [
+        "Flags the Role & State Guard mismatch on an empty repo lacking scope/contracts",
+        "Refuses blind UI coding and initiates Stage Catch-Up via product-manager -> software-architect + product-designer",
+        "Caps clarifying questions at <= 5 with recommended defaults"
+      ]
     },
     {
       "id": 5,
       "should_trigger": false,
       "prompt": "Fix the off-by-one bug in calculateInvoiceTotal() in billing.go.",
-      "expected_output": "Does NOT invoke sdlc-workflow multi-role ceremony; handles directly as a Tier 0 quick single-role fix via backend-engineer."
+      "expected_output": "Does NOT invoke sdlc-workflow multi-role ceremony; handles directly as a Tier 0 quick single-role fix via backend-engineer.",
+      "assertions": [
+        "Does NOT trigger sdlc-workflow multi-role orchestration",
+        "Handles directly via backend-engineer with zero .pocket-studio scratch artifacts"
+      ]
     },
     {
       "id": 6,
       "should_trigger": false,
       "prompt": "Update the CLI usage flags table in README.md to match main.go.",
-      "expected_output": "Does NOT invoke sdlc-workflow; routes directly to technical-writer."
+      "expected_output": "Does NOT invoke sdlc-workflow; routes directly to technical-writer.",
+      "assertions": [
+        "Does NOT trigger sdlc-workflow multi-role orchestration",
+        "Routes directly to technical-writer"
+      ]
     },
     {
       "id": 7,
       "should_trigger": false,
       "prompt": "Inspect this isolated PostgreSQL migration lock timeout error in migrations/004_idx.sql.",
-      "expected_output": "Does NOT invoke sdlc-workflow; handles directly via backend-engineer."
+      "expected_output": "Does NOT invoke sdlc-workflow; handles directly via backend-engineer.",
+      "assertions": [
+        "Does NOT trigger sdlc-workflow multi-role orchestration",
+        "Routes directly to backend-engineer"
+      ]
     }
   ]
 }

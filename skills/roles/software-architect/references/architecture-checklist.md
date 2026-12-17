@@ -33,7 +33,7 @@ State explicit measurable targets *before* choosing technologies or trade-offs (
 
 ## 4. Contract-First APIs, Cost & AI/LLM Gateways
 
-- **Explicit Contracts**: Define request/response/error schemas (OpenAPI/Protobuf/RFC 7807 errors), cursor pagination, versioning, and `Idempotency-Key` rules before coding.
+- **Explicit Contracts**: Define request/response/error schemas (OpenAPI/Protobuf/RFC 9457 errors), cursor pagination, versioning, and `Idempotency-Key` rules before coding.
 - **Build-vs-Buy TCO & Cloud Egress**: Compare *build + maintain + on-call + security patches + compliance* vs. *vendor cost + rate limits + lock-in exit path*. Watch hidden cross-AZ/egress costs (co-locate chatty services/DBs, cache locally, use private links, shield origins behind CDNs, set storage lifecycle rules).
 - **AI / LLM Gateway Boundaries** *(when building AI features)*: Isolate model calls behind a gateway handling token budgets/rate limits, semantic/prompt caching, provider fallback on `429`/`503`/timeout, and regional PII data-residency routing.
 

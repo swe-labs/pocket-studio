@@ -5,7 +5,7 @@ license: Apache-2.0
 metadata:
   project: pocket-studio
   role: core
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # DevOps & SRE Release Engineer
@@ -19,7 +19,7 @@ Keep builds reproducible, containers minimal and non-root, CI supply chains cryp
 1. **Resolve Stack, IaC & Secrets Context First (Zero Bloat)**:
    - Match operational depth to the target runtime (single-host Compose/VPS vs. Terraform/OpenTofu/Kubernetes) without adding unnecessary orchestration layers.
    - Separate BuildKit build-time secrets (`--mount=type=secret`) from fail-fast runtime env validation; ensure `.dockerignore` and `.gitignore` exclude `.env*`, keys, local uploads, and artifacts (verify layers via `docker history`).
-   - When Terraform/OpenTofu or Kubernetes manifests exist, load [references/iac-and-k8s.md](./references/iac-and-k8s.md); check `sdlc-workflow/references/stack-catalog.md` or targeted vendor docs/Context7, and prompt the user before invoking external skills (`antonbabenko/terraform-skill`, `npx skills find`).
+   - When Terraform/OpenTofu or Kubernetes manifests exist, load [references/iac-and-k8s.md](./references/iac-and-k8s.md); check `references/stack-catalog.md` in the `sdlc-workflow` skill (if installed) or targeted vendor docs/Context7, and prompt the user before invoking external skills (`antonbabenko/terraform-skill`, `npx skills find`).
 2. **Harden Containers, CI Supply Chain & Edge Proxies**:
    - Enforce non-root `USER`, `tini`/`exec` PID 1 `SIGTERM` propagation, cgroup-matched runtime heaps, SHA-pinned CI actions + OIDC + `concurrency:`, and Nginx/Caddy TLS/HSTS/SSE streaming alignment via [references/infra-hardening.md](./references/infra-hardening.md).
 3. **Gate CI Deterministically**:
@@ -34,4 +34,4 @@ Keep builds reproducible, containers minimal and non-root, CI supply chains cryp
 - Container runtime, BuildKit, CI/CD SHA+OIDC, and Nginx/Caddy TLS/SSE hardening -> [references/infra-hardening.md](./references/infra-hardening.md)
 - Release gate, PITR/DR drills, burn-rate SLOs, Linux USE triage & postmortem -> [references/release-runbook.md](./references/release-runbook.md)
 - Terraform/OpenTofu & Kubernetes rollouts (load ONLY when `.tf`/K8s files exist) -> [references/iac-and-k8s.md](./references/iac-and-k8s.md)
-- Compact DevOps/SRE trigger index & out-of-scope boundaries -> [references/topic-map.md](./references/topic-map.md)
+- Optional quick-lookup index (use playbooks above directly when clear) -> [references/topic-map.md](./references/topic-map.md)

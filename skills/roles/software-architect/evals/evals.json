@@ -5,31 +5,53 @@
       "id": 1,
       "should_trigger": true,
       "prompt": "Design the data model, ledger invariants, module boundaries, and webhook processing architecture for Stripe billing and wallet credits in our monolith.",
-      "expected_output": "Triages Type 1 One-Way Doors, designs integer minor-unit append-only ledger + idempotency keys, avoids dual writes via transactional outbox, models FMEA matrix (timeouts/retry budgets/fallbacks), defines fitness checks, and lists rejected alternatives."
+      "expected_output": "Triages Type 1 One-Way Doors, designs integer minor-unit append-only ledger + idempotency keys, avoids dual writes via transactional outbox, models FMEA matrix (timeouts/retry budgets/fallbacks), defines fitness checks, and lists rejected alternatives.",
+      "assertions": [
+        "Specifies integer minor-unit append-only ledger entries instead of mutable float balances",
+        "Eliminates dual writes with a transactional outbox and models timeouts/retry budgets in an FMEA matrix",
+        "Includes Fitness Functions, Rejected Alternatives, and What Breaks If Wrong"
+      ]
     },
     {
       "id": 2,
       "should_trigger": true,
       "prompt": "Should we split our notifications worker out into a separate Rust service or keep it in the Go app? Write an ADR.",
-      "expected_output": "Classifies reversibility (Type 1 vs Type 2), evaluates operational TCO and capacity math against current scale, writes an ADR using adr-template.md with Blast Radius, Fitness Guardrail, and N-1 Rollback."
+      "expected_output": "Classifies reversibility (Type 1 vs Type 2), evaluates operational TCO and capacity math against current scale, writes an ADR using adr-template.md with Blast Radius, Fitness Guardrail, and N-1 Rollback.",
+      "assertions": [
+        "Applies deletion/monolith bias against premature service splits unless scale/isolation justifies TCO",
+        "Authors structured ADR via references/adr.md and assets/adr-template.md including N-1 Rollback and Blast Radius"
+      ]
     },
     {
       "id": 3,
       "should_trigger": true,
       "prompt": "Plan how to migrate our single-tenant database schema (including soft-deleted users and audit logs) to multi-tenant org isolation with zero downtime.",
-      "expected_output": "Applies N-1 Expand-Contract migration steps, partial unique indexes for soft deletes, DB-layer tenant isolation (RLS security_invoker) + noisy-neighbor protections, and PII anonymization vs audit immutability."
+      "expected_output": "Applies N-1 Expand-Contract migration steps, partial unique indexes for soft deletes, DB-layer tenant isolation (RLS security_invoker) + noisy-neighbor protections, and PII anonymization vs audit immutability.",
+      "assertions": [
+        "Uses multi-step N-1 Expand-Contract migration steps safe across rolling deploys",
+        "Uses partial unique indexes on WHERE deleted_at IS NULL and distinguishes PII anonymization from audit immutability",
+        "Addresses tenant isolation (RLS/pool limits) and read-after-write consistency"
+      ]
     },
     {
       "id": 4,
       "should_trigger": false,
       "prompt": "Style the pricing card grid to stack cleanly on 375px mobile screens.",
-      "expected_output": "Does NOT trigger software-architect; routes to frontend-engineer."
+      "expected_output": "Does NOT trigger software-architect; routes to frontend-engineer.",
+      "assertions": [
+        "Does NOT trigger software-architect",
+        "Routes to frontend-engineer"
+      ]
     },
     {
       "id": 5,
       "should_trigger": false,
       "prompt": "Write release notes for v1.2.0 based on the last 10 merged PRs.",
-      "expected_output": "Does NOT trigger software-architect; routes to technical-writer."
+      "expected_output": "Does NOT trigger software-architect; routes to technical-writer.",
+      "assertions": [
+        "Does NOT trigger software-architect",
+        "Routes to technical-writer"
+      ]
     }
   ]
 }

@@ -5,43 +5,73 @@
       "id": 1,
       "should_trigger": true,
       "prompt": "Review this password-reset and idempotent charge spec for missing edge cases (shift-left) and write concurrency + real Postgres migration tests.",
-      "expected_output": "Flags unclear/untestable criteria, writes simultaneous parallel tests (WaitGroup/Promise.all) checking (tenant_id, idempotency_key) 409/422 + RLS cross-tenant denial on real/template Postgres DB + OpenAPI contract drift, runs discover_test_cmd.py, and outputs a Verification Ledger."
+      "expected_output": "Flags unclear/untestable criteria, writes simultaneous parallel tests (WaitGroup/Promise.all) checking (tenant_id, idempotency_key) 409/422 + RLS cross-tenant denial on real/template Postgres DB + OpenAPI contract drift, runs discover_test_cmd.py, and outputs a Verification Ledger.",
+      "assertions": [
+        "Performs shift-left edge-case review before coding tests",
+        "Writes simultaneous parallel concurrency tests for idempotency (409/422) and real-DB RLS isolation tests",
+        "Runs <skill-dir>/scripts/discover_test_cmd.py and closes with an exact Verification Ledger (Executed / Defects / Unverified)"
+      ]
     },
     {
       "id": 2,
       "should_trigger": true,
       "prompt": "Verify the new signup modal and drag-reorder list in Brave debug mode and Firefox including console errors, network persistence, and WCAG 2.2 AA accessibility.",
-      "expected_output": "Uses isolated test profiles with agent-browser (Brave CDP) and playwright-cli (Firefox), runs @axe-core/playwright plus manual keyboard sweeps checking 2.4.11 focus-not-obscured under sticky headers, 2.5.7 click alternatives, 3.3.8 password paste, inert modal, 320px reflow, AbortController search races, or discloses unverified runtime checks honestly."
+      "expected_output": "Uses isolated test profiles with agent-browser (Brave CDP) and playwright-cli (Firefox), runs @axe-core/playwright plus manual keyboard sweeps checking 2.4.11 focus-not-obscured under sticky headers, 2.5.7 click alternatives, 3.3.8 password paste, inert modal, 320px reflow, AbortController search races, or discloses unverified runtime checks honestly.",
+      "assertions": [
+        "Selects isolated test profiles via references/browser-testing.md (agent-browser Brave CDP + playwright-cli Firefox)",
+        "Pairs automated @axe-core/playwright with manual WCAG 2.2 sweeps (2.4.11, 2.5.7, 3.3.8, inert, 320px reflow)",
+        "Checks console/network failures or honestly discloses Unverified at Runtime if browser cannot execute"
+      ]
     },
     {
       "id": 3,
       "should_trigger": true,
       "prompt": "Verify our AI support assistant Golden Eval regressions, RAG zero-match fallback, HITL email send gate, and API rate-limit burst behavior before release.",
-      "expected_output": "Loads ai-and-load-qa.md to run Golden Eval pass thresholds rather than brittle string equality, tests zero-RAG honesty, HITL confirm gating, stream abort cancellation, and k6 smoke burst 429 Retry-After behavior with Go/No-Go gate."
+      "expected_output": "Loads ai-and-load-qa.md to run Golden Eval pass thresholds rather than brittle string equality, tests zero-RAG honesty, HITL confirm gating, stream abort cancellation, and k6 smoke burst 429 Retry-After behavior with Go/No-Go gate.",
+      "assertions": [
+        "Loads references/ai-and-load-qa.md for Golden Eval thresholds (never fragile string equality)",
+        "Tests RAG zero-match fallback, HITL confirmation gating, stream abort cancellation, and k6 429 burst checks"
+      ]
     },
     {
       "id": 4,
       "should_trigger": true,
       "prompt": "Our CI integration tests randomly flake on duplicate order creation and CSV export drops quoted commas—triage the flake and reproduce the CSV bug cleanly.",
-      "expected_output": "Diagnoses shared state/race conditions in the flaky test without adding sleep() or blind retries, prefers accessible/deterministic waits, and writes a failing regression test for the CSV bug before fixing."
+      "expected_output": "Diagnoses shared state/race conditions in the flaky test without adding sleep() or blind retries, prefers accessible/deterministic waits, and writes a failing regression test for the CSV bug before fixing.",
+      "assertions": [
+        "Enforces Red -> Green: writes a failing regression test for CSV quoted commas and observes failure first",
+        "Removes shared state/race root cause in flaky test without adding fixed sleep() or blind .retry()"
+      ]
     },
     {
       "id": 5,
       "should_trigger": false,
       "prompt": "Decide whether we should build billing in-house or use Stripe Checkout and write an ADR.",
-      "expected_output": "Does NOT trigger qa-engineer; routes to software-architect."
+      "expected_output": "Does NOT trigger qa-engineer; routes to software-architect.",
+      "assertions": [
+        "Does NOT trigger qa-engineer",
+        "Routes to software-architect"
+      ]
     },
     {
       "id": 6,
       "should_trigger": false,
       "prompt": "Draft the onboarding guide for new open-source contributors in CONTRIBUTING.md.",
-      "expected_output": "Does NOT trigger qa-engineer; routes to technical-writer."
+      "expected_output": "Does NOT trigger qa-engineer; routes to technical-writer.",
+      "assertions": [
+        "Does NOT trigger qa-engineer",
+        "Routes to technical-writer"
+      ]
     },
     {
       "id": 7,
       "should_trigger": false,
       "prompt": "Perform an adversarial STRIDE security review and check JWT algorithm confusion across our API handlers.",
-      "expected_output": "Does NOT trigger qa-engineer; routes to security-engineer."
+      "expected_output": "Does NOT trigger qa-engineer; routes to security-engineer.",
+      "assertions": [
+        "Does NOT trigger qa-engineer",
+        "Routes to security-engineer"
+      ]
     }
   ]
 }

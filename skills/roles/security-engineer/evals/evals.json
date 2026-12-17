@@ -5,43 +5,72 @@
       "id": 1,
       "should_trigger": true,
       "prompt": "Perform an adversarial pre-launch review of our multi-tenant Postgres RLS setup behind PgBouncer, Stripe idempotency keys, and OAuth/JWT login flow.",
-      "expected_output": "Audits SET vs SET LOCAL PgBouncer tenant leaks, RLS USING+WITH CHECK, non-owner/FORCE RLS and security_invoker views, (tenant_id, idempotency_key) + request_hash tamper checks, JWT alg confusion, OAuth state/PKCE/exact redirect_uri, localStorage token storage, and protocol-relative //host open redirects with full un-truncated file:line evidence."
+      "expected_output": "Audits SET vs SET LOCAL PgBouncer tenant leaks, RLS USING+WITH CHECK, non-owner/FORCE RLS and security_invoker views, (tenant_id, idempotency_key) + request_hash tamper checks, JWT alg confusion, OAuth state/PKCE/exact redirect_uri, localStorage token storage, and protocol-relative //host open redirects with full un-truncated file:line evidence.",
+      "assertions": [
+        "Checks PgBouncer SET vs SET LOCAL leak risks and RLS WITH CHECK / FORCE ROW LEVEL SECURITY / security_invoker",
+        "Audits scoped (tenant_id, idempotency_key) + request_hash, OAuth PKCE/state/redirect_uri, JWT alg pinning, and //host open redirects",
+        "Reports full untruncated findings with file:line, symbol, abuse scenario, and minimal remediation plus Verified Controls and Checks Not Executed"
+      ]
     },
     {
       "id": 2,
       "should_trigger": true,
       "prompt": "Threat-model our RAG AI assistant that reads customer support emails and proposes CRM updates or outbound email replies.",
-      "expected_output": "Loads ai-and-llm-security.md and runs STRIDE covering indirect email prompt injection (LLM01/ASI01), cross-tenant vector retrieval filtering (LLM02), schema-validated tool arguments + mandatory HITL approval before sending emails/mutating CRM (LLM06), XSS sanitization on rendered output, and token cost caps."
+      "expected_output": "Loads ai-and-llm-security.md and runs STRIDE covering indirect email prompt injection (LLM01/ASI01), cross-tenant vector retrieval filtering (LLM02), schema-validated tool arguments + mandatory HITL approval before sending emails/mutating CRM (LLM06), XSS sanitization on rendered output, and token cost caps.",
+      "assertions": [
+        "Loads references/ai-and-llm-security.md and runs STRIDE threat modeling",
+        "Covers indirect email prompt injection (LLM01), pre-context tenant/ACL RAG filtering (LLM02), HITL + schema-validated tool args (LLM06), and output XSS escaping"
+      ]
     },
     {
       "id": 3,
       "should_trigger": true,
       "prompt": "Check our file upload handler, GitHub Actions CI/Terraform pipeline, and X-Forwarded-For rate limiter for vulnerabilities.",
-      "expected_output": "Audits MaxBytesReader caps, magic-byte validation, isolated sandbox headers for SVG/HTML, rightmost untrusted X-Forwarded-For parsing, 40-char Action SHAs, OIDC vs static keys, github.event script injection, pull_request_target, BuildKit secret leaks, and encrypted remote tfstate."
+      "expected_output": "Audits MaxBytesReader caps, magic-byte validation, isolated sandbox headers for SVG/HTML, rightmost untrusted X-Forwarded-For parsing, 40-char Action SHAs, OIDC vs static keys, github.event script injection, pull_request_target, BuildKit secret leaks, and encrypted remote tfstate.",
+      "assertions": [
+        "Checks body size caps before parsing, magic-byte verification, SVG/HTML sandbox serving, and rightmost untrusted X-Forwarded-For",
+        "Audits 40-char Action SHAs, OIDC vs static keys, env:-bound github.event inputs, pull_request_target, BuildKit secrets, and .tfstate security"
+      ]
     },
     {
       "id": 4,
       "should_trigger": true,
       "prompt": "Run a Diff security review on this webhook handler and PDF exporter PR before merge.",
-      "expected_output": "Scopes audit to changed files and callers, verifies raw-body HMAC + replay timestamp window, checks asymmetric CPU/PDF DoS and error leakage, separates unproven leads, and ends with Verified Controls and Runtime Checks Not Executed."
+      "expected_output": "Scopes audit to changed files and callers, verifies raw-body HMAC + replay timestamp window, checks asymmetric CPU/PDF DoS and error leakage, separates unproven leads, and ends with Verified Controls and Runtime Checks Not Executed.",
+      "assertions": [
+        "Inspects changed webhook/PDF files + callers for raw-body HMAC, replay window, and asymmetric CPU/disk DoS",
+        "Separates unproven candidates under Open Leads and closes with Verified Controls + Checks Not Executed"
+      ]
     },
     {
       "id": 5,
       "should_trigger": false,
       "prompt": "Adjust the spacing tokens and typography scale on our marketing hero section.",
-      "expected_output": "Does NOT trigger security-engineer; routes to product-designer / frontend-engineer."
+      "expected_output": "Does NOT trigger security-engineer; routes to product-designer / frontend-engineer.",
+      "assertions": [
+        "Does NOT trigger security-engineer",
+        "Routes to product-designer or frontend-engineer"
+      ]
     },
     {
       "id": 6,
       "should_trigger": false,
       "prompt": "Write unit and browser Playwright tests for pagination cursor encoding in listOrders().",
-      "expected_output": "Does NOT trigger security-engineer; routes to qa-engineer / backend-engineer."
+      "expected_output": "Does NOT trigger security-engineer; routes to qa-engineer / backend-engineer.",
+      "assertions": [
+        "Does NOT trigger security-engineer",
+        "Routes to qa-engineer or backend-engineer"
+      ]
     },
     {
       "id": 7,
       "should_trigger": false,
       "prompt": "Debug why Kubernetes pods emit 502s during rolling restarts and check disk inodes with df -i.",
-      "expected_output": "Does NOT trigger security-engineer; routes to devops-engineer."
+      "expected_output": "Does NOT trigger security-engineer; routes to devops-engineer.",
+      "assertions": [
+        "Does NOT trigger security-engineer",
+        "Routes to devops-engineer"
+      ]
     }
   ]
 }

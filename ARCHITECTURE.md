@@ -1,6 +1,6 @@
 # Pocket Studio — System Architecture & Design Blueprint
 
-> **Version**: `1.3.0`  
+> **Version**: `1.3.1`  
 > **Standard**: [Agent Skills Open Specification (`agentskills.io`)](https://agentskills.io)  
 > **Primary Distribution**: GitHub + [`npx skills`](https://github.com/vercel-labs/skills) ([`skills.sh`](https://skills.sh))
 
@@ -187,7 +187,7 @@ Pocket Studio's core goal—**keeping professional roles stable while keeping la
 
 To prevent installing dozens of permanent skills that bloat startup context and go stale:
 
-1. **Tier 1 — Local Lean Context (Always Lightweight)**: Load the matched role `SKILL.md` (`<350` lines), its conditional `references/topic-map.md` or domain playbook, and `skills/stacks/go-hypermedia` only on Go hypermedia repos.
+1. **Tier 1 — Local Lean Context (Always Lightweight)**: Load the matched role `SKILL.md` (`<350` lines), its domain playbooks (`topic-map.md` optional), and the `go-hypermedia` skill ([`skills/stacks/go-hypermedia/`](./skills/stacks/go-hypermedia/SKILL.md)) only on Go hypermedia repos.
 2. **Tier 2 — Targeted Live Docs (Automatic, Zero Disk Bloat)**: When current framework/library APIs matter, consult `stack-catalog.md` and fetch **only the needed slice** (never raw `llms-full.txt` dumps) via:
    - Official `llms.txt` index → targeted section fetch (e.g., `svelte.dev/llms.txt`, `templ.guide/llms.md`, `nextjs.org/docs` `llms.txt`, `nestjs.com`)
    - Official framework MCPs when configured (`@sveltejs/mcp`, `next-devtools-mcp`, `@nestjs/mcp`, `shadcn@latest mcp`, `rust-analyzer` MCP)
@@ -277,7 +277,7 @@ pocket-studio/
     │   ├── technical-writer/              # SKILL.md, references/ (topic-map, diataxis, api-and-ai-docs), evals/
     │   └── security-engineer/             # SKILL.md, references/ (topic-map, threat-audit, ai-and-llm-security), evals/
     └── stacks/
-        └── go-hypermedia/                 # Sole local stack adapter (`v1.3.0`): Go + Templ + HTMX + Alpine + Datastar v1
+        └── go-hypermedia/                 # Sole local stack adapter (`v1.3.1`): Go + Templ + HTMX + Alpine + Datastar v1
 ```
 
 ### Routing, Complexity Tiers & Execution Mechanics
@@ -300,7 +300,7 @@ pocket-studio/
    - **`docs/specs/` & `docs/adr/` (committed)**: Durable specs and Architecture Decision Records promoted only when long-term repo memory is warranted.
 6. **Graceful Tool & MCP Degradation**:
    - **Browser / UI Verification**: Chrome DevTools MCP or Playwright MCP → headless CLI/Vitest DOM tests → **explicitly report "Unverified in live browser"** (never silently pretend UI was checked).
-   - **Stack Detection**: Run `scripts/detect_stack.py` when shell is available; otherwise inspect `package.json`, `go.mod`, `Cargo.toml`, or `Dockerfile` directly.
+   - **Stack Detection**: Run `<skill-dir>/scripts/detect_stack.py` when shell is available; otherwise inspect `package.json`, `go.mod`, `Cargo.toml`, or `Dockerfile` directly.
    - **Live Docs / External Skills**: Official MCP → `llms.txt` / Context7 / web search → user-prompted `npx skills use` / `add`.
 
 ### Walkthrough Example: Prompt to Deliverable
@@ -330,7 +330,7 @@ pocket-studio/
 ### Portability & Quality Evaluation (`evals/evals.json`)
 
 - **Zero-adapter v1 core**: Rely purely on `agentskills.io` + `npx skills` across Antigravity, Claude Code, Codex, Cursor, and OpenCode. Defer `adapters/` to Phase 4 *only* if native lifecycle hooks prove indispensable.
-- **Official Eval Standard**: Follow `agentskills.io` eval conventions inside each skill (`evals/evals.json`) with realistic prompts, expected outcomes, **negative trigger tests** (prompts that must *not* activate the skill), **3–5 trials per prompt** to account for model variance, and execution trace reviews for wasted tokens.
+- **Official Eval Standard**: Follow `agentskills.io` eval conventions inside each skill (`evals/evals.json`) with realistic prompts, expected outcomes, atomic `assertions` arrays, **negative trigger tests** (prompts that must *not* activate the skill), **3–5 trials per prompt** to account for model variance, and execution trace reviews for wasted tokens.
 
 ---
 
@@ -348,9 +348,9 @@ pocket-studio/
 - Validated Tier 2/3 dynamic escalation across all pointer-backed stacks using live `skills find`/`skills use` checks (`sveltejs/ai-tools@svelte-code-writer`, `supabase/agent-skills@supabase-postgres-best-practices`, `vercel-labs/agent-skills@vercel-react-best-practices` & `@web-design-guidelines`, `samber/cc-skills-golang@golang-*`, `huntabyte/shadcn-svelte@shadcn-svelte`, `apollographql/skills@rust-best-practices`, `microsoft/typescript-skills`, `nestjs/agent-skills`).
 - Measured live execution token sizes across `llms.txt` endpoints and transient `skills use` outputs to codify hard token thresholds in `stack-catalog.md` and hardened `detect_stack.py` for monorepo/config detection and `node_modules`-safe bounded walks.
 
-### Phase 4: Public Release, Deep Audits & `v1.3.0` Hardening — Done Locally (`v1.3.0`)
-- Published `v1.0.0` / `v1.0.1` / `v1.1.0` to [`swe-labs/pocket-studio`](https://github.com/swe-labs/pocket-studio) with Apache-2.0 `LICENSE`, `CHANGELOG.md`, `scripts/validate.py`, SHA-pinned CI workflow, and `skills.sh` indexing.
-- Completed primary-source Senior/Staff re-audits across all 12 skills (`v1.3.0`), added project-state intake (`empty`/`scaffolded`/`brownfield`), serial-vs-parallel DAG orchestration, Wrong-Role/Override guardrails, renamed `company-workflow` -> `sdlc-workflow`, and verified all checks cleanly via `scripts/validate.py`.
+### Phase 4: Public Release, Deep Audits & `v1.3.1` Hardening — Done (`v1.3.1`)
+- Published `v1.0.0` / `v1.0.1` / `v1.1.0` / `v1.3.0` to [`swe-labs/pocket-studio`](https://github.com/swe-labs/pocket-studio) with Apache-2.0 `LICENSE`, `CHANGELOG.md`, `scripts/validate.py`, SHA-pinned CI workflow, and `skills.sh` indexing.
+- Completed primary-source Senior/Staff re-audits across all 12 skills, added project-state intake (`empty`/`scaffolded`/`brownfield`), serial-vs-parallel DAG orchestration, Wrong-Role/Override guardrails, renamed `company-workflow` -> `sdlc-workflow`, and hardened `v1.3.1` for installed path portability, SQL dialect accuracy, bounded monorepo test discovery, `RFC 9457` parity, and machine-gradable `evals.json` `assertions` verified via `scripts/validate.py`.
 
 ---
 

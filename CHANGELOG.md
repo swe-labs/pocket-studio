@@ -4,6 +4,19 @@ All notable changes to Pocket Studio are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.1] - 2026-12-17
+
+### Fixed
+- **Installed Cross-Skill Paths**: Replaced monorepo-only path strings (`skills/stacks/go-hypermedia`, `sdlc-workflow/references/...`, `devops-engineer/references/...`) across [`backend-engineer`](./skills/roles/backend-engineer/SKILL.md), [`api-patterns.md`](./skills/roles/backend-engineer/references/api-patterns.md), [`frontend-engineer`](./skills/roles/frontend-engineer/SKILL.md), [`software-architect`](./skills/roles/software-architect/SKILL.md), [`devops-engineer`](./skills/roles/devops-engineer/SKILL.md), [`sdlc-workflow`](./skills/workflows/sdlc-workflow/SKILL.md), [`stack-catalog.md`](./skills/workflows/sdlc-workflow/references/stack-catalog.md), and [`detect_stack.py`](./skills/workflows/sdlc-workflow/scripts/detect_stack.py) with flattened install-safe skill references so global and project installs resolve cleanly outside the source repo.
+- **Relative Script Paths**: Updated [`sdlc-workflow/SKILL.md`](./skills/workflows/sdlc-workflow/SKILL.md), [`routing-and-execution.md`](./skills/workflows/sdlc-workflow/references/routing-and-execution.md), and [`qa-engineer/SKILL.md`](./skills/roles/qa-engineer/SKILL.md) to use `python3 <skill-dir>/scripts/... <repo-root>` so agents do not attempt running helper scripts from the target repo root.
+- **Unbounded Walk & Runner Gaps in [`discover_test_cmd.py`](./skills/roles/qa-engineer/scripts/discover_test_cmd.py)**: Replaced unbounded `root.rglob("*.templ")` with `SKIP_DIRS`-bounded traversal (skipping `node_modules`, `.git`, `vendor`, `target`, `.venv`), added monorepo scanning (`apps/`, `packages/`, `services/`) with per-command `cwd`, added `bun` (`bun run <script>`), `yarn`, `npm`, `uv`, `poetry`, and `ruff check .` discovery.
+- **False-Positive PostgreSQL & Missing Python/YAML Signals in [`detect_stack.py`](./skills/workflows/sdlc-workflow/scripts/detect_stack.py)**: Added SQL dialect/provider inspection for Drizzle, Prisma, `sqlc`, Go, and Python drivers with generic `"sql"` fallback (preventing SQLite/MySQL repos from falsely triggering PostgreSQL rules), scoped Go template scans to each package dir, added pytest `test_*.py`, `.github/workflows/*.yaml`, `compose.yaml`/`docker-compose.yaml`, and root `package_manager` detection.
+- **Error Spec Alignment**: Updated `RFC 7807` -> `RFC 9457` in [`architecture-checklist.md`](./skills/roles/software-architect/references/architecture-checklist.md).
+
+### Changed
+- **Machine-Gradable `evals.json` Assertions & Fitness Checks**: Added atomic `assertions` arrays across all 12 `evals/evals.json` suites and enforced version consistency (`1.3.1`), portable cross-skill references, assertion schema rules, and new helper-script regression tests in [`scripts/validate.py`](./scripts/validate.py).
+- **Local-Model Ergonomics & Workflow Hygiene**: Marked `topic-map.md` links in domain role `SKILL.md` routers as optional quick-lookups to save extra file-read hops, made Red -> Green failing-test reproduction explicit across [`backend-engineer`](./skills/roles/backend-engineer/SKILL.md), [`frontend-engineer`](./skills/roles/frontend-engineer/SKILL.md), and [`test-engineering.md`](./skills/roles/qa-engineer/references/test-engineering.md), added `package_manager`-matched CLI guidance (`npx` / `pnpm dlx` / `bunx`), and added a small-context stage handoff note in [`routing-and-execution.md`](./skills/workflows/sdlc-workflow/references/routing-and-execution.md).
+
 ## [1.3.0] - 2026-12-17
 
 ### Changed (Breaking Rename & Migration)
