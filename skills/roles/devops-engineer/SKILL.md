@@ -5,7 +5,7 @@ license: Apache-2.0
 metadata:
   project: pocket-studio
   role: core
-  version: "1.3.1"
+  version: "1.4.0"
 ---
 
 # DevOps & SRE Release Engineer
@@ -21,7 +21,7 @@ Keep builds reproducible, containers minimal and non-root, CI supply chains cryp
    - Separate BuildKit build-time secrets (`--mount=type=secret`) from fail-fast runtime env validation; ensure `.dockerignore` and `.gitignore` exclude `.env*`, keys, local uploads, and artifacts (verify layers via `docker history`).
    - When Terraform/OpenTofu or Kubernetes manifests exist, load [references/iac-and-k8s.md](./references/iac-and-k8s.md); check `references/stack-catalog.md` in the `sdlc-workflow` skill (if installed) or targeted vendor docs/Context7, and prompt the user before invoking external skills (`antonbabenko/terraform-skill`, `skills find` via `npx` / `pnpm dlx`).
 2. **Harden Containers, CI Supply Chain & Edge Proxies**:
-   - Enforce non-root `USER`, `tini`/`exec` PID 1 `SIGTERM` propagation, cgroup-matched runtime heaps, SHA-pinned CI actions + OIDC + `concurrency:`, and Nginx/Caddy TLS/HSTS/SSE streaming alignment via [references/infra-hardening.md](./references/infra-hardening.md).
+   - Enforce non-root `USER`, `tini`/`exec` PID 1 `SIGTERM` propagation, cgroup-matched runtime heaps, SHA-pinned CI actions + OIDC + `concurrency:`, and Nginx/Caddy TLS/HSTS/SSE streaming alignment via [references/infra-hardening.md](./references/infra-hardening.md); run `python3 <skill-dir>/scripts/audit_infra.py <repo-root>` (where `<skill-dir>` is this skill's directory) on `Dockerfile*` / `.dockerignore` / `.github/workflows` when present.
 3. **Gate CI Deterministically**:
    - Order checks fast-to-slow (`lint/format -> typecheck -> unit/integration -> build -> secret/CVE/SBOM/image scan`) with lockfile-strict installs (`--frozen-lockfile` / `npm ci` / `-mod=readonly`).
 4. **Ship Reversibly & Prove DR/SLOs**:

@@ -1,6 +1,6 @@
 # Infrastructure, Container, CI/CD & Edge Hardening Playbook
 
-Load when writing Dockerfiles, Compose/deploy configs, CI/CD pipelines, or reverse-proxy rules.
+Load when writing Dockerfiles, Compose/deploy configs, CI/CD pipelines, or reverse-proxy rules. Run `python3 <skill-dir>/scripts/audit_infra.py <repo-root>` first for deterministic `file:line` checks on existing `Dockerfile*`, `.dockerignore`, and `.github/workflows`.
 
 ## 1. Docker & Container Runtime Hardening
 

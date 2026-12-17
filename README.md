@@ -1,10 +1,10 @@
-# Pocket Studio (`v1.3.1`)
+# Pocket Studio (`v1.4.0`)
 
 **A portable, zero-bloat AI Software Company Skill System built on the open [Agent Skills (`SKILL.md`) standard](https://agentskills.io).**
 
-Pocket Studio gives solo developers, freelancers, and small product teams senior-level software company execution—from problem discovery and UX/WCAG 2.2 design to architecture, backend/frontend implementation, security audits, QA concurrency/browser checks, DevOps/SRE hardening, and documentation—without heavy runtime servers, corporate ceremony, or context-bloating instruction dumps.
+Pocket Studio gives solo developers, freelancers, and small product teams senior-level software company execution—from problem discovery and UX/WCAG 2.2 design to architecture, backend/frontend implementation, systematic debugging, security audits, QA concurrency/browser checks, DevOps/SRE hardening, and documentation—without heavy runtime servers, corporate ceremony, or context-bloating instruction dumps.
 
-> Read **[ARCHITECTURE.md](./ARCHITECTURE.md)** for the full architectural blueprint, competitor comparison, `roadmap.sh` audit methodology, and evaluation spec, and **[CHANGELOG.md](./CHANGELOG.md)** for `v1.3.1` release notes.
+> Read **[ARCHITECTURE.md](./ARCHITECTURE.md)** for the full architectural blueprint, competitor comparison, `roadmap.sh` audit methodology, and evaluation spec, and **[CHANGELOG.md](./CHANGELOG.md)** for `v1.4.0` release notes.
 
 ---
 
@@ -20,50 +20,56 @@ Pocket Studio gives solo developers, freelancers, and small product teams senior
 
 ## Quickstart (`< 60s`)
 
-Install across Antigravity, Claude Code, Codex, Cursor, OpenCode, and 75+ harnesses via [`vercel-labs/skills`](https://github.com/vercel-labs/skills):
+Install across Antigravity, Claude Code, Codex, Cursor, OpenCode, and 75+ harnesses via [`vercel-labs/skills`](https://github.com/vercel-labs/skills) (`npx` or `pnpm dlx`):
 
 ```bash
 # Install the full 12-skill suite globally or into a project
 npx skills add swe-labs/pocket-studio --all
 npx skills add swe-labs/pocket-studio -a claude-code cursor
 
+# Or install the 11 core/workflow/security skills WITHOUT go-hypermedia (React/Next/Svelte/Python/Rust repos)
+npx skills add swe-labs/pocket-studio --skill sdlc-workflow product-manager product-designer software-architect frontend-engineer backend-engineer qa-engineer devops-engineer technical-writer security-engineer code-review
+
 # Or install individual roles / workflows / stack adapters
-npx skills add swe-labs/pocket-studio --skill sdlc-workflow
-npx skills add swe-labs/pocket-studio --skill backend-engineer
-npx skills add swe-labs/pocket-studio --skill go-hypermedia
+npx skills add swe-labs/pocket-studio --skill sdlc-workflow backend-engineer go-hypermedia
 
 # Upgrade from <= v1.1.0 (if updating from the former company-workflow name)
 npx skills remove company-workflow -y && npx skills add swe-labs/pocket-studio --all
 ```
 
-Inspect a project's lifecycle state, stack, test commands, or validate Pocket Studio locally:
+Inspect a project's state, tests, CI/Docker hardening, or benchmark evals locally:
 
 ```bash
 # Detect lifecycle state (empty / scaffolded / brownfield) + stacks in any repo
 python3 skills/workflows/sdlc-workflow/scripts/detect_stack.py /path/to/repo
 
-# Discover project lint / typecheck / test commands
+# Discover project lint / typecheck / test commands (monorepo & lockfile-aware)
 python3 skills/roles/qa-engineer/scripts/discover_test_cmd.py /path/to/repo
 
-# Validate Pocket Studio specs, links, evals, and helper scripts
+# Run deterministic CI/Dockerfile security scan
+python3 skills/roles/devops-engineer/scripts/audit_infra.py /path/to/repo
+
+# Validate specs, links, evals, and helper scripts (or benchmark OFF vs ON via OpenAI-compatible API)
 python3 scripts/validate.py
+python3 scripts/run_evals.py --dry-run
+python3 scripts/run_evals.py --base-url http://127.0.0.1:9931/v1 --skill backend-engineer
 ```
 
 ---
 
 ## Skill Roster (12 Portable Skills)
 
-| Category | Skill (`v1.3.1`) | Responsibility |
+| Category | Skill (`v1.4.0`) | Responsibility |
 | :--- | :--- | :--- |
-| **Workflow** | `sdlc-workflow` | Project-state intake (`empty`/`scaffolded`/`brownfield`), `Tier 0/1/2` gating, serial/parallel DAG, wrong-role/override guards, dynamic stack resolver |
+| **Workflow** | `sdlc-workflow` | Project-state intake (`empty`/`scaffolded`/`brownfield`), `Tier 0/1/2` gating, frozen [`plan-template.md`](./skills/workflows/sdlc-workflow/assets/plan-template.md), serial/parallel DAG, wrong-role/override guards, dynamic stack resolver |
 | **Workflow** | `code-review` | Intent check vs. brief, Google code health + Conventional Comments blocking labels, cross-role diff landmines, escalation to Security/QA |
 | **Core Role** | `product-manager` | Four Big Risks, Shape Up Appetite/Rabbit Holes, `<=5` clarifying questions, Non-Goals, conditional SaaS edges (RBAC/billing/GDPR), AI Golden Eval specs, metrics/guardrails |
 | **Core Role** | `product-designer` | Domain-fit aesthetics, active microcopy, Undo vs. irreversible confirm rules, W3C DTCG tokens, **WCAG 2.2 AA** specs (`2.4.11`/`2.5.7`/`2.5.8`/`3.3.7`/`3.3.8`), AI/table UX |
 | **Core Role** | `software-architect` | Type 1/2 reversibility triage, C4 boundaries, ledgers/fencing tokens/OLTP-OLAP/RLS/Redis invariants, FMEA & retry budgets, `N-1` expand-contract, Fitness Functions, LLM gateway governance |
-| **Core Role** | `frontend-engineer` | Semantic HTML, WAI-ARIA APG (`inert`/roving `tabindex`), WCAG 2.2, `AbortController`, `Idempotency-Key`/RFC 9457 clients, DOMPurify/`//host` redirect guards, CWV/SSR hydration, `320px`/`dvh` |
-| **Core Role** | `backend-engineer` | Boundary auth/BOLA/SSRF, Stripe `(tenant_id, idempotency_key)` (`409`/`422`), RFC 9457, IETF `RateLimit-*`, Postgres `lock_timeout`/`NOT VALID`/PgBouncer/deadlocks, outbox leases/DLQ, `/livez` vs. `/readyz`, OTel |
-| **Core Role** | `qa-engineer` | Shift-left testability, EP/BVA/state matrices, parallel race tests, real-DB/RLS/`N-1`/OpenAPI drift/Fitness Functions, AI evals & `k6` smoke checks, **WCAG 2.2 + isolated debug browser checks** |
-| **Core Role** | `devops-engineer` | Docker/BuildKit/PID 1 hardening, 40-char SHA + OIDC CI, Nginx/Caddy TLS+SSE proxies, Terraform/K8s (`preStop`/`prevent_destroy`), Postgres WAL PITR drills, burn-rate SLOs, Linux USE triage |
+| **Core Role** | `frontend-engineer` | Semantic HTML, WAI-ARIA APG (`inert`/roving `tabindex`), WCAG 2.2, `AbortController`, `Idempotency-Key`/RFC 9457 clients, DOMPurify/`//host` redirect guards, CWV/SSR hydration, `320px`/`dvh`, 4-step root-cause/2-strike debugging |
+| **Core Role** | `backend-engineer` | Boundary auth/BOLA/SSRF, Stripe `(tenant_id, idempotency_key)` (`409`/`422`), RFC 9457, IETF `RateLimit-*`, Postgres `lock_timeout`/`NOT VALID`/PgBouncer/deadlocks, outbox leases/DLQ, `/livez` vs. `/readyz`, OTel, 4-step debugging/2-strike rule |
+| **Core Role** | `qa-engineer` | Shift-left testability, EP/BVA/state matrices, parallel race tests, real-DB/RLS/`N-1`/OpenAPI drift/Fitness Functions, systematic debugging (`git bisect`/characterization tests), AI evals & `k6` smoke checks, **WCAG 2.2 + debug browser checks** |
+| **Core Role** | `devops-engineer` | Docker/BuildKit/PID 1 hardening + `audit_infra.py`, 40-char SHA + OIDC CI, Nginx/Caddy TLS+SSE proxies, Terraform/K8s (`preStop`/`prevent_destroy`), Postgres WAL PITR drills, burn-rate SLOs, Linux USE triage |
 | **Core Role** | `technical-writer` | `Docs-with-Code` verification, sanitized snippets, Diátaxis + Google Style Guide, OpenAPI 3.1/RFC 9457/webhook API docs, `/llms.txt` indexes, Keep a Changelog & SemVer migrations |
 | **Specialist** | `security-engineer` | `Diff`/`STRIDE`/`Full Pre-Launch` audits, OWASP Top 10:2025 / API Top 10 / ASVS 5.0, RLS+PgBouncer/CI injection/`.tfstate` checks, conditional OWASP LLM/RAG/HITL security, full untruncated `file:line` output |
 | **Stack Adapter** | `go-hypermedia` | Unifies Go + Templ + HTMX + Alpine.js (`@alpinejs/csp`) + Datastar v1 (`PatchElements`/`PatchSignals`), `Vary: HX-Request`, `templ.SafeURL`/XSS/CSP nonces |
@@ -110,10 +116,11 @@ pocket-studio/
 ├── LICENSE
 ├── .github/workflows/ci.yml           # SHA-pinned CI running validate.py + skills CLI discovery
 ├── scripts/
-│   └── validate.py                    # Spec, link, evals, and helper-script regression suite
+│   ├── validate.py                    # Spec, link, evals, and helper-script regression suite
+│   └── run_evals.py                   # Stdlib OpenAI-compatible OFF vs. ON eval runner (--dry-run)
 └── skills/
     ├── workflows/
-    │   ├── sdlc-workflow/             # Project-state intake, routing DAG, stack-catalog.md, detect_stack.py
+    │   ├── sdlc-workflow/             # Project-state intake, DAG, assets/plan-template.md, detect_stack.py
     │   └── code-review/               # Cross-role PR review checklist & Conventional-Comment rubric
     ├── roles/
     │   ├── product-manager/           # SKILL.md + references/ + assets/prd-template.md + evals/
@@ -121,20 +128,24 @@ pocket-studio/
     │   ├── software-architect/        # SKILL.md + references/ + assets/adr-template.md + evals/
     │   ├── frontend-engineer/
     │   ├── backend-engineer/
-    │   ├── qa-engineer/               # SKILL.md + references/ + scripts/discover_test_cmd.py + evals/
-    │   ├── devops-engineer/
+    │   ├── qa-engineer/               # SKILL.md + references/ (incl. debugging-and-legacy) + scripts/discover_test_cmd.py + evals/
+    │   ├── devops-engineer/           # SKILL.md + references/ + scripts/audit_infra.py + evals/
     │   ├── technical-writer/
     │   └── security-engineer/
     └── stacks/
         └── go-hypermedia/             # Sole local cohesive stack adapter
 ```
 
+## Pairing With Repo `AGENTS.md`
+
+Pocket Studio gives agents **universal engineering habits** across projects, not repo-specific operational memory. For production apps, pair it with a lean repo-local **`AGENTS.md` (200–500 words)** capturing local build/test commands, deploy targets, directory ownership, and project-specific gotchas.
+
 ## Two-Tier Artifact Handoffs
 
-- **Ephemeral scratchpad (`.pocket-studio/`, gitignored)**: Working briefs (`brief.md`), plans (`plan.md`), QA ledgers (`qa-report.md`), and security notes (`security-notes.md`) during active execution.
+- **Ephemeral scratchpad (`.pocket-studio/`, gitignored)**: Working briefs (`brief.md`), frozen contracts ([`plan.md`](./skills/workflows/sdlc-workflow/assets/plan-template.md)), QA ledgers (`qa-report.md`), and security notes (`security-notes.md`) during active execution.
 - **Durable docs (`docs/specs/`, `docs/adr/`)**: Promoted only for `Tier 1` / `Tier 2` work worth preserving in version control.
 
 ## Version & Status
 
-- **Current version (`v1.3.1`)**: All 12 skills audited against primary engineering standards (`roadmap.sh`, OWASP 2025/ASVS 5.0/LLM Top 10, WCAG 2.2 AA, W3C DTCG, Google SRE/Dev Style Guide, RFC 9457, IETF `RateLimit-*`, Stripe Idempotency, Anthropic *Building Effective Agents*, Datastar v1), `sdlc-workflow` + machine-gradable `evals.json` `assertions`, hardened monorepo/dialect scripts, and all automated links/evals/scripts passing [`scripts/validate.py`](./scripts/validate.py).
+- **Current version (`v1.4.0`)**: Adds systematic 4-step root-cause/2-strike debugging + legacy characterization ([`debugging-and-legacy.md`](./skills/roles/qa-engineer/references/debugging-and-legacy.md)), frozen contract [`plan-template.md`](./skills/workflows/sdlc-workflow/assets/plan-template.md), deterministic CI/Dockerfile scanner [`audit_infra.py`](./skills/roles/devops-engineer/scripts/audit_infra.py), stdlib OFF-vs-ON eval runner [`run_evals.py`](./scripts/run_evals.py), Core-only install path, and repo `AGENTS.md` pairing guidance, with all checks passing [`scripts/validate.py`](./scripts/validate.py).
 - **Distribution**: Designed for [`swe-labs/pocket-studio`](https://github.com/swe-labs/pocket-studio) and [`skills.sh/swe-labs/pocket-studio`](https://skills.sh/swe-labs/pocket-studio); see **[CHANGELOG.md](./CHANGELOG.md)** for full version history.

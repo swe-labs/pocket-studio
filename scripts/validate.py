@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REL_LINK_RE = re.compile(r"\[[^\]]+\]\((\./[^)#]+|\.\./[^)#]+)")
-EXPECTED_VERSION = "1.3.1"
+EXPECTED_VERSION = "1.4.0"
 BROKEN_INSTALLED_REFS = (
     "skills/stacks/go-hypermedia",
     "sdlc-workflow/references/",
@@ -116,6 +116,21 @@ def validate_scripts(errors: list[str]) -> None:
     """Run deterministic regression tests for bundled helper scripts."""
     detect = ROOT / "skills/workflows/sdlc-workflow/scripts/detect_stack.py"
     qa_discover = ROOT / "skills/roles/qa-engineer/scripts/discover_test_cmd.py"
+    audit_infra = ROOT / "skills/roles/devops-engineer/scripts/audit_infra.py"
+    run_evals = ROOT / "scripts/run_evals.py"
+
+    if not (ROOT / "skills/workflows/sdlc-workflow/assets/plan-template.md").is_file():
+        errors.append("Missing skills/workflows/sdlc-workflow/assets/plan-template.md")
+    if len(run_evals.read_text(encoding="utf-8").splitlines()) > 200:
+        errors.append("scripts/run_evals.py exceeded 200-line ceiling")
+
+    res_evals = json.loads(subprocess.check_output(["python3", str(run_evals), "--dry-run", "--json"], text=True))
+    if len(res_evals.get("skills", [])) != 12:
+        errors.append(f"run_evals.py --dry-run expected 12 skills, got {res_evals}")
+
+    res_self_infra = json.loads(subprocess.check_output(["python3", str(audit_infra), str(ROOT)], text=True))
+    if res_self_infra.get("findings") != []:
+        errors.append(f"audit_infra.py flagged repo itself: {res_self_infra}")
 
     with tempfile.TemporaryDirectory() as tmp:
         t = Path(tmp)
@@ -232,6 +247,35 @@ def validate_scripts(errors: list[str]) -> None:
             set(res_brown.get("existing_artifacts", []))
         ):
             errors.append(f"detect_stack brownfield test_*.py/*.yaml detection failed: {res_brown}")
+
+        bad_infra = t / "bad-infra"
+        (bad_infra / ".github/workflows").mkdir(parents=True)
+        (bad_infra / "Dockerfile").write_text(
+            "FROM node:latest\nARG API_SECRET=123\nCOPY . .\n",
+            encoding="utf-8",
+        )
+        (bad_infra / ".github/workflows/ci.yml").write_text(
+            "on: [pull_request_target]\njobs:\n  b:\n    runs-on: ubuntu-latest\n    steps:\n"
+            "      - uses: actions/checkout@v4\n"
+            "      - run: echo ${{ github.event.pull_request.title }}\n",
+            encoding="utf-8",
+        )
+        res_bad_infra = json.loads(subprocess.check_output(["python3", str(audit_infra), str(bad_infra)], text=True))
+        rules_hit = {f["rule"] for f in res_bad_infra.get("findings", [])}
+        expected_rules = {
+            "missing-dockerignore",
+            "unpinned-base-image",
+            "dockerfile-secret-arg-env",
+            "copy-all-without-dockerignore",
+            "container-runs-as-root",
+            "ci-missing-permissions",
+            "ci-missing-concurrency",
+            "ci-pull-request-target",
+            "ci-unpinned-action",
+            "ci-script-injection",
+        }
+        if not expected_rules.issubset(rules_hit):
+            errors.append(f"audit_infra.py missed rules {sorted(expected_rules - rules_hit)}: {res_bad_infra}")
 
 
 def main() -> int:

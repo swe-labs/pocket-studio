@@ -1,6 +1,6 @@
 # Pocket Studio — System Architecture & Design Blueprint
 
-> **Version**: `1.3.1`  
+> **Version**: `1.4.0`  
 > **Standard**: [Agent Skills Open Specification (`agentskills.io`)](https://agentskills.io)  
 > **Primary Distribution**: GitHub + [`npx skills`](https://github.com/vercel-labs/skills) ([`skills.sh`](https://skills.sh))
 
@@ -54,7 +54,7 @@ Pocket Studio ships **11 role/workflow skills** (`2 Workflows + 8 Core Roles + 1
 
 | Skill | Main Responsibilities | Sub-Playbooks (`references/`) | When Triggered |
 | :--- | :--- | :--- | :--- |
-| **`sdlc-workflow`** | Complexity gating (`Tier 0/1/2`), project-state intake (`empty`/`scaffolded`/`brownfield`), serial-vs-parallel DAG + wrong-role override guards, conflict precedence (`WCAG 2.2 AA`), dynamic stack/IaC/skill resolution | `complexity-tiers.md`, `lifecycle-stages.md`, `routing-and-execution.md`, `conflict-resolution.md`, `stack-catalog.md` | Multi-discipline features (`Tier 1`), greenfield/unfamiliar repos (`Tier 2`); **skipped** on single-role fixes |
+| **`sdlc-workflow`** | Complexity gating (`Tier 0/1/2`), project-state intake (`empty`/`scaffolded`/`brownfield`), serial-vs-parallel DAG + wrong-role override guards, conflict precedence (`WCAG 2.2 AA`), dynamic stack/IaC/skill resolution | `complexity-tiers.md`, `lifecycle-stages.md`, `routing-and-execution.md`, `conflict-resolution.md`, `stack-catalog.md` *(+ `assets/plan-template.md`, `scripts/detect_stack.py`)* | Multi-discipline features (`Tier 1`), greenfield/unfamiliar repos (`Tier 2`); **skipped** on single-role fixes |
 | **`code-review`** | Cross-role PR & diff audit verifying spec intent, Google code health + Conventional Comments blocking clarity, cross-role diff landmines, and specialist escalation | `review-checklist.md` *(severity rubric + diff landmines)* | Pre-merge reviews, PR audits, "review my changes" requests |
 
 ### B. Core Roles (8 Independent Skills)
@@ -66,8 +66,8 @@ Pocket Studio ships **11 role/workflow skills** (`2 Workflows + 8 Core Roles + 1
 | **`software-architect`** | Type 1/2 reversibility triage, C4 boundaries, production data invariants, ADRs, FMEA/retry-budgets, `N-1` compatibility, fitness functions, TCO | `topic-map.md`, `production-invariants.md`, `architecture-checklist.md`, `adr.md` *(+ `assets/adr-template.md`)* | New services, schema/ledger/API design, major refactors, tech decisions |
 | **`frontend-engineer`** | Semantic UI, WAI-ARIA APG (`inert`/roving `tabindex`), WCAG 2.2, `AbortController`, API/SSE & `Idempotency-Key` clients, DOMPurify/open-redirect/storage hygiene, CWV/SSR hydration, `dvh`/`320px` layout | `topic-map.md`, `ui-patterns.md`, `accessibility-impl.md`, `performance-and-ssr.md` | UI implementation, client logic, styling, perf/SSR, frontend refactoring |
 | **`backend-engineer`** | Boundary auth/BOLA/SSRF, Stripe-grade idempotency (`409`/`422`), RFC 9457, IETF `RateLimit-*`, outbox leases/DLQ, `/livez` vs. `/readyz`, OTel, **PostgreSQL locks/PgBouncer/migrations** | `topic-map.md`, `api-patterns.md`, `sql-migrations.md`, `workers-and-observability.md` | Server endpoints, domain logic, DB queries/migrations, workers |
-| **`qa-engineer`** | Shift-left testability, EP/BVA/state matrices, parallel race/idempotency tests, real-DB/RLS/`N-1` + Fitness Functions, OpenAPI drift, `/livez` vs. `/readyz`, AI Golden Evals/`k6` smoke, **WCAG 2.2 + debug browser checks** | `topic-map.md`, `test-engineering.md`, `browser-testing.md`, `a11y-audit.md`, `ai-and-load-qa.md` *(+ `scripts/discover_test_cmd.py`)* | Requirement testability review, feature verification, AI/load checks, flaky triage, browser QA |
-| **`devops-engineer`** | Docker/PID 1/BuildKit hardening, SHA+OIDC CI, Nginx/Caddy TLS+SSE proxies, Terraform/K8s rollouts (`preStop`/`prevent_destroy`), PITR restore drills, burn-rate SLOs, Linux USE diagnostics, **release runbooks** | `topic-map.md`, `infra-hardening.md`, `release-runbook.md`, `iac-and-k8s.md` | Repo bootstrap, CI/CD, deployment, IaC/K8s, container/server debugging |
+| **`qa-engineer`** | Shift-left testability, EP/BVA/state matrices, parallel race/idempotency tests, real-DB/RLS/`N-1` + Fitness Functions, OpenAPI drift, `/livez` vs. `/readyz`, systematic debugging & legacy characterization, AI evals/`k6` smoke, **WCAG 2.2 + debug browser checks** | `topic-map.md`, `test-engineering.md`, `debugging-and-legacy.md`, `browser-testing.md`, `a11y-audit.md`, `ai-and-load-qa.md` *(+ `scripts/discover_test_cmd.py`)* | Requirement testability review, non-obvious bug diagnosis, legacy characterization, feature/browser QA |
+| **`devops-engineer`** | Docker/PID 1/BuildKit hardening, SHA+OIDC CI, Nginx/Caddy TLS+SSE proxies, Terraform/K8s rollouts (`preStop`/`prevent_destroy`), PITR restore drills, burn-rate SLOs, Linux USE diagnostics, **release runbooks** | `topic-map.md`, `infra-hardening.md`, `release-runbook.md`, `iac-and-k8s.md` *(+ `scripts/audit_infra.py`)* | Repo bootstrap, CI/CD, deployment, IaC/K8s, container/server debugging |
 | **`technical-writer`** | Verified READMEs, Diátaxis + Google Style Guide docs, OpenAPI 3.1/RFC 9457/webhook API references, `/llms.txt` indexes, Keep a Changelog & SemVer migrations | `topic-map.md`, `diataxis.md`, `api-and-ai-docs.md` | Writing/cleaning repo docs, API/`llms.txt` docs, release notes |
 
 ### C. Specialist Role (1 Independent Skill in v1)
@@ -246,11 +246,14 @@ pocket-studio/
 ├── LICENSE
 ├── .github/workflows/ci.yml
 ├── scripts/
-│   └── validate.py
+│   ├── validate.py
+│   └── run_evals.py
 └── skills/
     ├── workflows/
     │   ├── sdlc-workflow/
     │   │   ├── SKILL.md                   # Complexity gate, handoffs, precedence, escalation protocol
+    │   │   ├── assets/
+    │   │   │   └── plan-template.md       # Frozen contract & parallel ownership template
     │   │   ├── references/
     │   │   │   ├── complexity-tiers.md    # Tier 0 Quick / Tier 1 Feature / Tier 2 Greenfield
     │   │   │   ├── lifecycle-stages.md
@@ -272,12 +275,12 @@ pocket-studio/
     │   ├── software-architect/            # SKILL.md, references/ (topic-map, production-invariants, architecture-checklist, adr), assets/, evals/
     │   ├── frontend-engineer/             # SKILL.md, references/ (topic-map, ui-patterns, accessibility-impl, performance-and-ssr), evals/
     │   ├── backend-engineer/              # SKILL.md, references/ (topic-map, api-patterns, sql-migrations, workers-and-observability), evals/
-    │   ├── qa-engineer/                   # SKILL.md, references/ (topic-map, test-engineering, browser-testing, a11y-audit, ai-and-load-qa), scripts/, evals/
-    │   ├── devops-engineer/               # SKILL.md, references/ (topic-map, infra-hardening, release-runbook, iac-and-k8s), evals/
+    │   ├── qa-engineer/                   # SKILL.md, references/ (topic-map, test-engineering, debugging-and-legacy, browser-testing, a11y-audit, ai-and-load-qa), scripts/, evals/
+    │   ├── devops-engineer/               # SKILL.md, references/ (topic-map, infra-hardening, release-runbook, iac-and-k8s), scripts/audit_infra.py, evals/
     │   ├── technical-writer/              # SKILL.md, references/ (topic-map, diataxis, api-and-ai-docs), evals/
     │   └── security-engineer/             # SKILL.md, references/ (topic-map, threat-audit, ai-and-llm-security), evals/
     └── stacks/
-        └── go-hypermedia/                 # Sole local stack adapter (`v1.3.1`): Go + Templ + HTMX + Alpine + Datastar v1
+        └── go-hypermedia/                 # Sole local stack adapter (`v1.4.0`): Go + Templ + HTMX + Alpine + Datastar v1
 ```
 
 ### Routing, Complexity Tiers & Execution Mechanics
@@ -330,7 +333,7 @@ pocket-studio/
 ### Portability & Quality Evaluation (`evals/evals.json`)
 
 - **Zero-adapter v1 core**: Rely purely on `agentskills.io` + `npx skills` across Antigravity, Claude Code, Codex, Cursor, and OpenCode. Defer `adapters/` to Phase 4 *only* if native lifecycle hooks prove indispensable.
-- **Official Eval Standard**: Follow `agentskills.io` eval conventions inside each skill (`evals/evals.json`) with realistic prompts, expected outcomes, atomic `assertions` arrays, **negative trigger tests** (prompts that must *not* activate the skill), **3–5 trials per prompt** to account for model variance, and execution trace reviews for wasted tokens.
+- **Official Eval Standard**: Follow `agentskills.io` eval conventions inside each skill (`evals/evals.json`) with realistic prompts, expected outcomes, atomic `assertions` arrays, **negative trigger tests** (prompts that must *not* activate the skill), **3–5 trials per prompt** to account for model variance, and execution trace reviews—executed locally via [`scripts/run_evals.py`](./scripts/run_evals.py) against any OpenAI-compatible model endpoint (`OFF` vs. `ON` comparison).
 
 ---
 
@@ -348,9 +351,9 @@ pocket-studio/
 - Validated Tier 2/3 dynamic escalation across all pointer-backed stacks using live `skills find`/`skills use` checks (`sveltejs/ai-tools@svelte-code-writer`, `supabase/agent-skills@supabase-postgres-best-practices`, `vercel-labs/agent-skills@vercel-react-best-practices` & `@web-design-guidelines`, `samber/cc-skills-golang@golang-*`, `huntabyte/shadcn-svelte@shadcn-svelte`, `apollographql/skills@rust-best-practices`, `microsoft/typescript-skills`, `nestjs/agent-skills`).
 - Measured live execution token sizes across `llms.txt` endpoints and transient `skills use` outputs to codify hard token thresholds in `stack-catalog.md` and hardened `detect_stack.py` for monorepo/config detection and `node_modules`-safe bounded walks.
 
-### Phase 4: Public Release, Deep Audits & `v1.3.1` Hardening — Done (`v1.3.1`)
-- Published `v1.0.0` / `v1.0.1` / `v1.1.0` / `v1.3.0` to [`swe-labs/pocket-studio`](https://github.com/swe-labs/pocket-studio) with Apache-2.0 `LICENSE`, `CHANGELOG.md`, `scripts/validate.py`, SHA-pinned CI workflow, and `skills.sh` indexing.
-- Completed primary-source Senior/Staff re-audits across all 12 skills, added project-state intake (`empty`/`scaffolded`/`brownfield`), serial-vs-parallel DAG orchestration, Wrong-Role/Override guardrails, renamed `company-workflow` -> `sdlc-workflow`, and hardened `v1.3.1` for installed path portability, SQL dialect accuracy, bounded monorepo test discovery, `RFC 9457` parity, and machine-gradable `evals.json` `assertions` verified via `scripts/validate.py`.
+### Phase 4: Public Release, Deep Audits & `v1.4.0` Deterministic Tooling — Done (`v1.4.0`)
+- Published `v1.0.0` / `v1.0.1` / `v1.1.0` / `v1.3.0` / `v1.3.1` to [`swe-labs/pocket-studio`](https://github.com/swe-labs/pocket-studio) with Apache-2.0 `LICENSE`, `CHANGELOG.md`, `scripts/validate.py`, SHA-pinned CI workflow, and `skills.sh` indexing.
+- Completed primary-source Senior/Staff re-audits across all 12 skills, hardened SQL dialect & monorepo discovery + installed portability, and added in `v1.4.0`: systematic 4-step root-cause/2-strike debugging + legacy characterization ([`debugging-and-legacy.md`](./skills/roles/qa-engineer/references/debugging-and-legacy.md)), frozen contract [`plan-template.md`](./skills/workflows/sdlc-workflow/assets/plan-template.md), deterministic CI/Docker scanner [`audit_infra.py`](./skills/roles/devops-engineer/scripts/audit_infra.py), stdlib OpenAI-compatible OFF-vs-ON eval runner [`run_evals.py`](./scripts/run_evals.py), Core-only install path, and repo `AGENTS.md` companion guidance verified via [`scripts/validate.py`](./scripts/validate.py).
 
 ---
 

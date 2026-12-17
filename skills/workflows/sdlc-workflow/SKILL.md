@@ -4,7 +4,7 @@ description: Use when a task spans multiple software disciplines (such as planni
 license: Apache-2.0
 metadata:
   project: pocket-studio
-  version: "1.3.1"
+  version: "1.4.0"
 ---
 
 # SDLC Workflow (Multi-Role Router)
@@ -33,7 +33,7 @@ Using `detect_stack.py` and [references/stack-catalog.md](./references/stack-cat
 
 Select only relevant stages from [references/lifecycle-stages.md](./references/lifecycle-stages.md):
 
-1. **Serial Discovery -> Contract-Locked Parallelism**: Freeze scope (`.pocket-studio/brief.md`) and API/UI/schema contracts (`.pocket-studio/plan.md`) serially *before* concurrent `backend-engineer`/`frontend-engineer`/`devops-engineer` build lanes (keep `go-hypermedia` sequential/feature-sliced). Fall back to topological serial execution when no subagents exist.
+1. **Serial Discovery -> Contract-Locked Parallelism**: Freeze scope (`.pocket-studio/brief.md`) and API/UI/schema contracts (`.pocket-studio/plan.md` via [assets/plan-template.md](./assets/plan-template.md)) serially *before* concurrent `backend-engineer`/`frontend-engineer`/`devops-engineer` build lanes (keep `go-hypermedia` sequential/feature-sliced). Fall back to topological serial execution when no subagents exist.
 2. **Isolated Parallel Verification**: When subagents exist, run `qa-engineer`, `security-engineer`, and `code-review` concurrently in fresh isolated contexts; fall back cleanly and disclose unverified checks explicitly.
 3. **Conflict Precedence** ([references/conflict-resolution.md](./references/conflict-resolution.md)):
    `Security & Data Integrity > User/Product Acceptance Criteria > Accessibility (WCAG 2.2 AA) > Architectural Maintainability > Visual Polish`

@@ -5,7 +5,7 @@ license: Apache-2.0
 metadata:
   project: pocket-studio
   role: core
-  version: "1.3.1"
+  version: "1.4.0"
 ---
 
 # Backend Engineer
@@ -30,7 +30,7 @@ Implement explicit, resilient, defense-in-depth server logic, database transacti
 5. **Run Safe Workers, Telemetry & Shutdown**:
    - Build transactional outbox leases, Full Jitter retries, Poison Pill DLQs, `/livez` vs. `/readyz` probe splits, W3C `traceparent`, low-cardinality metrics, stream disconnect cancellation, and `SIGTERM` draining via [references/workers-and-observability.md](./references/workers-and-observability.md).
 6. **Verify Empirically**:
-   - Reproduce failing tests/inputs first (Red -> Green: observe failure *before* editing implementation) or inspect `EXPLAIN (ANALYZE, BUFFERS)`; write unit and real-DB/integration tests covering happy paths, invalid payloads, BOLA/tenant denial, concurrent duplicate/race conflicts, and rollback/migration safety.
+   - Reproduce failing tests/inputs first (Red -> Green: observe failure *before* editing implementation) or inspect `EXPLAIN (ANALYZE, BUFFERS)`. For non-obvious bugs or legacy refactors, apply the 4-step root-cause loop (observe -> isolate/`git bisect` -> **STOP after 2 failed patches**) and pin legacy behavior with characterization tests first (`references/debugging-and-legacy.md` in `qa-engineer`); add unit and real-DB/integration tests covering happy paths, invalid payloads, BOLA/tenant denial, concurrent duplicate/race conflicts, and rollback/migration safety.
 
 ## Conditional Playbooks
 

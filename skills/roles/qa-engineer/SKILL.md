@@ -5,7 +5,7 @@ license: Apache-2.0
 metadata:
   project: pocket-studio
   role: core
-  version: "1.3.1"
+  version: "1.4.0"
 ---
 
 # QA Engineer
@@ -20,7 +20,8 @@ Prevent defects early, break assumptions before users do, verify concurrency and
 2. **Discover Project Test Commands**: Run `python3 <skill-dir>/scripts/discover_test_cmd.py <repo-root>` (where `<skill-dir>` is this skill's directory) or inspect `package.json`, `go.mod`, `Cargo.toml`, and `Makefile`. Prompt the user before invoking external testing packs (`wshobson/agents@e2e-testing-patterns`, `petrkindlmann/qa-skills`).
 3. **Shift-Left, Concurrency & Contract Checks**: Challenge ambiguous criteria, apply EP/BVA/State Transitions, execute parallel race tests, real-DB + RLS + `N-1` migration checks, OpenAPI drift, `/livez` vs. `/readyz` probe checks, and Fitness Functions via [references/test-engineering.md](./references/test-engineering.md). Load [references/ai-and-load-qa.md](./references/ai-and-load-qa.md) for AI/LLM eval regressions or `k6` load targets.
 4. **Verify Runtime WCAG 2.2 Accessibility (UI Changes)**: Combine automated `@axe-core/playwright` (`wcag22aa`) with keyboard sweeps (`2.4.11` Focus Not Obscured, `2.5.7` click alts, `2.5.8` targets, `3.3.7`/`3.3.8`, `inert`, `aria-live`, `320px` Reflow) via [references/a11y-audit.md](./references/a11y-audit.md).
-5. **Browser E2E / Debug Mode & Honest Reporting**:
+5. **Debug Root Causes, Characterize Legacy & Verify Browser UI**:
+   - Follow [references/debugging-and-legacy.md](./references/debugging-and-legacy.md) for non-obvious bugs (**observe -> rank hypotheses -> isolate/`git bisect` -> Red->Green; STOP after 2 failed fixes**) and legacy characterization tests before refactors.
    - Follow [references/browser-testing.md](./references/browser-testing.md) for low-token CLI debug browsers (`agent-browser`, `playwright-cli`, `chrome-devtools-cli`), profile isolation, and console/network/persistence/`AbortController` race checks.
    - **Fallbacks**: Browser subagent/MCP -> headless CLI/DOM tests -> if unavailable, **list what remains unverified at runtime** cleanly. Never relax assertions or hide flakes with `sleep()`/`.retry()`.
 
@@ -37,4 +38,5 @@ End every QA pass with:
 - Debug-mode browser testing (`Brave`, `Chrome`, `Firefox`), profile isolation & runtime checks -> [references/browser-testing.md](./references/browser-testing.md)
 - Runtime WCAG 2.2 AA (`@axe-core` + manual keyboard/focus/320px audit) -> [references/a11y-audit.md](./references/a11y-audit.md)
 - AI Golden Evals & `k6` smoke load checks (load ONLY on AI/perf work) -> [references/ai-and-load-qa.md](./references/ai-and-load-qa.md)
+- Systematic debugging, 2-strike rule, profiling & legacy characterization -> [references/debugging-and-legacy.md](./references/debugging-and-legacy.md)
 - Optional quick-lookup index (use playbooks above directly when clear) -> [references/topic-map.md](./references/topic-map.md)

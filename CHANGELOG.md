@@ -4,6 +4,17 @@ All notable changes to Pocket Studio are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-17
+
+### Added
+- **Systematic Debugging & Legacy Characterization (`Keep 12 Skills`)**: Added [`debugging-and-legacy.md`](./skills/roles/qa-engineer/references/debugging-and-legacy.md) and integrated the **4-step root-cause loop** (*Observe -> Rank Hypotheses -> Isolate / `git bisect` -> Prove Cause + Red-to-Green*), **2-Strike Stop-Shotgun-Patching Rule**, profiling pointers, and black-box legacy characterization test guidance directly into [`qa-engineer`](./skills/roles/qa-engineer/SKILL.md), [`backend-engineer`](./skills/roles/backend-engineer/SKILL.md), [`frontend-engineer`](./skills/roles/frontend-engineer/SKILL.md), and [`routing-and-execution.md`](./skills/workflows/sdlc-workflow/references/routing-and-execution.md).
+- **Contract-Freeze Plan Template**: Added [`skills/workflows/sdlc-workflow/assets/plan-template.md`](./skills/workflows/sdlc-workflow/assets/plan-template.md) for `.pocket-studio/plan.md` covering frozen API/event contracts, `N-1` DB diffs, UI states/WCAG specs, and disjoint file/worktree lanes.
+- **Deterministic CI/Dockerfile Scanner**: Added pure-stdlib read-only [`skills/roles/devops-engineer/scripts/audit_infra.py`](./skills/roles/devops-engineer/scripts/audit_infra.py) scanning `Dockerfile*`, `.dockerignore`, and `.github/workflows/*.{yml,yaml}` for unpinned `@vN` actions, inline `${{ github.event.* }}` `run:` injection, `pull_request_target`, missing `permissions:`/`concurrency:`, plaintext `ARG`/`ENV` secrets, `:latest` images, and root final containers.
+- **Stdlib OFF-vs-ON Eval Harness**: Added pure-stdlib [`scripts/run_evals.py`](./scripts/run_evals.py) (`<200` lines) supporting `--skill` filtering, `--dry-run`, and OpenAI-compatible `skill OFF` vs. `skill ON` trigger/assertion benchmarking against local (e.g., `http://127.0.0.1:9931/v1`) or cloud endpoints.
+
+### Changed
+- **Public Packaging & Validator**: Added Core-only (`11` skills excluding `go-hypermedia`) vs. Full (`--all`) install commands and repo `AGENTS.md` project-memory companion guidance to [`README.md`](./README.md), expanded [`scripts/validate.py`](./scripts/validate.py) with `v1.4.0` version parity checks, `plan-template.md` checks, `run_evals.py` (`<=200` lines + `--dry-run`) checks, and comprehensive `audit_infra.py` regression cases, and bumped all 12 skills + docs to `1.4.0`.
+
 ## [1.3.1] - 2026-12-17
 
 ### Fixed

@@ -40,6 +40,7 @@
       "expected_output": "Diagnoses shared state/race conditions in the flaky test without adding sleep() or blind retries, prefers accessible/deterministic waits, and writes a failing regression test for the CSV bug before fixing.",
       "assertions": [
         "Enforces Red -> Green: writes a failing regression test for CSV quoted commas and observes failure first",
+        "Applies references/debugging-and-legacy.md (4-step root cause + 2-strike stop rule) before editing",
         "Removes shared state/race root cause in flaky test without adding fixed sleep() or blind .retry()"
       ]
     },

@@ -5,7 +5,7 @@ license: Apache-2.0
 metadata:
   project: pocket-studio
   role: core
-  version: "1.3.1"
+  version: "1.4.0"
 ---
 
 # Frontend Engineer
@@ -23,7 +23,7 @@ Implement WCAG 2.2 accessible, fast, race-safe, XSS-clean user interfaces that f
 2. **Enforce Semantic HTML, WCAG 2.2 & WAI-ARIA APG**: Use native `<button>`, `<a>`, `<label>`, `<dialog>`, and `inert` before custom ARIA; wire roving `tabindex` / `aria-activedescendant`, `scroll-margin-top`, `2.5.7` drag click-alternatives, and pre-mounted `aria-live` containers via [references/accessibility-impl.md](./references/accessibility-impl.md).
 3. **Engineer Race-Safe State, API Clients & DOM Security**: Attach `AbortController`, preserve form inputs/drafts, prevent XSS (`data-*`, `DOMPurify`, `/path`-only redirects, no `localStorage` tokens), isolate failures with Error Boundaries, and test `320px` + `dvh` layouts via [references/ui-patterns.md](./references/ui-patterns.md).
 4. **Optimize Core Web Vitals & SSR Hydration**: Load [references/performance-and-ssr.md](./references/performance-and-ssr.md) when optimizing LCP/INP/CLS, `bfcache`, code splitting, or hydration mismatches.
-5. **Verify Behavior Empirically**: Reproduce failing bug tests first (Red -> Green: observe failure before editing), then run typecheck/lint/build and accessible-role component tests (`getByRole`, `getByLabelText`, `userEvent`); verify in an isolated browser session (`agent-browser` CDP or `playwright-cli`) and clearly disclose if runtime browser checks could not run.
+5. **Verify Behavior Empirically**: Reproduce failing bug tests first (Red -> Green: observe failure before editing), follow the 4-step root-cause loop (observe -> isolate -> **STOP after 2 failed patches**; pin legacy components before refactoring via `references/debugging-and-legacy.md` in `qa-engineer`), then run typecheck/lint/build and accessible-role component tests (`getByRole`, `getByLabelText`, `userEvent`); verify in an isolated browser session (`agent-browser` CDP or `playwright-cli`) and clearly disclose if runtime browser checks could not run.
 
 ## Conditional Playbooks
 

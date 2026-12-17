@@ -8,7 +8,8 @@
       "expected_output": "Produces non-root multi-stage Dockerfile with .dockerignore, BuildKit secret mount, tini/exec PID 1 signal forwarding, 40-char SHA-pinned GitHub Actions, OIDC id-token auth, env-bound untrusted inputs, concurrency guard, and CVE/image scans.",
       "assertions": [
         "Produces non-root multi-stage Dockerfile with .dockerignore, BuildKit --mount=type=secret, and tini/exec PID 1 SIGTERM propagation",
-        "Pins GitHub Actions to 40-char commit SHAs, configures OIDC id-token auth, binds untrusted event fields via env:, and sets concurrency"
+        "Pins GitHub Actions to 40-char commit SHAs, configures OIDC id-token auth, binds untrusted event fields via env:, and sets concurrency",
+        "Runs <skill-dir>/scripts/audit_infra.py when Dockerfiles or GitHub workflows exist"
       ]
     },
     {

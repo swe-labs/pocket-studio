@@ -13,7 +13,7 @@ Run `<skill-dir>/scripts/detect_stack.py <repo-root>` (from this skill's directo
    - Run **Stage Catch-Up**: verify `.pocket-studio/brief.md` and `.pocket-studio/plan.md` exist before multi-file coding on ambiguous requirements; let unambiguous Tier 0 boilerplate execute directly.
 3. **Existing Codebase (`project_state = "brownfield"`) — Code Archaeology First**:
    - Inspect existing patterns, `<skill-dir>/scripts/detect_stack.py`, `qa-engineer`'s `<skill-dir>/scripts/discover_test_cmd.py`, `docs/adr/`, error contracts, and recent `git log` hotspots first:
-   - *Isolated fix / query / style / doc / PR / SAST (`Tier 0`)* -> Jump straight to the **single owning role** (skip PM/Architect).
+   - *Isolated fix / query / style / doc / PR / SAST (`Tier 0`)* -> Jump straight to the **single owning role** (apply `references/debugging-and-legacy.md` in `qa-engineer` for non-obvious bugs or untested legacy refactors).
    - *Cross-boundary feature (`Tier 1`)* -> `product-manager` (delta brief) -> `software-architect` / `product-designer` *(ONLY if adding schema/contracts/new UI patterns)* -> implementation -> regression/backward-compat verification -> docs/infra *(only if touched)*.
    - *Unfamiliar legacy audit* -> Run `software-architect` (hotspots/boundaries) + `security-engineer` (Full Pre-Launch) + `qa-engineer` (test/fitness gaps) **in parallel** to produce one ranked backlog.
 
@@ -30,7 +30,7 @@ Run `<skill-dir>/scripts/detect_stack.py <repo-root>` (from this skill's directo
 
 ## 3. Linear Gates vs. Parallel Lanes (Single-Prompt Execution)
 
-- **Strictly Linear Gates**: Never code against unapproved product scope or un-frozen API/data contracts (`product-manager` -> contract freeze in `.pocket-studio/plan.md`).
+- **Strictly Linear Gates**: Never code against unapproved product scope or un-frozen API/data contracts (`product-manager` -> contract freeze in `.pocket-studio/plan.md` using [assets/plan-template.md](../assets/plan-template.md)).
 - **Contract-Locked Parallelism (When Harness Supports Subagents)**:
   - *Stage 2*: After `brief.md` settles, **`software-architect` + `product-designer`** may run in parallel, followed by a brief alignment check on errors/quotas.
   - *Stage 4 Build*: After `.pocket-studio/plan.md` freezes API/UI contracts, **`backend-engineer` + `frontend-engineer` + `devops-engineer`** may run concurrently on disjoint files/worktrees (**Exception**: in `go-hypermedia`, handlers and `.templ` files share one server loop—execute linearly or per disjoint feature slice).
