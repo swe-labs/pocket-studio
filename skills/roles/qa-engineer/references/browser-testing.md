@@ -2,7 +2,7 @@
 
 Load when verifying live web UIs, attaching to Brave/Chrome/Firefox in debug mode, or running browser E2E checks.
 
-## 1. Tool Selection (Prompt User Before Escalating via `npx skills use`)
+## 1. Tool Selection (Prompt User Before Escalating via `skills use`)
 
 Prefer CLI skills over heavy always-on MCP schemas whenever shell access is available:
 

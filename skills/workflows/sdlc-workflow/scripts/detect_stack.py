@@ -160,6 +160,7 @@ def detect_package_json(pkg_dir: Path) -> tuple[set[str], dict[str, object]]:
     """Extract major JS/TS ecosystem markers from package.json and config files."""
     markers: set[str] = set()
     pkg_data: dict[str, object] = {}
+    deps: dict[str, str] = {}
     pkg_path = pkg_dir / "package.json"
     if pkg_path.is_file():
         try:
@@ -169,7 +170,6 @@ def detect_package_json(pkg_dir: Path) -> tuple[set[str], dict[str, object]]:
         except json.JSONDecodeError:
             pkg_data = {}
 
-        deps: dict[str, str] = {}
         for key in ("dependencies", "devDependencies", "peerDependencies"):
             section = pkg_data.get(key)
             if isinstance(section, dict):
@@ -194,12 +194,13 @@ def detect_package_json(pkg_dir: Path) -> tuple[set[str], dict[str, object]]:
             if any(pkg in deps for pkg in packages):
                 markers.add(label)
 
-        if any(pkg in deps for pkg in ("drizzle-orm", "prisma", "@prisma/client")) and not (
-            markers & {"postgresql", "sqlite", "mysql"}
-        ):
-            markers |= detect_orm_dialect(pkg_dir) or {"sql"}
-
-    markers |= detect_orm_dialect(pkg_dir)
+    orm_markers = detect_orm_dialect(pkg_dir)
+    if orm_markers:
+        markers |= orm_markers
+    elif any(pkg in deps for pkg in ("drizzle-orm", "prisma", "@prisma/client")) and not (
+        markers & {"postgresql", "sqlite", "mysql"}
+    ):
+        markers.add("sql")
 
     if (pkg_dir / "components.json").is_file():
         markers.add("shadcn")

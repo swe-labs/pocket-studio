@@ -26,8 +26,8 @@ Inspect the repo before planning or picking roles:
 Using `detect_stack.py` and [references/stack-catalog.md](./references/stack-catalog.md):
 
 - **Tier 1 (Local)**: Load the `go-hypermedia` skill *only* for Go + Templ / HTMX / Alpine.js / Datastar repos. Load surface-conditional role playbooks (`ai-*`, `iac-and-k8s`, `performance-and-ssr`, `workers-and-observability`, `api-and-ai-docs`) *only* when triggered by the actual task/repo.
-- **Tier 2 (Auto Live Docs)**: Fetch **targeted** sections via `llms.txt` index (never dump full `llms-full.txt`), framework MCPs (`@sveltejs/mcp`, `next-devtools-mcp`, `@nestjs/mcp`, `shadcn`, `rust-analyzer`), or Context7 (`npx ctx7` / matching `package_manager` runner such as `pnpm dlx`).
-- **Tier 3 (Prompted External Skill)**: Search via `npx skills find <topic>` (or `pnpm dlx` / `bunx` matching `package_manager`) or `stack-catalog.md`, then **prompt the user** before running transiently (`npx skills use`) or installing (`npx skills add`).
+- **Tier 2 (Auto Live Docs)**: Fetch **targeted** sections via `llms.txt` index (never dump full `llms-full.txt`), framework MCPs (`@sveltejs/mcp`, `next-devtools-mcp`, `@nestjs/mcp`, `shadcn`, `rust-analyzer`), or Context7 (`ctx7` via `npx` / `pnpm dlx` / `bunx` matching `package_manager`).
+- **Tier 3 (Prompted External Skill)**: Search via `skills find <topic>` (`npx` / `pnpm dlx` / `bunx` matching `package_manager`) or `stack-catalog.md`, then **prompt the user** before running transiently (`skills use`) or installing (`skills add`).
 
 ## 3. Linear Gates, Parallel Lanes & Conflict Precedence
 

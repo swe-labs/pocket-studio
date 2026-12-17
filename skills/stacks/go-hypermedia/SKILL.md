@@ -28,6 +28,6 @@ Keep HTML rendering, domain state, and authorization on the Go server. Prevent c
 ## Dynamic Upstream References & Verification
 
 - Search targeted sections of `https://templ.guide/llms.md` (never ingest the ~60k-token file whole), `https://htmx.org`, or `https://data-star.dev` (or Context7).
-- Prompt user before running `npx skills use samber/cc-skills-golang@golang-code-style` (`@golang-testing`, `@golang-error-handling`).
+- Prompt user before running `skills use` (`npx` / `pnpm dlx` / `bunx`): `samber/cc-skills-golang@golang-code-style` (`@golang-testing`, `@golang-error-handling`).
 - Deep fragment, Datastar v1 & CSP/XSS patterns -> [references/hypermedia-patterns.md](./references/hypermedia-patterns.md)
 - Always run `templ generate` followed by `go test ./...` after `.templ` changes.

@@ -165,6 +165,16 @@ def validate_scripts(errors: list[str]) -> None:
         if "postgresql" in res_sql.get("detected", []) or "sql" not in res_sql.get("detected", []):
             errors.append(f"detect_stack generic .sql fallback failed: {res_sql}")
 
+        orm_dep_repo = t / "orm-dep"
+        orm_dep_repo.mkdir()
+        (orm_dep_repo / "package.json").write_text(
+            json.dumps({"dependencies": {"drizzle-orm": "^0.39.0"}}),
+            encoding="utf-8",
+        )
+        res_orm_dep = json.loads(subprocess.check_output(["python3", str(detect), str(orm_dep_repo)], text=True))
+        if "postgresql" in res_orm_dep.get("detected", []) or "sql" not in res_orm_dep.get("detected", []):
+            errors.append(f"detect_stack drizzle-orm without config misclassified dialect: {res_orm_dep}")
+
         go_trap = t / "go-trap"
         go_trap.mkdir()
         (go_trap / "go.mod").write_text("module example.com/api\n", encoding="utf-8")
