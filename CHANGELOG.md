@@ -4,6 +4,14 @@ All notable changes to Pocket Studio are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- **`route-qa-analysis` Workflow Skill (13th Skill)**: Added [`skills/workflows/route-qa-analysis/`](./skills/workflows/route-qa-analysis/SKILL.md) for single-route deep audits: static source-to-sink analysis first, risk-predicted browser validation second, evidence-only `P1`–`P4` findings with a fixed Markdown output contract, and zero-hardcode inputs resolved from `QA_BASE_URL`/`QA_USER`/`QA_PASSWORD` env vars or a gitignored `.qa.env`. Runtime validation reuses the upgraded [`browser-testing.md`](./skills/roles/qa-engineer/references/browser-testing.md) playbook instead of bundling its own tooling. Includes an `evals/evals.json` trigger/assertion suite.
+
+### Changed
+- **Browser Testing Playbook Upgrade (`Keep 13 Skills`)**: Expanded [`browser-testing.md`](./skills/roles/qa-engineer/references/browser-testing.md) with a Step 0 environment-detection pass (`agent-browser` / `playwright-cli` / `chrome-devtools-cli` / `browse` / harness MCP / none), a task-based tool-selection matrix (isolated CLI default for QA/CI, `chrome-devtools-cli` for profiling, `browse` only for the user's own live session, static-only fallback with an explicit unverified list), zero-hardcode target & credential resolution (`QA_BASE_URL`/`QA_USER`/`QA_PASSWORD` via env or `.qa.env`), and per-OS install hints (WSL2 interop aware); kept profile-isolation and untrusted-browser-data security rules. Synced the pointer in [`qa-engineer/SKILL.md`](./skills/roles/qa-engineer/SKILL.md), the roster & layout in [`README.md`](./README.md), and the roster/benchmark counts in [`ARCHITECTURE.md`](./ARCHITECTURE.md); [`validate.py`](./scripts/validate.py) now expects 13 skills. No version bump — lands in the next release.
+
 ## [1.5.0] - 2026-12-17
 
 ### Added

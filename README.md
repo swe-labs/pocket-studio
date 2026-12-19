@@ -10,7 +10,7 @@ Pocket Studio gives solo developers, freelancers, and small product teams senior
 
 ## Core Design Principles
 
-1. **Roles as decision lenses, not org-chart theater**: Organizes software delivery into **12 portable skills** (`2 Workflows + 8 Core Roles + 1 Security Specialist + 1 Cohesive Stack Adapter`) so startup context stays lean (`~441` lines across all 12 `SKILL.md` entrypoints) and boundaries match real engineering trade-offs.
+1. **Roles as decision lenses, not org-chart theater**: Organizes software delivery into **13 portable skills** (`3 Workflows + 8 Core Roles + 1 Security Specialist + 1 Cohesive Stack Adapter`) so startup context stays lean (`~517` lines across all 13 `SKILL.md` entrypoints) and boundaries match real engineering trade-offs.
 2. **Project-state intake & serial-vs-parallel DAG (`sdlc-workflow`)**: Classifies whether a repository is `empty`, `scaffolded`, or `brownfield` via [`detect_stack.py`](./skills/workflows/sdlc-workflow/scripts/detect_stack.py), keeps scope/contracts serial before coding, unlocks contract-frozen parallel build/verification lanes, and catches mismatched role picks early via built-in **Role & State Guards**.
 3. **Zero-bloat dynamic stack resolution**: Never caches megabytes of vendor framework docs locally. Resolves stacks via a **3-tier resolver**—local project conventions first, targeted live docs (`llms.txt` indexes, official MCPs, Context7) second, and **user-prompted external skills** (`skills find` / transient `skills use` via `pnpm dlx`, `bunx`, `npx`, or `yarn dlx`) third—keeping only [`skills/stacks/go-hypermedia/`](./skills/stacks/go-hypermedia/SKILL.md) locally for server-driven Go hypermedia.
 4. **Adaptive execution & isolated verification**: Works sequentially inside any single-agent harness; when a harness supports subagents (e.g., Antigravity, Claude Code, Codex), isolated verification evaluators (`qa-engineer`, `security-engineer`, `code-review`) run in fresh contexts so builders never grade their own code.
@@ -23,7 +23,7 @@ Pocket Studio gives solo developers, freelancers, and small product teams senior
 Install across Antigravity, Claude Code, Codex, Cursor, OpenCode, and 75+ harnesses via [`vercel-labs/skills`](https://github.com/vercel-labs/skills) using **`pnpm`**, **`bun`**, **`npm`**, or **`yarn`** (`v2+`):
 
 ```bash
-# Install the full 12-skill suite (choose your package runner)
+# Install the full 13-skill suite (choose your package runner)
 pnpm dlx skills add swe-labs/pocket-studio --all
 bunx     skills add swe-labs/pocket-studio --all
 npx      skills add swe-labs/pocket-studio --all
@@ -32,8 +32,8 @@ yarn dlx skills add swe-labs/pocket-studio --all
 # Global install targeting specific agents (e.g., Antigravity, OpenCode, Claude Code, Cursor)
 pnpm dlx skills add swe-labs/pocket-studio -g -a antigravity opencode claude-code --skill '*'
 
-# Core 11 skills WITHOUT go-hypermedia (React/Next/Svelte/Python/Rust repos)
-pnpm dlx skills add swe-labs/pocket-studio --skill sdlc-workflow product-manager product-designer software-architect frontend-engineer backend-engineer qa-engineer devops-engineer technical-writer security-engineer code-review
+# Core 12 skills WITHOUT go-hypermedia (React/Next/Svelte/Python/Rust repos)
+pnpm dlx skills add swe-labs/pocket-studio --skill sdlc-workflow route-qa-analysis product-manager product-designer software-architect frontend-engineer backend-engineer qa-engineer devops-engineer technical-writer security-engineer code-review
 
 # Individual roles / workflows / stack adapters
 pnpm dlx skills add swe-labs/pocket-studio --skill sdlc-workflow backend-engineer go-hypermedia
@@ -62,12 +62,13 @@ python3 scripts/run_evals.py --base-url http://127.0.0.1:9931/v1 --skill backend
 
 ---
 
-## Skill Roster (12 Portable Skills)
+## Skill Roster (13 Portable Skills)
 
 | Category | Skill (`v1.5.0`) | Responsibility |
 | :--- | :--- | :--- |
 | **Workflow** | `sdlc-workflow` | Project-state intake (`empty`/`scaffolded`/`brownfield`), `Tier 0/1/2` gating, frozen [`plan-template.md`](./skills/workflows/sdlc-workflow/assets/plan-template.md) + session [`handoff-template.md`](./skills/workflows/sdlc-workflow/assets/handoff-template.md), serial/parallel DAG, wrong-role/override guards, dynamic stack resolver |
 | **Workflow** | `code-review` | Intent check vs. brief, Google code health + Conventional Comments blocking labels, cross-role diff landmines, escalation to Security/QA |
+| **Workflow** | `route-qa-analysis` | Single-route deep audit: static source-to-sink trace first, risk-predicted browser validation second, evidence-only `P1`–`P4` findings, zero-hardcode `QA_BASE_URL`/`QA_USER`/`QA_PASSWORD` inputs, Markdown output contract |
 | **Core Role** | `product-manager` | Four Big Risks, Shape Up Appetite/Rabbit Holes, `<=5` clarifying questions, Non-Goals, conditional SaaS edges (RBAC/billing/GDPR), AI Golden Eval specs, metrics/guardrails |
 | **Core Role** | `product-designer` | Domain-fit aesthetics, conditional [`art-direction.md`](./skills/roles/product-designer/references/art-direction.md), active microcopy, Undo rules, W3C DTCG tokens, **WCAG 2.2 AA** (`2.4.11`/`2.5.7`/`2.5.8`/`3.3.7`/`3.3.8`), AI/table UX |
 | **Core Role** | `software-architect` | Type 1/2 reversibility triage, C4 boundaries, ledgers/fencing tokens/OLTP-OLAP/RLS/Redis invariants, FMEA & retry budgets, `N-1` expand-contract, Fitness Functions, LLM gateway governance |
@@ -127,7 +128,8 @@ pocket-studio/
 └── skills/
     ├── workflows/
     │   ├── sdlc-workflow/             # Project-state intake, DAG, assets/ (plan + handoff templates), detect_stack.py
-    │   └── code-review/               # Cross-role PR review checklist & Conventional-Comment rubric
+    │   ├── code-review/               # Cross-role PR review checklist & Conventional-Comment rubric
+    │   └── route-qa-analysis/         # Single-route deep-audit workflow (static-first, risk-predicted browser validation)
     ├── roles/
     │   ├── product-manager/           # SKILL.md + references/ + assets/prd-template.md + evals/
     │   ├── product-designer/

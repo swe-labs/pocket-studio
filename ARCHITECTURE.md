@@ -46,16 +46,17 @@ A commercial software company typically staffs **12–16 delivery roles** (plus 
 
 ---
 
-## Deliverable 2: Recommended Solo & Small-Team Skill Roster (`12` Installable Skills)
+## Deliverable 2: Recommended Solo & Small-Team Skill Roster (`13` Installable Skills)
 
-Pocket Studio ships **11 role/workflow skills** (`2 Workflows + 8 Core Roles + 1 Specialist`) plus **1 cohesive stack adapter** (`go-hypermedia`) = **12 portable skills** rather than 15–150+ permanent personas. Keeping startup `SKILL.md` metadata compact preserves context budget and sharpens routing.
+Pocket Studio ships **12 role/workflow skills** (`3 Workflows + 8 Core Roles + 1 Specialist`) plus **1 cohesive stack adapter** (`go-hypermedia`) = **13 portable skills** rather than 15–150+ permanent personas. Keeping startup `SKILL.md` metadata compact preserves context budget and sharpens routing.
 
-### A. Workflows (2 Skills)
+### A. Workflows (3 Skills)
 
 | Skill | Main Responsibilities | Sub-Playbooks (`references/`) | When Triggered |
 | :--- | :--- | :--- | :--- |
 | **`sdlc-workflow`** | Complexity gating (`Tier 0/1/2`), project-state intake (`empty`/`scaffolded`/`brownfield`), serial-vs-parallel DAG + wrong-role override guards, conflict precedence (`WCAG 2.2 AA`), dynamic stack/IaC/skill resolution | `complexity-tiers.md`, `lifecycle-stages.md`, `routing-and-execution.md`, `conflict-resolution.md`, `stack-catalog.md` *(+ `assets/plan-template.md`, `assets/handoff-template.md`, `scripts/detect_stack.py`)* | Multi-discipline features (`Tier 1`), greenfield/unfamiliar repos (`Tier 2`); **skipped** on single-role fixes |
 | **`code-review`** | Cross-role PR & diff audit verifying spec intent, Google code health + Conventional Comments blocking clarity, cross-role diff landmines, and specialist escalation | `review-checklist.md` *(severity rubric + diff landmines)* | Pre-merge reviews, PR audits, "review my changes" requests |
+| **`route-qa-analysis`** | Single-route deep audit: static source-to-sink trace, risk-predicted browser validation via the `qa-engineer` browser playbook, evidence-only `P1`–`P4` findings, zero-hardcode target/credential inputs | Shares `qa-engineer` `references/browser-testing.md` *(tool detection + isolation)* | "Test/audit this page/route/screen" requests on an implemented route |
 
 ### B. Core Roles (8 Independent Skills)
 
@@ -214,7 +215,7 @@ To prevent installing dozens of permanent skills that bloat startup context and 
 | Dimension | [BMad Method](https://github.com/bmad-code-org/BMAD-METHOD) | [Superpowers](https://github.com/obra/superpowers) | [gstack](https://github.com/garrytan/gstack) | [agency-agents](https://github.com/msitarzewski/agency-agents) | [spec-kit](https://github.com/github/spec-kit) | [MetaGPT](https://github.com/FoundationAgents/MetaGPT) / [ChatDev 2.0](https://github.com/OpenBMB/ChatDev) | **Pocket Studio (Target)** |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Portability** | High (`npx skills add` + multi-harness plugins) | High (harness-agnostic `skills/` + thin tool maps/bootstraps) | Medium (Claude Code, Codex, setup script) | Medium-High (compilers/apps for Claude, Cursor, Aider, Gemini CLI) | High (`SKILL.md` extensions across Copilot, Claude, etc.) | Low (Python servers / visual web platforms) | **High** (100% `agentskills.io` + `npx skills`, zero runtime server) |
-| **Role Coverage** | Broad Agile suite (Analyst, PM, UX, Architect, Dev + optional modules) | Engineering workflow only (Brainstorm, Plan, TDD, Debug, Review) | Opinionated founder sprint loop (CEO, Eng, Design, QA, Ship) | **140–180+ bloated personas** across every corporate division | Spec lifecycle only (Constitution → Specify → Plan → Tasks → Implement) | Classic corporate roles (CEO, CTO, PM, Architect, Coder, Tester) | **12 lean skills** (`2 Workflows + 8 Core + Security + go-hypermedia`) |
+| **Role Coverage** | Broad Agile suite (Analyst, PM, UX, Architect, Dev + optional modules) | Engineering workflow only (Brainstorm, Plan, TDD, Debug, Review) | Opinionated founder sprint loop (CEO, Eng, Design, QA, Ship) | **140–180+ bloated personas** across every corporate division | Spec lifecycle only (Constitution → Specify → Plan → Tasks → Implement) | Classic corporate roles (CEO, CTO, PM, Architect, Coder, Tester) | **13 lean skills** (`3 Workflows + 8 Core + Security + go-hypermedia`) |
 | **Architecture & Bloat** | Modular modules (`core-tools`, `method`, `Toolsmith`) — heavy ceremony for small tasks | Lean composable `SKILL.md` pipeline + worktree/subagent isolation | Command-oriented workflow skills + headless browser QA & guards | Heavy persona prompt library (**anti-pattern** for solo bloat) | Phase-gated SDD pipeline | Multi-agent SOP graphs / infinite canvas | **Project-state intake + tiered DAG** + conditional `references/` + dynamic resolver |
 | **Routing** | Setup wizard + explicit workflows | `SessionStart` bootstrap injection | Explicit slash commands (`/office-hours`, `/qa`, `/ship`) | Manual persona selection / division install | Phase commands | Fixed Python/YAML graph | Trigger descriptions + `sdlc-workflow` (`empty`/`scaffolded`/`brownfield` DAG) |
 | **Distribution** | GitHub + `npx bmad-method` + `npx skills` | GitHub + plugin marketplaces | `git clone` + `./setup` | GitHub + companion desktop app | GitHub + CLI / `.github/skills` | PyPI / Docker / GitHub | GitHub + `npx skills` (`skills.sh`) |
@@ -224,7 +225,7 @@ To prevent installing dozens of permanent skills that bloat startup context and 
 
 - **Reuse directly**: `agentskills.io` spec, `npx skills` (`find` / `use` / `add` / `install`), **Superpowers' isolated verification subagent insight** (builder ≠ reviewer), **spec-kit's lightweight spec-before-code discipline** (for Tier 1/2 tasks only), and **upstream vendor skills/MCPs** (`sveltejs/ai-tools`, `@sveltejs/mcp`, `vercel-labs/agent-skills`).
 - **Avoid**: `agency-agents`-style 150-persona sprawl, MetaGPT/ChatDev server lock-in, and heavy BMad ceremony on small bug fixes.
-- **Why Pocket Studio exists**: No single lightweight open kit combines **full SDLC coverage (including UX, Design Systems, WCAG 2.2 Accessibility, AppSec/OWASP LLM, DevOps/SRE, and Tech Writing)** in **12 portable skills** with **project-state routing (`empty`/`scaffolded`/`brownfield`), zero-bloat dynamic external resolution**, and **server-driven `Go + Templ + HTMX + Datastar v1` stack support**.
+- **Why Pocket Studio exists**: No single lightweight open kit combines **full SDLC coverage (including UX, Design Systems, WCAG 2.2 Accessibility, AppSec/OWASP LLM, DevOps/SRE, and Tech Writing)** in **13 portable skills** with **project-state routing (`empty`/`scaffolded`/`brownfield`), zero-bloat dynamic external resolution**, and **server-driven `Go + Templ + HTMX + Datastar v1` stack support**.
 
 ---
 

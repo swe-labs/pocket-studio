@@ -22,7 +22,7 @@ Prevent defects early, break assumptions before users do, verify concurrency and
 4. **Verify Runtime WCAG 2.2 Accessibility (UI Changes)**: Combine automated `@axe-core/playwright` (`wcag22aa`) with keyboard sweeps (`2.4.11` Focus Not Obscured, `2.5.7` click alts, `2.5.8` targets, `3.3.7`/`3.3.8`, `inert`, `aria-live`, `320px` Reflow) via [references/a11y-audit.md](./references/a11y-audit.md).
 5. **Debug Root Causes, Characterize Legacy & Verify Browser UI**:
    - Follow [references/debugging-and-legacy.md](./references/debugging-and-legacy.md) for non-obvious bugs (**observe -> rank hypotheses -> isolate/`git bisect` -> Red->Green; STOP after 2 failed fixes**) and legacy characterization tests before refactors.
-   - Follow [references/browser-testing.md](./references/browser-testing.md) for low-token CLI debug browsers (`agent-browser`, `playwright-cli`, `chrome-devtools-cli`), profile isolation, and console/network/persistence/`AbortController` race checks.
+   - Follow [references/browser-testing.md](./references/browser-testing.md) for Step 0 tool detection and task-based selection (isolated `agent-browser`/`playwright-cli` by default, `chrome-devtools-cli` for profiling, `browse` only for the user's own session, static-only fallback), zero-hardcode `QA_BASE_URL`/`QA_USER`/`QA_PASSWORD` target & credential conventions, profile isolation, and console/network/persistence/`AbortController` race checks.
    - **Fallbacks**: Browser subagent/MCP -> headless CLI/DOM tests -> if unavailable, **list what remains unverified at runtime** cleanly. Never relax assertions or hide flakes with `sleep()`/`.retry()`.
 
 ## 2. Output Standard (Verification Ledger)

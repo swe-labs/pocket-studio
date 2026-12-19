@@ -9,6 +9,11 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+try:
+    import yaml
+except ImportError:  # pragma: no cover - PyYAML missing
+    yaml = None
+
 ROOT = Path(__file__).resolve().parent.parent
 REL_LINK_RE = re.compile(r"\[[^\]]+\]\((\./[^)#]+|\.\./[^)#]+)")
 EXPECTED_VERSION = "1.5.0"
@@ -78,6 +83,15 @@ def validate_skills(errors: list[str]) -> int:
         if not desc or len(desc) > 1024:
             errors.append(f"{rel_path}: description length {len(desc)} out of bounds (1..1024)")
 
+        if yaml is not None:
+            try:
+                parsed = yaml.safe_load(fm)
+            except yaml.YAMLError as exc:
+                errors.append(f"{rel_path}: frontmatter is not valid YAML: {str(exc).splitlines()[0]}")
+                parsed = None
+            if parsed is not None and not isinstance(parsed, dict):
+                errors.append(f"{rel_path}: frontmatter must parse to a YAML mapping")
+
         check_links(sf, errors, check_portable_refs=True)
 
         eval_path = sf.parent / "evals/evals.json"
@@ -133,8 +147,8 @@ def validate_scripts(errors: list[str]) -> None:
         errors.append("scripts/run_evals.py exceeded 200-line ceiling")
 
     res_evals = json.loads(subprocess.check_output(["python3", str(run_evals), "--dry-run", "--json"], text=True))
-    if len(res_evals.get("skills", [])) != 12:
-        errors.append(f"run_evals.py --dry-run expected 12 skills, got {res_evals}")
+    if len(res_evals.get("skills", [])) != 13:
+        errors.append(f"run_evals.py --dry-run expected 13 skills, got {res_evals}")
 
     eval_unit = (
         "import importlib.util; s=importlib.util.spec_from_file_location('re','scripts/run_evals.py'); "
